@@ -1,6 +1,7 @@
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-premium.png';
+import Newsletter from '../ui/Newsletter';
 
 const Footer = () => {
   return (
@@ -9,8 +10,8 @@ const Footer = () => {
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-green/10 blur-[120px] rounded-full"></div>
       
       <div className="container">
-        <div className="grid md:grid-cols-4 gap-12 mb-20">
-          <div className="col-span-2">
+        <div className="grid lg:grid-cols-12 gap-12 mb-20">
+          <div className="lg:col-span-5 md:col-span-6">
             <Link to="/" className="flex items-center gap-2 mb-8 group cursor-pointer">
               <div className="bg-transparent p-1.5 rounded-xl transition-transform group-hover:rotate-3 group-hover:scale-105">
                 <img src={logo} alt="AgentEval Logo" className="w-10 h-10 object-contain" />
@@ -41,7 +42,7 @@ const Footer = () => {
             </div>
           </div>
           
-          <div>
+          <div className="lg:col-span-2 md:col-span-3">
             <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Platform</h4>
             <ul className="space-y-5 text-sm">
               {[
@@ -60,7 +61,7 @@ const Footer = () => {
             </ul>
           </div>
           
-          <div>
+          <div className="lg:col-span-2 md:col-span-3 text-left">
             <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Company</h4>
             <ul className="space-y-5 text-sm">
               {[
@@ -76,6 +77,10 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="lg:col-span-3 md:col-span-12">
+            <Newsletter />
           </div>
         </div>
         
