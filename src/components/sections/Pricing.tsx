@@ -1,77 +1,94 @@
-import { Check, X } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 const Pricing = () => {
   const tiers = [
     {
-      name: "Community Edition",
+      name: "Community Edition (OSS)",
       price: "$0",
-      description: "Open Source foundation for developers.",
-      features: ["Evaluation Engine", "Hooks & JSON Schemas", "4,600+ Industry Scenarios", "Pass@k Multi-attempt Scoring", "Local React Native App"],
-      notIncluded: ["Tool Sandboxing", "Automatic PII Redaction", "High-Fidelity Labs", "RBAC & OIDC SSO"],
+      description: "Robust evaluation foundation for developers.",
+      features: [
+        "Core Eval Engine & Hooks",
+        "4,600+ Baseline Scenarios",
+        "pass@k Multi-attempt Scoring",
+        "Local React Native App",
+        "Standard JSONL Workflows"
+      ],
       cta: "Install via Pip",
       highlight: false
     },
     {
       name: "Enterprise Edition",
-      price: "Custom",
-      description: "Audit-grade intelligence for production.",
-      features: ["Adversarial Fuzzing", "Tool Sandboxing", "PII Scanning & Redaction", "WORM Audit Logs", "Ray Distributed Execution"],
-      notIncluded: [],
-      cta: "Talk to an Expert",
+      price: "Connect",
+      description: "Audit-grade intelligence for the regulated enterprise.",
+      features: [
+        "Adversarial Fuzzing & Red-Teaming",
+        "PII Scanning & Secure Redaction",
+        "WORM Audit Logs & Merkle Sync",
+        "Ray Distributed Scaling",
+        "High-Fidelity Simulation Labs"
+      ],
+      cta: "Schedule a Demo",
       highlight: true
     }
   ];
 
   return (
-    <section id="editions" className="py-24 bg-bg-darker">
-      <div className="container">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Pricing</h2>
-          <p className="text-text-secondary">AgentEval is Open Core. Start free, scale as you grow.</p>
+    <section id="editions" className="py-32 relative overflow-hidden bg-bg-darker">
+      <div className="container relative z-10">
+        <div className="text-center mb-20 max-w-3xl mx-auto">
+          <span className="version-badge mb-4">Pricing Model</span>
+          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-6">Scale with <span className="text-gradient">Open Core</span></h2>
+          <p className="text-lg text-text-secondary">Start with the open foundation. Scale with enterprise-grade governance and security.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {tiers.map((tier, i) => (
             <div 
               key={i} 
-              className={`glass-card p-8 flex flex-col relative ${tier.highlight ? 'border-accent-blue/50 bg-accent-blue/5 scale-105 z-10' : ''}`}
+              className={`p-10 rounded-[2.5rem] flex flex-col relative transition-all duration-500 hover:translate-y-[-8px] ${
+                tier.highlight 
+                  ? 'border-accent-blue/30 bg-accent-blue/[0.03] shadow-[0_0_80px_rgba(56,189,248,0.05)]' 
+                  : 'border-white/10 bg-white/[0.02]'
+              } border`}
             >
               {tier.highlight && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent-blue text-white text-[10px] uppercase font-bold px-3 py-1 rounded-full">
-                  Most Popular
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent-blue text-white text-[10px] uppercase font-bold px-4 py-1.5 rounded-full tracking-widest shadow-lg shadow-accent-blue/20">
+                  Production Ready
                 </div>
               )}
-              <h3 className="text-xl font-bold mb-1">{tier.name}</h3>
-              <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-4xl font-extrabold">{tier.price}</span>
-                {tier.price !== "Custom" && <span className="text-text-muted text-sm">/mo</span>}
+              <h3 className="text-2xl font-bold mb-2 tracking-tight">{tier.name}</h3>
+              <div className="flex items-baseline gap-1 mb-6">
+                <span className="text-5xl font-extrabold tracking-tighter">{tier.price}</span>
+                {tier.price.startsWith('$') && <span className="text-text-muted font-medium">/mo</span>}
               </div>
-              <p className="text-text-muted text-sm mb-8">{tier.description}</p>
+              <p className="text-text-secondary text-sm mb-10 leading-relaxed font-medium">{tier.description}</p>
               
-              <div className="flex-1 space-y-4 mb-8">
+              <div className="flex-1 space-y-5 mb-12">
                 {tier.features.map((f, j) => (
-                  <div key={j} className="flex items-start gap-3 text-sm">
-                    <Check className="w-4 h-4 text-accent-green mt-0.5" />
-                    <span>{f}</span>
-                  </div>
-                ))}
-                {tier.notIncluded.map((f, j) => (
-                  <div key={j} className="flex items-start gap-3 text-sm text-text-muted">
-                    <X className="w-4 h-4 text-red-500/50 mt-0.5" />
+                  <div key={j} className="flex items-start gap-4 text-sm font-medium">
+                    <Check className={`w-5 h-5 shrink-0 mt-0.5 ${tier.highlight ? 'text-accent-blue' : 'text-accent-green'}`} />
                     <span>{f}</span>
                   </div>
                 ))}
               </div>
               
-              <button className={`btn w-full py-3 ${tier.highlight ? 'btn-primary bg-accent-blue' : 'btn-secondary'}`}>
+              <button className={`w-full py-4 rounded-2xl font-bold text-lg transition-all ${
+                tier.highlight 
+                  ? 'bg-accent-blue text-white shadow-xl shadow-accent-blue/20 hover:scale-[1.02]' 
+                  : 'bg-white/10 hover:bg-white/20'
+              }`}>
                 {tier.cta}
               </button>
             </div>
           ))}
         </div>
       </div>
+      
+      {/* Decorative Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
     </section>
   );
 };
 
 export default Pricing;
+

@@ -13,10 +13,10 @@ export default function Solution() {
         >
           <span className="version-badge mb-4">The Solution</span>
           <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-6">
-            Engineered for <span className="text-gradient">Zero-Touch Reliability</span>
+            Engineered for <span className="text-gradient">Open Core Trust</span>
           </h1>
           <p className="text-xl text-text-secondary leading-relaxed">
-            The AgentEval platform bridges the gap between experimental agents and production-grade autonomous systems.
+            AgentEval follows an Open Core model: providing a robust, open-source evaluation engine for researchers and developers, while delivering high-assurance governance for the global enterprise.
           </p>
         </motion.div>
 

@@ -150,11 +150,11 @@ const Hero = () => {
           <div className="mt-12 flex items-center gap-6 text-sm text-text-muted">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-accent-green animate-pulse"></span>
-              Open Core Foundation
+              Open Core OSS Foundation
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
-              Audit-Ready Compliance
+              Enterprise-Grade Governance
             </div>
           </div>
         </motion.div>
