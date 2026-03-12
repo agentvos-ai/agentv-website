@@ -137,7 +137,10 @@ const Hero = () => {
           
           <div className="flex flex-wrap gap-4">
             <button 
-              onClick={() => setIsLeadOpen(true)}
+              onClick={() => {
+                const el = document.getElementById('leaderboard');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="btn btn-primary px-8 py-4 text-lg"
             >
               Join the Leaderboard <ChevronRight className="w-5 h-5 ml-2" />

@@ -41,8 +41,11 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
             <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-r from-accent-green/10 to-accent-blue/10 blur-3xl opacity-50" />
             
             <button 
-              onClick={onClose}
-              className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors z-10"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose();
+              }}
+              className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors z-[110]"
               aria-label="Close"
             >
               <X className="w-5 h-5 text-text-secondary" />
