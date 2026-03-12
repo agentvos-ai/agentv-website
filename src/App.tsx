@@ -1,4 +1,3 @@
-import React from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
@@ -8,6 +7,8 @@ import Features from './components/sections/Features';
 import HowItWorks from './components/sections/HowItWorks';
 import Pricing from './components/sections/Pricing';
 import EnterpriseTrust from './components/sections/EnterpriseTrust';
+import Testimonials from './components/sections/Testimonials';
+import FAQ from './components/sections/FAQ';
 
 function App() {
   return (
@@ -19,7 +20,9 @@ function App() {
         <ReliabilityGap />
         <Features />
         <HowItWorks />
+        <Testimonials />
         <Pricing />
+        <FAQ />
         <EnterpriseTrust />
       </main>
       <Footer />

@@ -1,64 +1,81 @@
-import React from 'react';
-import { Github, Twitter, Linkedin, Shield as ShieldIcon } from 'lucide-react';
+import { Github, Twitter, Linkedin, Shield as ShieldIcon, ExternalLink } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-bg-darker border-t border-glass-border py-20">
+    <footer className="bg-bg-darker border-t border-white/5 py-24 relative overflow-hidden">
+      {/* Decorative Glow */}
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-green/10 blur-[120px] rounded-full"></div>
+      
       <div className="container">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
+        <div className="grid md:grid-cols-4 gap-12 mb-20">
           <div className="col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="bg-accent-green p-1 rounded-lg">
-                <ShieldIcon className="w-5 h-5 text-slate-900" />
+            <div className="flex items-center gap-2 mb-8 group cursor-pointer">
+              <div className="bg-accent-green p-1.5 rounded-xl transition-transform group-hover:rotate-12">
+                <ShieldIcon className="w-6 h-6 text-bg-dark" />
               </div>
-              <span className="text-xl font-bold tracking-tight">
+              <span className="text-2xl font-bold tracking-tighter">
                 Agent<span className="text-accent-green">Eval</span>
               </span>
             </div>
-            <p className="text-text-muted max-w-sm mb-8 text-sm">
+            <p className="text-text-secondary max-w-sm mb-10 text-base leading-relaxed">
               The operational standard for multi-agent reliability. Open core, enterprise ready, and built for the future of autonomous systems.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 glass flex items-center justify-center rounded-lg hover:text-accent-green transition-colors"><Github className="w-5 h-5 md:w-4 md:h-4" /></a>
-              <a href="#" className="w-10 h-10 glass flex items-center justify-center rounded-lg hover:text-accent-green transition-colors"><Twitter className="w-5 h-5 md:w-4 md:h-4" /></a>
-              <a href="#" className="w-10 h-10 glass flex items-center justify-center rounded-lg hover:text-accent-green transition-colors"><Linkedin className="w-5 h-5 md:w-4 md:h-4" /></a>
+            <div className="flex gap-5">
+              {[Github, Twitter, Linkedin].map((Icon, i) => (
+                <a 
+                  key={i} 
+                  href="#" 
+                  className="w-11 h-11 glass flex items-center justify-center rounded-xl hover:text-accent-green hover:border-accent-green/50 transition-all hover:-translate-y-1"
+                >
+                  <Icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
           
           <div>
-            <h4 className="font-bold mb-6 text-sm uppercase tracking-widest text-white">Platform</h4>
-            <ul className="space-y-4 text-sm text-text-muted">
-              <li><a href="#" className="hover:text-accent-green transition-colors">OSS Core</a></li>
-              <li><a href="#" className="hover:text-accent-green transition-colors">Drift Tracking</a></li>
-              <li><a href="#" className="hover:text-accent-green transition-colors">AES Spec</a></li>
-              <li><a href="#" className="hover:text-accent-green transition-colors">Security</a></li>
+            <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Platform</h4>
+            <ul className="space-y-5 text-sm">
+              {['OSS Core', 'Drift Tracking', 'AES Spec', 'Security'].map((item) => (
+                <li key={item}>
+                  <a href="#" className="text-text-muted hover:text-accent-green transition-colors flex items-center gap-2">
+                    {item} <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
           
           <div>
-            <h4 className="font-bold mb-6 text-sm uppercase tracking-widest text-white">Company</h4>
-            <ul className="space-y-4 text-sm text-text-muted">
-              <li><a href="#" className="hover:text-accent-green transition-colors">About Us</a></li>
-              <li><a href="#" className="hover:text-accent-green transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-accent-green transition-colors">Pricing</a></li>
-              <li><a href="#" className="hover:text-accent-green transition-colors">Contact</a></li>
+            <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Company</h4>
+            <ul className="space-y-5 text-sm">
+              {['About Us', 'Blog', 'Pricing', 'Contact'].map((item) => (
+                <li key={item}>
+                  <a href="#" className="text-text-muted hover:text-accent-green transition-colors">
+                    {item}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
         
-        <div className="pt-8 border-t border-glass-border flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-xs text-text-muted font-mono">
-            &copy; 2026 AgentEval. All rights reserved.
+        <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="text-sm text-text-muted font-mono">
+            &copy; 2026 AgentEval. Reimagining AI Reliability.
           </div>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-green"></span>
-              <span className="text-[10px] text-text-muted uppercase font-bold tracking-widest">System Operational</span>
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2 group">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-green opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-green"></span>
+              </span>
+              <span className="text-[10px] text-text-muted uppercase font-bold tracking-widest group-hover:text-white transition-colors">System Operational</span>
             </div>
-            <span className="text-text-muted opacity-20 px-2">|</span>
-            <div className="flex gap-4 text-xs text-text-muted font-mono">
-              <a href="#" className="hover:text-white">Privacy</a>
-              <a href="#" className="hover:text-white">Terms</a>
+            <div className="h-4 w-px bg-white/10 hidden sm:block"></div>
+            <div className="flex gap-6 text-sm">
+              <a href="#" className="text-text-muted hover:text-white transition-colors">Privacy</a>
+              <a href="#" className="text-text-muted hover:text-white transition-colors">Terms</a>
             </div>
           </div>
         </div>

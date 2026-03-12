@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal, Zap, ChevronRight } from 'lucide-react';
 
@@ -121,35 +121,35 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-green/10 border border-accent-green/20 text-accent-green text-xs font-bold uppercase tracking-wider mb-6">
-            <Zap className="w-3 h-3" /> Tame the Multi-Agent Chaos
+            <Zap className="w-3 h-3" /> The "Visionary" Update v1.1 is here
           </div>
           
           <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.1]">
-            Enterprise <br />
-            <span className="text-accent-green">Multi-Agent</span> Ops
+            Eliminate the <br />
+            <span className="text-accent-green">Reliability Gap</span>
           </h1>
           
           <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-xl">
-            AgentEval is the observability and reliability layer for complex agentic systems. Close the trust gap with deterministic evaluation, real-world drift tracking, and automated triage.
+            AgentEval is the enterprise-grade framework for AI agents. Bridge the trust gap through rigorous evaluation, deep-trace replay debugging, and industry-standard benchmarks.
           </p>
           
           <div className="flex flex-wrap gap-4">
             <button className="btn btn-primary px-8 py-4 text-lg">
-              Start Building Free <ChevronRight className="w-5 h-5 ml-2" />
+              Get Started Now <ChevronRight className="w-5 h-5 ml-2" />
             </button>
             <button className="btn btn-secondary px-8 py-4 text-lg">
-              <Terminal className="w-5 h-5 mr-2" /> View OSS Docs
+              <Terminal className="w-5 h-5 mr-2" /> View Quickstart
             </button>
           </div>
 
           <div className="mt-12 flex items-center gap-6 text-sm text-text-muted">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-accent-green animate-pulse"></span>
-              99.9% Reliable AI Behavior
+              Open Core Foundation
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-accent-blue animate-pulse"></span>
-              SOC2 & HIPAA Ready
+              Audit-Ready Compliance
             </div>
           </div>
         </motion.div>
@@ -186,7 +186,7 @@ const Hero = () => {
                   <span className="text-text-secondary">Invoking "SearchAPI" tool</span>
                 </div>
                 <div className="flex gap-3 pl-4 border-l border-accent-purple/30">
-                  <span className="text-text-muted">>></span>
+                  <span className="text-text-muted">{">>"}</span>
                   <span className="text-text-secondary">Query: "latest AES spec"</span>
                 </div>
                 <div className="flex gap-3">

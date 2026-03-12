@@ -1,10 +1,9 @@
-import React from 'react';
 import { Shield as ShieldIcon } from 'lucide-react';
 
 const ReliabilityGap = () => {
   return (
-    <section className="py-24 bg-bg-darker relative overflow-hidden">
-      <div className="container">
+    <section id="vision" className="bg-bg-darker relative overflow-hidden">
+      <div className="section-container">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-4">Closing the <span className="text-accent-orange">Reliability Gap</span></h2>
           <p className="text-text-secondary max-w-2xl mx-auto">

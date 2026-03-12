@@ -1,4 +1,3 @@
-import React from 'react';
 import { Activity, AlertTriangle, CheckCircle, Cpu } from 'lucide-react';
 
 const Ticker = () => {

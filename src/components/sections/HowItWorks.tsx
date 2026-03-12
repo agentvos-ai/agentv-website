@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowRight, Search, Zap, CheckCircle } from 'lucide-react';
 
 const HowItWorks = () => {
@@ -21,8 +20,8 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="py-24 bg-bg-dark border-t border-glass-border">
-      <div className="container">
+    <section id="architecture" className="bg-bg-dark border-t border-glass-border">
+      <div className="section-container">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-4">How It Works</h2>
           <p className="text-text-secondary max-w-xl mx-auto">

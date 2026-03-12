@@ -1,39 +1,29 @@
-import React from 'react';
 import { Check, X } from 'lucide-react';
 
 const Pricing = () => {
   const tiers = [
     {
-      name: "Community",
+      name: "Community Edition",
       price: "$0",
-      description: "For individual developers & researchers.",
-      features: ["Open Source Core", "AES Specification 2.0", "Basic Metrics", "CLI Tools", "Community Support"],
-      notIncluded: ["Enterprise Triage", "Production Drift Tracking", "RBAC & SSO", "Hardened Sandbox"],
-      cta: "Install via NPM",
+      description: "Open Source foundation for developers.",
+      features: ["Evaluation Engine", "Hooks & JSON Schemas", "4,600+ Industry Scenarios", "Pass@k Multi-attempt Scoring", "Local React Native App"],
+      notIncluded: ["Tool Sandboxing", "Automatic PII Redaction", "High-Fidelity Labs", "RBAC & OIDC SSO"],
+      cta: "Install via Pip",
       highlight: false
     },
     {
-      name: "Pro",
-      price: "$499",
-      description: "For scaling agentic products.",
-      features: ["Everything in Community", "Unlimited Scenarios", "Advanced Triage Service", "Visual Trace Debugger", "Priority Support"],
-      notIncluded: ["SLA Guarantees", "Custom Simulators", "Isolated Compute"],
-      cta: "Start Free Trial",
-      highlight: true
-    },
-    {
-      name: "Enterprise",
+      name: "Enterprise Edition",
       price: "Custom",
-      description: "For high-stakes infrastructure.",
-      features: ["Full Governance Suite", "Hardened Docker Sandbox", "Cloud & On-Prem Drift Tracking", "RBAC / SSO / Audit Logs", "Dedicated Solution Arch"],
+      description: "Audit-grade intelligence for production.",
+      features: ["Adversarial Fuzzing", "Tool Sandboxing", "PII Scanning & Redaction", "WORM Audit Logs", "Ray Distributed Execution"],
       notIncluded: [],
-      cta: "Contact Sales",
-      highlight: false
+      cta: "Talk to an Expert",
+      highlight: true
     }
   ];
 
   return (
-    <section className="py-24 bg-bg-darker">
+    <section id="editions" className="py-24 bg-bg-darker">
       <div className="container">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-4">Pricing</h2>
