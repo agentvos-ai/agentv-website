@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, User, ArrowRight, BookOpen } from 'lucide-react';
+import LeadCaptureModal from '../components/ui/LeadCaptureModal';
 
 const posts = [
   {
@@ -29,6 +31,12 @@ const posts = [
 ];
 
 export default function Blog() {
+  const [activeAsset, setActiveAsset] = useState<{ title: string; type: string } | null>(null);
+
+  const handleRead = (title: string) => {
+    setActiveAsset({ title, type: 'Premium Article' });
+  };
+
   return (
     <div className="pt-32 pb-20">
       <div className="container">
@@ -48,6 +56,7 @@ export default function Blog() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="relative group cursor-pointer mb-24"
+          onClick={() => handleRead('Beyond RAG: The Rise of Agentic Context Re-ranking')}
         >
           <div className="absolute inset-0 bg-accent-blue/5 blur-3xl rounded-3xl group-hover:bg-accent-blue/10 transition-colors"></div>
           <div className="relative grid lg:grid-cols-2 gap-12 p-8 lg:p-12 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl transition-all group-hover:border-white/20">
@@ -83,6 +92,7 @@ export default function Blog() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
               className="group cursor-pointer flex flex-col"
+              onClick={() => handleRead(post.title)}
             >
               <div className="aspect-video rounded-2xl bg-white/5 mb-6 overflow-hidden border border-white/10 transition-all group-hover:border-accent-blue/30 relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-bg-dark to-transparent opacity-60"></div>
@@ -103,6 +113,13 @@ export default function Blog() {
           ))}
         </div>
       </div>
+
+      <LeadCaptureModal 
+        isOpen={!!activeAsset} 
+        onClose={() => setActiveAsset(null)} 
+        assetTitle={activeAsset?.title || ''} 
+        assetType={activeAsset?.type || ''} 
+      />
     </div>
   );
 }

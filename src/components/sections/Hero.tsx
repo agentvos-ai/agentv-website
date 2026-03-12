@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal, Zap, ChevronRight } from 'lucide-react';
+import LeadCaptureModal from '../ui/LeadCaptureModal';
 
 class Particle {
   x: number;
@@ -42,6 +43,7 @@ class Particle {
 
 const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isLeadOpen, setIsLeadOpen] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -134,7 +136,10 @@ const Hero = () => {
           </p>
           
           <div className="flex flex-wrap gap-4">
-            <button className="btn btn-primary px-8 py-4 text-lg">
+            <button 
+              onClick={() => setIsLeadOpen(true)}
+              className="btn btn-primary px-8 py-4 text-lg"
+            >
               Get Started Now <ChevronRight className="w-5 h-5 ml-2" />
             </button>
             <button className="btn btn-secondary px-8 py-4 text-lg">
@@ -217,6 +222,13 @@ const Hero = () => {
           <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-accent-purple/20 blur-[100px] rounded-full pointer-events-none"></div>
         </motion.div>
       </div>
+
+      <LeadCaptureModal 
+        isOpen={isLeadOpen} 
+        onClose={() => setIsLeadOpen(false)} 
+        assetTitle="AgentEval Enterprise Ecosystem" 
+        assetType="Platform Access" 
+      />
     </section>
   );
 };

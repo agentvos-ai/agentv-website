@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Download, BarChart3, Users2, ShieldCheck, PieChart } from 'lucide-react';
+import LeadCaptureModal from '../components/ui/LeadCaptureModal';
 
 const assets = [
   {
@@ -29,6 +31,12 @@ const assets = [
 ];
 
 export default function Insights() {
+  const [activeAsset, setActiveAsset] = useState<{ title: string; type: string } | null>(null);
+
+  const handleDownload = (title: string, type: string) => {
+    setActiveAsset({ title, type });
+  };
+
   return (
     <div className="pt-32 pb-20">
       <div className="container">
@@ -68,7 +76,10 @@ export default function Insights() {
               
               <div className="pt-6 border-t border-white/5 flex items-center justify-between">
                  <span className="text-[10px] font-mono text-text-muted">{asset.stats}</span>
-                 <button className="flex items-center gap-2 text-sm font-bold text-accent-blue transition-all hover:gap-3">
+                 <button 
+                   onClick={() => handleDownload(asset.title, asset.type)}
+                   className="flex items-center gap-2 text-sm font-bold text-accent-blue transition-all hover:gap-3"
+                 >
                    Download <Download className="w-4 h-4" />
                  </button>
               </div>
@@ -96,7 +107,12 @@ export default function Insights() {
                 Join our private intelligence briefing for senior engineering leaders. We share data-driven insights gathered from auditing million-dollar agent deployments.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                 <button className="btn btn-primary px-8 py-4">Download Q1 2026 Report</button>
+                 <button 
+                   onClick={() => handleDownload('Quarterly Reliability Report Q1 2026', 'Intelligence Report')}
+                   className="btn btn-primary px-8 py-4"
+                 >
+                   Download Q1 2026 Report
+                 </button>
                  <button className="text-sm font-bold border-b border-accent-blue pb-1 h-fit">Explore Methodology</button>
               </div>
             </div>
@@ -117,6 +133,13 @@ export default function Insights() {
           </div>
         </motion.div>
       </div>
+
+      <LeadCaptureModal 
+        isOpen={!!activeAsset} 
+        onClose={() => setActiveAsset(null)} 
+        assetTitle={activeAsset?.title || ''} 
+        assetType={activeAsset?.type || ''} 
+      />
     </div>
   );
 }
