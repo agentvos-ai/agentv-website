@@ -1,32 +1,26 @@
-import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
-import Hero from './components/sections/Hero';
-import Ticker from './components/sections/Ticker';
-import ReliabilityGap from './components/sections/ReliabilityGap';
-import Features from './components/sections/Features';
-import HowItWorks from './components/sections/HowItWorks';
-import Pricing from './components/sections/Pricing';
-import EnterpriseTrust from './components/sections/EnterpriseTrust';
-import Testimonials from './components/sections/Testimonials';
-import FAQ from './components/sections/FAQ';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/layout/Layout';
+import Home from './pages/Home';
+import Product from './pages/Product';
+import Docs from './pages/Docs';
+import PricingPage from './pages/Pricing';
+import Blog from './pages/Blog';
+import Company from './pages/Company';
+import Insights from './pages/Insights';
 
 function App() {
   return (
-    <div className="app-container">
-      <Navbar />
-      <main>
-        <Hero />
-        <Ticker />
-        <ReliabilityGap />
-        <Features />
-        <HowItWorks />
-        <Testimonials />
-        <Pricing />
-        <FAQ />
-        <EnterpriseTrust />
-      </main>
-      <Footer />
-    </div>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="product" element={<Product />} />
+        <Route path="docs" element={<Docs />} />
+        <Route path="pricing" element={<PricingPage />} />
+        <Route path="blog" element={<Blog />} />
+        <Route path="company" element={<Company />} />
+        <Route path="insights" element={<Insights />} />
+      </Route>
+    </Routes>
   );
 }
 

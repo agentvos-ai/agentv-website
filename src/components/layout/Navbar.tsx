@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { ChevronRight, Github } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import logo from '../../assets/logo-premium.png';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -12,6 +14,15 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const navItems = [
+    { name: 'Product', path: '/product' },
+    { name: 'Docs', path: '/docs' },
+    { name: 'Pricing', path: '/pricing' },
+    { name: 'Blog', path: '/blog' },
+    { name: 'Insights', path: '/insights' },
+    { name: 'Company', path: '/company' },
+  ];
 
   return (
     <nav 
@@ -22,7 +33,7 @@ const Navbar = () => {
       }`}
     >
       <div className="container flex items-center justify-between">
-        <div className="flex items-center gap-2 group cursor-pointer">
+        <Link to="/" className="flex items-center gap-2 group cursor-pointer">
           <div className="bg-transparent p-1.5 rounded-xl transition-transform group-hover:rotate-3 group-hover:scale-105">
             <img src={logo} alt="AgentEval Logo" className="w-10 h-10 object-contain" />
           </div>
@@ -32,18 +43,22 @@ const Navbar = () => {
             </span>
             <span className="version-badge w-fit mt-1">v1.1 Visionary</span>
           </div>
-        </div>
+        </Link>
         
-        <div className="hidden md:flex items-center gap-10 text-sm font-medium">
-          {['Vision', 'Architecture', 'Security', 'Editions', 'Docs'].map((item) => (
-            <a 
-              key={item} 
-              href={`#${item.toLowerCase()}`} 
-              className="text-text-secondary hover:text-accent-green transition-colors relative group"
+        <div className="hidden lg:flex items-center gap-10 text-sm font-medium">
+          {navItems.map((item) => (
+            <Link 
+              key={item.name} 
+              to={item.path} 
+              className={`transition-colors relative group ${
+                location.pathname === item.path ? 'text-accent-green' : 'text-text-secondary hover:text-accent-green'
+              }`}
             >
-              {item}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent-green transition-all group-hover:w-full"></span>
-            </a>
+              {item.name}
+              <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent-green transition-all group-hover:w-full ${
+                location.pathname === item.path ? 'w-full' : 'w-0'
+              }`}></span>
+            </Link>
           ))}
         </div>
         

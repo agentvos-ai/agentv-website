@@ -1,4 +1,5 @@
-import { Github, Twitter, Linkedin, ExternalLink } from 'lucide-react';
+import { Github, Twitter, Linkedin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-premium.png';
 
 const Footer = () => {
@@ -10,14 +11,14 @@ const Footer = () => {
       <div className="container">
         <div className="grid md:grid-cols-4 gap-12 mb-20">
           <div className="col-span-2">
-            <div className="flex items-center gap-2 mb-8 group cursor-pointer">
+            <Link to="/" className="flex items-center gap-2 mb-8 group cursor-pointer">
               <div className="bg-transparent p-1.5 rounded-xl transition-transform group-hover:rotate-3 group-hover:scale-105">
                 <img src={logo} alt="AgentEval Logo" className="w-10 h-10 object-contain" />
               </div>
               <span className="text-2xl font-bold tracking-tighter">
                 Agent<span className="text-accent-green">Eval</span>
               </span>
-            </div>
+            </Link>
             <p className="text-text-secondary max-w-sm mb-10 text-base leading-relaxed">
               The operational standard for multi-agent reliability. Open core, enterprise ready, and built for the future of autonomous systems.
             </p>
@@ -43,11 +44,16 @@ const Footer = () => {
           <div>
             <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Platform</h4>
             <ul className="space-y-5 text-sm">
-              {['OSS Core', 'Drift Tracking', 'AES Spec', 'Security'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-text-muted hover:text-accent-green transition-colors flex items-center gap-2">
-                    {item} <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </a>
+              {[
+                { name: 'Product', path: '/product' },
+                { name: 'Docs', path: '/docs' },
+                { name: 'Security', path: '/product#governance' },
+                { name: 'Pricing', path: '/pricing' }
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link to={item.path} className="text-text-muted hover:text-accent-green transition-colors flex items-center gap-2">
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -56,11 +62,16 @@ const Footer = () => {
           <div>
             <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Company</h4>
             <ul className="space-y-5 text-sm">
-              {['About Us', 'Blog', 'Pricing', 'Contact'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-text-muted hover:text-accent-green transition-colors">
-                    {item}
-                  </a>
+              {[
+                { name: 'About Us', path: '/company' },
+                { name: 'Blog', path: '/blog' },
+                { name: 'Careers', path: '/company' },
+                { name: 'Contact', path: '/company' }
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link to={item.path} className="text-text-muted hover:text-accent-green transition-colors">
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
