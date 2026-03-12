@@ -127,12 +127,12 @@ const Hero = () => {
           </div>
           
           <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.1]">
-            Eliminate the <br />
-            <span className="text-accent-green">Reliability Gap</span>
+            The Open Benchmark <br />
+            <span className="text-accent-green">for AI Agents</span>
           </h1>
           
           <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-xl">
-            AgentEval is the enterprise-grade framework for AI agents. Bridge the trust gap through rigorous evaluation, deep-trace replay debugging, and industry-standard benchmarks.
+            Evaluate, compare, and improve AI agents with a reproducible evaluation framework and public leaderboard.
           </p>
           
           <div className="flex flex-wrap gap-4">
@@ -140,10 +140,10 @@ const Hero = () => {
               onClick={() => setIsLeadOpen(true)}
               className="btn btn-primary px-8 py-4 text-lg"
             >
-              Get Started Now <ChevronRight className="w-5 h-5 ml-2" />
+              Join the Leaderboard <ChevronRight className="w-5 h-5 ml-2" />
             </button>
             <button className="btn btn-secondary px-8 py-4 text-lg">
-              <Terminal className="w-5 h-5 mr-2" /> View Quickstart
+              <Terminal className="w-5 h-5 mr-2" /> Run Your First Evaluation
             </button>
           </div>
 

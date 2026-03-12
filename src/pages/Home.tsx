@@ -1,25 +1,23 @@
 import Hero from '../components/sections/Hero';
 import Ticker from '../components/sections/Ticker';
-import ReliabilityGap from '../components/sections/ReliabilityGap';
-import Features from '../components/sections/Features';
+import WhyThisMatters from '../components/sections/ReliabilityGap';
 import HowItWorks from '../components/sections/HowItWorks';
+import Leaderboard from '../components/sections/Leaderboard';
+import Features from '../components/sections/Features';
 import Pricing from '../components/sections/Pricing';
-import EnterpriseTrust from '../components/sections/EnterpriseTrust';
-import Testimonials from '../components/sections/Testimonials';
-import FAQ from '../components/sections/FAQ';
 
-export default function Home() {
+const Home = () => {
   return (
     <>
       <Hero />
       <Ticker />
-      <ReliabilityGap />
-      <Features />
+      <WhyThisMatters />
       <HowItWorks />
-      <Testimonials />
+      <Leaderboard />
+      <Features />
       <Pricing />
-      <FAQ />
-      <EnterpriseTrust />
     </>
   );
-}
+};
+
+export default Home;

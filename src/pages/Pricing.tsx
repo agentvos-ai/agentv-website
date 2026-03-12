@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Check, Zap, Globe } from 'lucide-react';
+import { Check, Zap, Globe, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import FeatureComparison from '../components/ui/FeatureComparison';
 
 export default function Pricing() {
@@ -21,24 +22,6 @@ export default function Pricing() {
       color: 'text-accent-blue',
       btn: 'Download OSS Core',
       secondary: true
-    },
-    {
-      name: 'Enterprise Edition',
-      price: 'Contact Us',
-      period: '',
-      desc: 'Audit-grade intelligence and governance for regulated deployments.',
-      features: [
-        'Adversarial Fuzzing & Red-Teaming',
-        'Secure Tool Sandboxing',
-        'PII Scanning & Redaction',
-        'WORM Audit Logs & Governance',
-        'Distributed Ray Infrastructure',
-        'SLA & 24/7 Priority Support'
-      ],
-      icon: Globe,
-      color: 'text-accent-green',
-      btn: 'Talk to an Expert',
-      popular: true
     }
   ];
 
@@ -67,15 +50,8 @@ export default function Pricing() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className={`relative p-10 rounded-[2.5rem] border ${
-                plan.popular ? 'border-accent-green bg-accent-green/5 shadow-[0_0_80px_rgba(16,185,129,0.05)]' : 'border-white/10 bg-white/5'
-              } flex flex-col`}
+              className="relative p-10 rounded-[2.5rem] border border-white/10 bg-white/5 flex flex-col"
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent-green text-bg-dark text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full">
-                  Recommended for Production
-                </div>
-              )}
               <div className="flex items-center gap-4 mb-8">
                 <div className={`p-4 rounded-2xl bg-white/5 ${plan.color}`}>
                   <plan.icon className="w-8 h-8" />
@@ -92,23 +68,93 @@ export default function Pricing() {
               <ul className="space-y-5 mb-12 flex-1">
                 {plan.features.map((feat) => (
                   <li key={feat} className="flex items-center gap-4 text-sm font-medium">
-                    <Check className={`w-5 h-5 shrink-0 ${plan.popular ? 'text-accent-green' : 'text-accent-blue'}`} />
+                    <Check className={`w-5 h-5 shrink-0 ${plan.color}`} />
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
-              <button className={`w-full py-4 rounded-2xl font-bold text-lg transition-all ${
-                plan.popular 
-                  ? 'bg-accent-green text-bg-dark hover:scale-[1.02] active:scale-[0.98]' 
-                  : 'bg-white/10 hover:bg-white/20'
-              }`}>
+              <button className="w-full py-4 rounded-2xl font-bold text-lg bg-white/10 hover:bg-white/20 transition-all">
                 {plan.btn}
               </button>
             </motion.div>
           ))}
+
+          {/* Enterprise Edition */}
+          <div className="glass-card p-10 relative overflow-hidden group hover:border-accent-blue transition-all">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-accent-blue/5 blur-3xl rounded-full"></div>
+            <div className="mb-8">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="p-4 rounded-2xl bg-white/5 text-accent-green">
+                  <Globe className="w-8 h-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-2">Enterprise Edition</h3>
+                  <p className="text-sm text-text-secondary">Industrial governance & audit-grade intelligence.</p>
+                </div>
+              </div>
+            </div>
+            <div className="mb-10">
+              <span className="text-5xl font-bold tracking-tighter">Custom</span>
+              <div className="text-sm text-accent-blue font-bold mt-2 uppercase tracking-widest">Enterprise Pilots Open</div>
+            </div>
+            <ul className="space-y-5 mb-12 flex-1">
+              {[
+                'Certified Evaluation Reports',
+                'Private Execution Labs',
+                'Enterprise Service Bus Integration',
+                'Air-gapped Deployment Options',
+                'Automatic PII Redaction',
+                'Turn-key Compliance (HIPAA, GDPR)',
+                'WORM Audit Logs',
+                '24/7 Priority Support'
+              ].map((feat) => (
+                <li key={feat} className="flex items-center gap-4 text-sm font-medium">
+                  <Check className="w-5 h-5 shrink-0 text-accent-blue" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+            <Link 
+              to="/contact" 
+              className="btn btn-secondary w-full py-4 font-bold flex items-center justify-center gap-2"
+            >
+              Request Enterprise Audit <ExternalLink className="w-4 h-4 text-accent-blue" />
+            </Link>
+          </div>
         </div>
 
-        {/* Feature Comparison */}
+        {/* Early Adopter Program */}
+        <div className="mt-24 p-12 rounded-3xl bg-accent-blue/5 border border-accent-blue/10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-accent-blue/10 blur-[100px] rounded-full"></div>
+          <div className="max-w-3xl relative z-10">
+            <h2 className="text-3xl font-bold mb-6">Early Adopter Program</h2>
+            <p className="text-lg text-text-secondary mb-10">
+              We are inviting 20 teams to join the first leaderboard cohort. Submit your agent, verify its performance, and influence the future of agent evaluation.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-8 mb-10">
+              {[
+                { title: 'Priority Support', desc: 'Direct access to the maintainers.' },
+                { title: 'Featured Placement', desc: 'Top-tier visibility on the public leaderboard.' },
+                { title: 'Influence Design', desc: 'Help shape the evaluation scenarios.' },
+                { title: 'Early Access', desc: 'Be the first to run new benchmark packs.' }
+              ].map((item, i) => (
+                <div key={i} className="flex gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-accent-blue/20 flex items-center justify-center shrink-0">
+                    <Check className="w-5 h-5 text-accent-blue" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white mb-1">{item.title}</h4>
+                    <p className="text-sm text-text-muted">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Link to="/contact" className="btn btn-primary px-10 py-4 font-bold">
+              Apply to the Cohort
+            </Link>
+          </div>
+        </div>
+
         <FeatureComparison />
       </div>
     </div>

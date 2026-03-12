@@ -1,13 +1,6 @@
-import { Activity, AlertTriangle, CheckCircle, Cpu } from 'lucide-react';
+import { } from 'lucide-react'; // Removing unused icons
 
 const Ticker = () => {
-  const metrics = [
-    { icon: Activity, label: "Agent Spans/s", value: "1.2k", color: "text-accent-green" },
-    { icon: AlertTriangle, label: "Policy Violations", value: "0", color: "text-accent-orange" },
-    { icon: CheckCircle, label: "AES Compliance", value: "100%", color: "text-accent-green" },
-    { icon: Cpu, label: "Drift Coverage", value: "94.2%", color: "text-accent-blue" },
-    { icon: Activity, label: "Eval Latency", value: "42ms", color: "text-accent-purple" },
-  ];
 
   return (
     <div className="bg-bg-darker border-y border-glass-border py-4 overflow-hidden relative">
@@ -15,11 +8,20 @@ const Ticker = () => {
       <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-bg-darker to-transparent z-10"></div>
       
       <div className="flex animate-ticker whitespace-nowrap">
-        {[...metrics, ...metrics].map((item, index) => (
-          <div key={index} className="flex items-center gap-3 px-8 border-r border-glass-border last:border-0">
-            <item.icon className={`w-4 h-4 ${item.color}`} />
-            <span className="text-xs font-mono text-text-muted uppercase tracking-widest">{item.label}</span>
-            <span className="text-sm font-bold">{item.value}</span>
+        {[...Array(2)].map((_, i) => (
+          <div key={i} className="flex items-center">
+            <span className="text-sm font-mono text-text-muted uppercase tracking-[0.3em] px-12">
+              Trusted by: <span className="text-white font-bold ml-2">AI Startups</span>
+            </span>
+            <span className="text-white/20">•</span>
+            <span className="text-sm font-mono text-text-muted uppercase tracking-[0.3em] px-12">
+              <span className="text-white font-bold">Research Labs</span>
+            </span>
+            <span className="text-white/20">•</span>
+            <span className="text-sm font-mono text-text-muted uppercase tracking-[0.3em] px-12">
+              <span className="text-white font-bold">Enterprise AI Teams</span>
+            </span>
+            <span className="text-white/20">•</span>
           </div>
         ))}
       </div>

@@ -4,18 +4,18 @@ const HowItWorks = () => {
   const steps = [
     {
       icon: Search,
-      title: "Discover & Analyze",
-      description: "Connect your repo or production logs. AgentEval automatically identifies agent behavior patterns and generates AES-compliant test cases."
+      title: "Standardized Scenarios",
+      description: "Test agents on structured, repeatable tasks designed to surface edge cases and logic failures."
     },
     {
       icon: Zap,
-      title: "Simulate & stress-test",
-      description: "Run thousands of multi-turn scenarios in our hardened sandbox. Inject adversarial prompts and edge cases to identify failure modes."
+      title: "Flight Recorder & Replay",
+      description: "Inspect every step of an agent's reasoning process with deep-trace visual debugging and replay."
     },
     {
       icon: CheckCircle,
-      title: "Verify & Deploy",
-      description: "Get deterministic reliability scores. Deploy with confidence knowing your multi-agent system follows defined governance policies."
+      title: "Public Benchmarks",
+      description: "Compare your agent against the first open, transparent leaderboard for agentic systems."
     }
   ];
 
@@ -23,9 +23,9 @@ const HowItWorks = () => {
     <section id="architecture" className="bg-bg-dark border-t border-glass-border">
       <div className="section-container">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">How It Works</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">Our Framework Enables</h2>
           <p className="text-text-secondary max-w-xl mx-auto">
-            The three steps to engineering enterprise-grade agentic reliability.
+            ai-agent-eval-harness makes evaluation reproducible and transparent.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ const HowItWorks = () => {
         
         <div className="mt-16 flex justify-center">
           <button className="flex items-center gap-2 text-accent-green font-bold hover:gap-3 transition-all">
-            Start Technical Walkthrough <ArrowRight className="w-5 h-5" />
+            Explore the Framework <ArrowRight className="w-5 h-5" />
           </button>
         </div>
       </div>
