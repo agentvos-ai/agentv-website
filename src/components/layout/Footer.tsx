@@ -45,10 +45,11 @@ const Footer = () => {
             <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Platform</h4>
             <ul className="space-y-5 text-sm">
               {[
-                { name: 'Product', path: '/product' },
+                { name: 'Solution', path: '/solution' },
                 { name: 'Docs', path: '/docs' },
-                { name: 'Security', path: '/product#governance' },
-                { name: 'Pricing', path: '/pricing' }
+                { name: 'Security', path: '/solution#governance' },
+                { name: 'Pricing', path: '/pricing' },
+                { name: 'Insights', path: '/insights' }
               ].map((item) => (
                 <li key={item.name}>
                   <Link to={item.path} className="text-text-muted hover:text-accent-green transition-colors flex items-center gap-2">
@@ -66,7 +67,7 @@ const Footer = () => {
                 { name: 'About Us', path: '/company' },
                 { name: 'Blog', path: '/blog' },
                 { name: 'Careers', path: '/company' },
-                { name: 'Contact', path: '/company' }
+                { name: 'Contact', path: '/contact' }
               ].map((item) => (
                 <li key={item.name}>
                   <Link to={item.path} className="text-text-muted hover:text-accent-green transition-colors">
