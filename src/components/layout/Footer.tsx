@@ -1,4 +1,5 @@
-import { Github, Twitter, Linkedin, Shield as ShieldIcon, ExternalLink } from 'lucide-react';
+import { Github, Twitter, Linkedin, ExternalLink } from 'lucide-react';
+import logo from '../../assets/logo-premium.png';
 
 const Footer = () => {
   return (
@@ -10,8 +11,8 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-12 mb-20">
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-8 group cursor-pointer">
-              <div className="bg-accent-green p-1.5 rounded-xl transition-transform group-hover:rotate-12">
-                <ShieldIcon className="w-6 h-6 text-bg-dark" />
+              <div className="bg-transparent p-1.5 rounded-xl transition-transform group-hover:rotate-3 group-hover:scale-105">
+                <img src={logo} alt="AgentEval Logo" className="w-10 h-10 object-contain" />
               </div>
               <span className="text-2xl font-bold tracking-tighter">
                 Agent<span className="text-accent-green">Eval</span>
@@ -21,10 +22,16 @@ const Footer = () => {
               The operational standard for multi-agent reliability. Open core, enterprise ready, and built for the future of autonomous systems.
             </p>
             <div className="flex gap-5">
-              {[Github, Twitter, Linkedin].map((Icon, i) => (
+              {[
+                { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness" },
+                { Icon: Twitter, href: "#" },
+                { Icon: Linkedin, href: "#" }
+              ].map(({ Icon, href }, i) => (
                 <a 
                   key={i} 
-                  href="#" 
+                  href={href}
+                  target={href !== "#" ? "_blank" : undefined}
+                  rel={href !== "#" ? "noopener noreferrer" : undefined}
                   className="w-11 h-11 glass flex items-center justify-center rounded-xl hover:text-accent-green hover:border-accent-green/50 transition-all hover:-translate-y-1"
                 >
                   <Icon className="w-5 h-5" />
