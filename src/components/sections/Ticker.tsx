@@ -7,12 +7,14 @@ const Ticker = () => {
       <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-bg-darker to-transparent z-10"></div>
       <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-bg-darker to-transparent z-10"></div>
       
-      <div className="flex animate-ticker whitespace-nowrap">
+      <div className="flex animate-ticker whitespace-nowrap items-center">
+        <div className="flex items-center bg-bg-darker z-20 px-8 border-r border-white/5 h-full">
+          <span className="text-[10px] font-black font-mono text-accent-indigo uppercase tracking-[0.3em] italic">
+            Trusted by:
+          </span>
+        </div>
         {[...Array(2)].map((_, i) => (
           <div key={i} className="flex items-center">
-            <span className="text-[10px] font-mono text-text-muted uppercase tracking-[0.3em] pl-12 pr-4 italic">
-              Trusted by:
-            </span>
             {[
               "Developers",
               "Product Managers",

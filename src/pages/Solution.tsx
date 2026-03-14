@@ -1,7 +1,22 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, ShieldCheck, Layers, Cpu, MousePointer2 } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 
 export default function Solution() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '');
+      const element = document.getElementById(id);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    }
+  }, [hash]);
   return (
     <div className="pt-32 pb-20 overflow-hidden">
       <div className="container">
