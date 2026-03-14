@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Trophy, ArrowRight, ExternalLink } from 'lucide-react';
+import { Trophy, ArrowRight, FileCheck } from 'lucide-react';
 
 const Leaderboard = () => {
   const packs = [
@@ -32,14 +32,14 @@ const Leaderboard = () => {
       
       <div className="container relative z-10">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-xs font-bold uppercase tracking-wider mb-4">
-            <Trophy className="w-3 h-3" /> The First Public Benchmark
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-[10px] font-black uppercase tracking-[0.2em] mb-6 shadow-[0_0_20px_rgba(37,99,235,0.1)]">
+            <Trophy className="w-3.5 h-3.5" /> The First Public Benchmark
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tighter">
+          <h2 className="text-5xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
             The Leaderboard
           </h2>
-          <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-            Join the first cohort. Run your agent on the benchmark and get a public scorecard.
+          <p className="text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
+            Join the first cohort. Run your agent on the benchmark and get a public behavioral scorecard.
           </p>
         </div>
 
@@ -84,21 +84,21 @@ const Leaderboard = () => {
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 p-10 rounded-3xl bg-surface/50 border border-white/5">
           <div className="text-center md:text-left">
-            <h4 className="text-2xl font-bold mb-2">Ready to benchmark?</h4>
-            <p className="text-text-secondary text-sm">Join 20+ teams in the initial evaluation cohort.</p>
+            <h4 className="text-2xl font-bold mb-2">Build Behavioral Trust</h4>
+            <p className="text-text-secondary text-sm">Join 20+ model vendors in the initial evaluation cohort.</p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <button 
-              onClick={() => window.location.href = '/contact'}
-              className="btn btn-primary px-8 py-3"
+              onClick={() => window.location.href = '/contact?type=leaderboard'}
+              className="btn btn-primary bg-accent-indigo text-white px-8 py-3"
             >
-              Submit Your Agent
+              Submit Model
             </button>
             <button 
-              onClick={() => window.location.hash = 'leaderboard'}
-              className="btn btn-secondary flex items-center gap-2 px-8 py-3"
+              onClick={() => window.location.href = '/contact?type=certification'}
+              className="btn btn-secondary border-accent-indigo/20 flex items-center gap-2 px-8 py-3"
             >
-              View Leaderboard <ExternalLink className="w-4 h-4" />
+              Get Certified <FileCheck className="w-4 h-4 text-accent-indigo" />
             </button>
           </div>
         </div>

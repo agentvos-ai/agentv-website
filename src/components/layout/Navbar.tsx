@@ -24,12 +24,11 @@ const Navbar = () => {
   }, [location]);
 
   const navItems = [
-    { name: 'Solution', path: '/solution' },
+    { name: 'Run Demo', path: '/#demo-sandbox' },
+    { name: 'Leaderboards', path: '/#leaderboard' },
     { name: 'Docs', path: '/docs' },
     { name: 'Pricing', path: '/pricing' },
-    { name: 'Blog', path: '/blog' },
-    { name: 'Insights', path: '/insights' },
-    { name: 'Company', path: '/company' },
+    { name: 'Contact', path: '/contact' },
   ];
 
   return (
@@ -48,9 +47,9 @@ const Navbar = () => {
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold tracking-tighter leading-none">
-                Agent<span className="text-accent-green">Eval</span>
+                Agent<span className="text-accent-indigo">Eval</span>
               </span>
-              <span className="version-badge w-fit mt-1">v1.1 Visionary</span>
+              <span className="version-badge w-fit mt-1 border-accent-indigo/50 text-accent-indigo bg-accent-indigo/5">v1.1 Enterprise</span>
             </div>
           </Link>
           

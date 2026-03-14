@@ -70,10 +70,14 @@ const Pricing = () => {
   return (
     <section id="editions" className="py-32 relative overflow-hidden bg-bg-darker">
       <div className="container relative z-10">
-        <div className="text-center mb-20 max-w-3xl mx-auto">
-          <span className="version-badge mb-4 italic uppercase tracking-widest">Offering Flavors</span>
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-6">Scale with <span className="text-gradient">AgentEval OS</span></h2>
-          <p className="text-lg text-text-secondary">Start with the open foundation. Scale with high-assurance governance and managed infrastructure.</p>
+        <div className="text-center mb-24 max-w-3xl mx-auto">
+          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent-indigo opacity-80 mb-4 block">Offering Flavors</span>
+          <h2 className="text-5xl md:text-6xl font-black tracking-tighter mb-8 premium-gradient-text">
+            Scale with AgentEval OS
+          </h2>
+          <p className="text-lg text-text-secondary leading-relaxed">
+            Start with the open foundation. Scale with high-assurance <br className="hidden md:block" /> governance and managed infrastructure.
+          </p>
         </div>
 
         <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
