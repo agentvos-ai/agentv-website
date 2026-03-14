@@ -21,7 +21,7 @@ const CLIQuickstart = () => {
   };
 
   return (
-    <section className="section-container bg-bg-dark">
+    <section id="terminal" className="section-container bg-bg-dark border-t border-white/5">
       <div className="grid lg:grid-cols-2 gap-16 items-center">
         <div>
           <h2 className="text-4xl font-bold mb-6">Developer Quickstart</h2>

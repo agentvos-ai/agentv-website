@@ -132,7 +132,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
             <Zap className="w-3.5 h-3.5" /> The "Enterprise" Update v2.0
           </div>
           
-          <h1 className="text-5xl md:text-8xl font-black mb-8 leading-[1.05] premium-gradient-text">
+          <h1 className="text-4xl md:text-7xl font-black mb-8 leading-[1.05] premium-gradient-text tracking-tighter">
             {headline || "Verification as Code: Independent audits for autonomous agents"}
           </h1>
           
@@ -154,7 +154,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
             <button 
               onClick={() => {
                 onCtaClick?.('Install CLI');
-                window.open('https://docs.agenteval.ai', '_blank');
+                window.open('https://github.com/najeed/ai-agent-eval-harness', '_blank');
               }}
               className="btn btn-secondary px-8 py-4 text-lg"
             >

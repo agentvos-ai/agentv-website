@@ -68,7 +68,7 @@ const Pricing = () => {
   ];
 
   return (
-    <section id="editions" className="py-32 relative overflow-hidden bg-bg-darker">
+    <section id="pricing" className="py-32 relative overflow-hidden bg-bg-darker">
       <div className="container relative z-10">
         <div className="text-center mb-24 max-w-3xl mx-auto">
           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent-indigo opacity-80 mb-4 block">Offering Flavors</span>

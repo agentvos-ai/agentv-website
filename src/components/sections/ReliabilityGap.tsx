@@ -21,7 +21,7 @@ const WhyThisMatters = () => {
   ];
 
   return (
-    <section className="py-24 bg-bg-darker relative overflow-hidden">
+    <section id="why" className="py-24 bg-bg-darker relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] bg-accent-green/5 blur-[160px] rounded-full pointer-events-none"></div>
       
       <div className="container relative z-10">

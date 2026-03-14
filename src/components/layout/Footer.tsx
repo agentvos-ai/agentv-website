@@ -61,8 +61,8 @@ const Footer = () => {
                 { name: 'Solution', path: '/solution' },
                 { name: 'Docs', path: '/docs' },
                 { name: 'Security', path: '/solution#governance' },
-                { name: 'Pricing', path: '/pricing' },
-                { name: 'Insights', path: '/insights' }
+                { name: 'Pricing', path: '/#pricing' },
+                { name: 'Insights', path: '/#insights' }
               ].map((item) => (
                 <li key={item.name}>
                   <Link 
@@ -125,9 +125,9 @@ const Footer = () => {
               <span className="text-[10px] text-text-muted uppercase font-bold tracking-widest group-hover:text-white transition-colors">Audit Integrity Verified</span>
             </div>
             <div className="h-4 w-px bg-white/10 hidden sm:block"></div>
-            <div className="flex gap-6 text-sm">
-              <a href="#" className="text-text-muted hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="text-text-muted hover:text-white transition-colors">EU AI Act Compliance</a>
+            <div className="flex gap-6 text-[10px] font-black uppercase tracking-[0.2em]">
+              <Link to="/docs" className="text-text-muted hover:text-accent-indigo transition-colors">Privacy</Link>
+              <Link to="/docs" className="text-text-muted hover:text-accent-indigo transition-colors whitespace-nowrap">EU AI Act Compliance</Link>
             </div>
           </div>
         </div>
