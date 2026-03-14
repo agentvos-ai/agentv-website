@@ -129,7 +129,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-indigo/10 border border-accent-indigo/20 text-accent-indigo text-[10px] font-bold uppercase tracking-[0.2em] mb-8 shadow-[0_0_20px_rgba(99,102,241,0.1)]">
-            <Zap className="w-3.5 h-3.5" /> The "Enterprise" Update v2.0
+            <Zap className="w-3.5 h-3.5" /> The "Enterprise" Update v1.1
           </div>
           
           <h1 className="text-4xl md:text-7xl font-black mb-8 leading-[1.05] premium-gradient-text tracking-tighter">
