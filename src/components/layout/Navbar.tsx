@@ -80,12 +80,12 @@ const Navbar = () => {
             >
               <Github className="w-5 h-5" />
             </a>
-            <button 
-              onClick={() => setIsDemoOpen(true)}
+            <Link 
+              to="/book-demo"
               className="hidden sm:block text-sm font-semibold text-text-secondary hover:text-white transition-colors px-4 py-2"
             >
               Book Demo
-            </button>
+            </Link>
             <div className="flex items-center gap-2">
               <Link to="/docs" className="btn btn-primary px-5 py-2.5 text-sm">
                 <span className="hidden sm:inline">Get Started</span>
@@ -127,13 +127,14 @@ const Navbar = () => {
             <div className="h-px bg-white/5 w-full"></div>
             
             <div className="flex flex-col gap-4">
-              <button 
-                onClick={() => setIsDemoOpen(true)}
+              <Link 
+                to="/book-demo"
+                onClick={() => setIsMenuOpen(false)}
                 className="flex items-center justify-between p-4 rounded-xl bg-white/5 text-white font-medium group"
               >
                 Book a Demo
                 <ChevronRight className="w-5 h-5 text-accent-green group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Link>
               <a 
                 href="https://github.com/najeed/ai-agent-eval-harness"
                 target="_blank"

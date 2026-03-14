@@ -129,6 +129,10 @@
   100% { transform: translateX(-50%); }
 }
 
+.animate-ticker {
+  animation: ticker 60s linear infinite;
+}
+
 @keyframes glow {
   from { opacity: 0.5; transform: scale(1); }
   to { opacity: 0.8; transform: scale(1.1); }

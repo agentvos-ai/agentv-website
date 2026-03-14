@@ -24,7 +24,10 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             className="absolute inset-0 bg-bg-darker/80 backdrop-blur-sm"
           />
           
@@ -32,16 +35,22 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-2xl bg-bg-dark border border-white/10 rounded-[2.5rem] shadow-2xl overflow-hidden"
           >
             {/* Header Image/Pattern */}
             <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-r from-accent-blue/20 to-purple-500/20 blur-3xl opacity-50" />
             
             <button 
-              onClick={onClose}
-              className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors z-10"
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onClose();
+              }}
+              className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors z-50 cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 pointer-events-none" />
             </button>
 
             <div className="p-8 sm:p-12 relative z-10">

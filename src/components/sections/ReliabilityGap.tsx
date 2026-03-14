@@ -28,7 +28,7 @@ const WhyThisMatters = () => {
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">AI agents are hard <br /><span className="text-accent-green">to measure.</span></h2>
           <p className="text-xl text-text-secondary leading-relaxed">
-            As agents move from demos to production, teams need a reproducible way to answer: "Is our agent actually improving?"
+            As agents move from demos to production, teams need a reproducible way to answer: "Is our agent actually functioning reliably?"
           </p>
         </div>
 

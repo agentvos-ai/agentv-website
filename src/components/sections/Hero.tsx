@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal, Zap, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import LeadCaptureModal from '../ui/LeadCaptureModal';
 
 class Particle {
@@ -132,7 +133,10 @@ const Hero = () => {
           </h1>
           
           <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-xl">
-            Evaluate, compare, and improve AI agents with a reproducible evaluation framework and public leaderboard.
+            Evaluate, compare, and scale AI agents with the world's most trusted verification engine. 
+            <span className="block mt-4 text-[10px] font-bold text-accent-green/60 uppercase tracking-[0.2em] bg-white/5 py-1 px-3 rounded-full inline-block">
+              AI Industry Index: 91% Adoption · 76% Prod Failure · 2% Safe Scale
+            </span>
           </p>
           
           <div className="flex flex-wrap gap-4">
@@ -145,9 +149,9 @@ const Hero = () => {
             >
               Join the Leaderboard <ChevronRight className="w-5 h-5 ml-2" />
             </button>
-            <button className="btn btn-secondary px-8 py-4 text-lg">
+            <Link to="/docs" className="btn btn-secondary px-8 py-4 text-lg">
               <Terminal className="w-5 h-5 mr-2" /> Run Your First Evaluation
-            </button>
+            </Link>
           </div>
 
           <div className="mt-12 flex items-center gap-6 text-sm text-text-muted">

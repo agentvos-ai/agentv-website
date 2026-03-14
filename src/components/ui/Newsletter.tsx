@@ -1,15 +1,21 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle2 } from 'lucide-react';
-import { useState } from 'react';
+import { subscribeToNewsletter } from '../../lib/actions';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
-    setTimeout(() => setStatus('success'), 1500);
+    const result = await subscribeToNewsletter({ email });
+    if (result.success) {
+      setStatus('success');
+    } else {
+      setStatus('error');
+    }
   };
 
   return (
@@ -37,8 +43,13 @@ export default function Newsletter() {
               placeholder="engineer@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent-blue transition-colors text-sm text-white placeholder:text-text-muted"
+              className={`w-full bg-white/5 border rounded-xl px-4 py-3 focus:outline-none transition-colors text-sm text-white placeholder:text-text-muted ${
+                status === 'error' ? 'border-red-500/50' : 'border-white/10 focus:border-accent-blue'
+              }`}
             />
+            {status === 'error' && (
+              <p className="text-[10px] text-red-400 font-bold uppercase ml-1">Submission failed. Try again.</p>
+            )}
             <button
               disabled={status === 'loading'}
               className="w-full btn btn-primary py-3 bg-accent-blue hover:bg-accent-blue/90 disabled:opacity-50 text-sm"

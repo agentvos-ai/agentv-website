@@ -9,6 +9,7 @@ import Blog from './pages/Blog';
 import Company from './pages/Company';
 import Insights from './pages/Insights';
 import Contact from './pages/Contact';
+import BookDemo from './pages/BookDemo';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="company" element={<Company />} />
           <Route path="insights" element={<Insights />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="book-demo" element={<BookDemo />} />
         </Route>
       </Routes>
     </>

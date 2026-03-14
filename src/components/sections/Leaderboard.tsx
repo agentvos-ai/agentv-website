@@ -71,7 +71,10 @@ const Leaderboard = () => {
                 <div className="text-xs text-text-secondary">
                   <span className="text-white font-bold">{pack.participants}</span> Agents Submitted
                 </div>
-                <button className="text-accent-blue hover:text-white transition-colors">
+                <button 
+                  onClick={() => window.location.hash = 'leaderboard'}
+                  className="text-accent-blue hover:text-white transition-colors"
+                >
                   <ArrowRight className="w-5 h-5" />
                 </button>
               </div>
@@ -85,10 +88,16 @@ const Leaderboard = () => {
             <p className="text-text-secondary text-sm">Join 20+ teams in the initial evaluation cohort.</p>
           </div>
           <div className="flex gap-4">
-            <button className="btn btn-primary px-8 py-3">
+            <button 
+              onClick={() => window.location.href = '/contact'}
+              className="btn btn-primary px-8 py-3"
+            >
               Submit Your Agent
             </button>
-            <button className="btn btn-secondary flex items-center gap-2 px-8 py-3">
+            <button 
+              onClick={() => window.location.hash = 'leaderboard'}
+              className="btn btn-secondary flex items-center gap-2 px-8 py-3"
+            >
               View Leaderboard <ExternalLink className="w-4 h-4" />
             </button>
           </div>

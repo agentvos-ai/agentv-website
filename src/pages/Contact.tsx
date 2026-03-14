@@ -1,14 +1,56 @@
 import { motion } from 'framer-motion';
 import { Mail, MessageSquare, Send, CheckCircle2, Globe, Linkedin, Twitter, Github } from 'lucide-react';
 import { useState } from 'react';
+import { submitContactRequest } from '../lib/actions';
+import { ContactData } from '../lib/definitions';
+
+const DiscordIcon = ({ className }: { className?: string }) => (
+  <svg 
+    viewBox="0 0 24 24" 
+    fill="currentColor" 
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.006 14.006 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+  </svg>
+);
 
 export default function Contact() {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState<string>('');
+  const [formData, setFormData] = useState<ContactData>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    company: '',
+    title: '',
+    industry: undefined as any,
+    subject: 'General Inquiry',
+    message: ''
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
-    setTimeout(() => setStatus('success'), 1500);
+    
+    try {
+      const result = await submitContactRequest(formData);
+      if (result.success) {
+        setStatus('success');
+      } else {
+        setStatus('error');
+        setErrorMsg(result.error || 'Failed to send message. Please try again.');
+      }
+    } catch (error: any) {
+      setStatus('error');
+      setErrorMsg(error.message || 'An unexpected error occurred. Please try again.');
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev: ContactData) => ({ ...prev, [name]: value }));
   };
 
   return (
@@ -35,7 +77,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Email</div>
-                  <div className="text-lg font-bold">hello@agenteval.ai</div>
+                  <div className="text-lg font-bold">ai.eval.harness.contact+enterprise@gmail.com</div>
                 </div>
               </div>
 
@@ -44,7 +86,7 @@ export default function Contact() {
                   <Globe className="w-6 h-6 text-accent-green" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Heredia Office</div>
+                  <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Location</div>
                   <div className="text-lg font-bold">San Francisco, CA</div>
                 </div>
               </div>
@@ -55,16 +97,34 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Support</div>
-                  <div className="text-lg font-bold">Join our Discord Community</div>
+                  <a 
+                    href="https://discord.gg/agenteval" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="text-lg font-bold hover:text-purple-400 transition-colors"
+                  >
+                    Join our Discord Community
+                  </a>
                 </div>
               </div>
             </div>
 
             <div className="mt-16 pt-12 border-t border-white/5 flex gap-6">
-              {[Github, Twitter, Linkedin].map((Icon, i) => (
-                <button key={i} className="text-text-muted hover:text-white transition-colors">
-                  <Icon className="w-5 h-5" />
-                </button>
+              {[
+                { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness", color: "hover:text-white" },
+                { Icon: Twitter, href: "https://x.com/agenteval_os", color: "hover:text-[#1DA1F2]" },
+                { Icon: Linkedin, href: "https://linkedin.com/company/agenteval-os", color: "hover:text-[#0077b5]" },
+                { Icon: DiscordIcon, href: "https://discord.gg/agenteval", color: "hover:text-[#5865F2]" }
+              ].map((item, i) => (
+                <a 
+                  key={i} 
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`text-text-muted transition-colors ${item.color}`}
+                >
+                  <item.Icon className="w-5 h-5" />
+                </a>
               ))}
             </div>
           </motion.div>
@@ -88,28 +148,119 @@ export default function Contact() {
                 </motion.div>
                 <h2 className="text-3xl font-bold mb-4">Message Sent!</h2>
                 <p className="text-text-secondary">We'll get back to you shortly.</p>
+                <button 
+                  onClick={() => setStatus('idle')}
+                  className="mt-8 text-accent-blue hover:underline font-bold"
+                >
+                  Send another message
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-text-muted">First Name</label>
-                    <input type="text" required placeholder="Najeed" className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" />
+                    <input 
+                      type="text" 
+                      name="firstName"
+                      required 
+                      value={formData.firstName}
+                      onChange={handleChange}
+                      placeholder="Najeed" 
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" 
+                    />
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Last Name</label>
-                    <input type="text" required placeholder="Khan" className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" />
+                    <input 
+                      type="text" 
+                      name="lastName"
+                      required 
+                      value={formData.lastName}
+                      onChange={handleChange}
+                      placeholder="Khan" 
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" 
+                    />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Work Email</label>
-                  <input type="email" required placeholder="you@company.com" className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" />
+                  <input 
+                    type="email" 
+                    name="email"
+                    required 
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@company.com" 
+                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" 
+                  />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Phone (Optional)</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+1 (555) 000-0000"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Company (Optional)</label>
+                    <input
+                      type="text"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      placeholder="ACME Corp"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Job Title (Optional)</label>
+                    <input
+                      type="text"
+                      name="title"
+                      value={formData.title}
+                      onChange={handleChange}
+                      placeholder="AI Architect"
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Industry (Optional)</label>
+                    <select
+                      name="industry"
+                      value={formData.industry || ''}
+                      onChange={handleChange}
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary"
+                    >
+                      <option value="">Select Industry</option>
+                      <option value="finance">Finance</option>
+                      <option value="healthcare">Healthcare</option>
+                      <option value="manufacturing">Manufacturing</option>
+                      <option value="telecom">Telecom</option>
+                      <option value="government">Government</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Subject</label>
-                  <select className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary">
+                  <select 
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary"
+                  >
                     <option>General Inquiry</option>
                     <option>Enterprise Partnership</option>
                     <option>Technical Support</option>
@@ -119,7 +270,15 @@ export default function Contact() {
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Message</label>
-                  <textarea rows={5} required placeholder="Tell us how we can help..." className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors resize-none" />
+                  <textarea 
+                    name="message"
+                    rows={5} 
+                    required 
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Tell us how we can help..." 
+                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors resize-none" 
+                  />
                 </div>
 
                 <button
@@ -132,6 +291,11 @@ export default function Contact() {
                     </span>
                   )}
                 </button>
+                {status === 'error' && (
+                  <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-bold mt-4">
+                    {errorMsg}
+                  </div>
+                )}
               </form>
             )}
           </motion.div>

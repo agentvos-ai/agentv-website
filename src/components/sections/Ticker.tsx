@@ -10,18 +10,32 @@ const Ticker = () => {
       <div className="flex animate-ticker whitespace-nowrap">
         {[...Array(2)].map((_, i) => (
           <div key={i} className="flex items-center">
-            <span className="text-sm font-mono text-text-muted uppercase tracking-[0.3em] px-12">
-              Trusted by: <span className="text-white font-bold ml-2">AI Startups</span>
+            <span className="text-[10px] font-mono text-text-muted uppercase tracking-[0.3em] pl-12 pr-4 italic">
+              Trusted by:
             </span>
-            <span className="text-white/20">•</span>
-            <span className="text-sm font-mono text-text-muted uppercase tracking-[0.3em] px-12">
-              <span className="text-white font-bold">Research Labs</span>
-            </span>
-            <span className="text-white/20">•</span>
-            <span className="text-sm font-mono text-text-muted uppercase tracking-[0.3em] px-12">
-              <span className="text-white font-bold">Enterprise AI Teams</span>
-            </span>
-            <span className="text-white/20">•</span>
+            {[
+              "Developers",
+              "Product Managers",
+              "CTOs & Architects",
+              "Head of AI",
+              "Security & Compliance",
+              "Platform Engineers",
+              "ML Ops",
+              "System Integrators",
+              "AI Researchers",
+              "Evaluation Engineers",
+              "Reliability Ops",
+              "Agentic Startups"
+            ].map((entity, j) => (
+              <div key={j} className="flex items-center">
+                <span className="text-[10px] font-mono text-text-muted uppercase tracking-[0.3em] px-12 group flex items-center gap-3">
+                  <span className="text-white/80 group-hover:text-accent-green transition-colors font-bold whitespace-nowrap">
+                    {entity}
+                  </span>
+                </span>
+                <span className="text-white/10 text-xs">•</span>
+              </div>
+            ))}
           </div>
         ))}
       </div>
