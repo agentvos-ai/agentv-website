@@ -86,13 +86,13 @@ const Pricing = () => {
                   : 'border-white/10 bg-white/[0.02]'
               } group`}
             >
-              <div className={`absolute -inset-px rounded-[2.5rem] bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity blur-md`}></div>
-              <div className="relative h-full flex flex-col">
               {tier.badge && (
                 <div className={`absolute -top-4 left-1/2 -translate-x-1/2 ${tier.badgeBg} text-white text-[10px] uppercase font-bold px-4 py-1.5 rounded-full tracking-widest shadow-lg z-20 whitespace-nowrap`}>
                   {tier.badge}
                 </div>
               )}
+              <div className={`absolute -inset-px rounded-[2.5rem] bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity blur-md`}></div>
+              <div className="relative h-full flex flex-col">
               <h3 className={`text-2xl font-bold mb-2 tracking-tight ${tier.badge ? `group-hover:text-white` : `group-hover:text-accent-green`} transition-colors`}>{tier.name}</h3>
               <div className="flex items-baseline gap-1 mb-6">
                 <span className="text-5xl font-extrabold tracking-tighter">{tier.price}</span>
