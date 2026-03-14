@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, User, Building2, Briefcase, Mail, CheckCircle2, Download, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { captureLead } from '../../lib/actions';
 
 interface LeadCaptureModalProps {
   isOpen: boolean;
@@ -10,13 +11,27 @@ interface LeadCaptureModalProps {
 }
 
 export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetType }: LeadCaptureModalProps) {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    role: ''
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
-    // Simulate API call
-    setTimeout(() => setStatus('success'), 1500);
+    const result = await captureLead({
+      ...formData,
+      assetTitle,
+      assetType
+    });
+    if (result.success) {
+      setStatus('success');
+    } else {
+      setStatus('error');
+    }
   };
 
   return (
@@ -84,6 +99,11 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    {status === 'error' && (
+                      <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold text-center">
+                        Connection error. Please check your network.
+                      </div>
+                    )}
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Full Name</label>
                       <div className="relative group">
@@ -91,6 +111,8 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                          <input 
                            type="text" 
                            required 
+                           value={formData.name}
+                           onChange={(e) => setFormData({...formData, name: e.target.value})}
                            placeholder="Enter your name" 
                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
                          />
@@ -104,6 +126,8 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                          <input 
                            type="email" 
                            required 
+                           value={formData.email}
+                           onChange={(e) => setFormData({...formData, email: e.target.value})}
                            placeholder="name@company.com" 
                            className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
                          />
@@ -118,6 +142,8 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                            <input 
                              type="text" 
                              required 
+                             value={formData.company}
+                             onChange={(e) => setFormData({...formData, company: e.target.value})}
                              placeholder="Company" 
                              className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
                            />
@@ -130,6 +156,8 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                            <input 
                              type="text" 
                              required 
+                             value={formData.role}
+                             onChange={(e) => setFormData({...formData, role: e.target.value})}
                              placeholder="e.g. CTO" 
                              className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
                            />

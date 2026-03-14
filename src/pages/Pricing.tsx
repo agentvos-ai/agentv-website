@@ -1,29 +1,9 @@
 import { motion } from 'framer-motion';
-import { Check, Zap, Globe, ExternalLink } from 'lucide-react';
+import { Check, Zap, Globe, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import FeatureComparison from '../components/ui/FeatureComparison';
 
 export default function Pricing() {
-  const plans = [
-    {
-      name: 'Community Edition',
-      price: '$0',
-      period: '',
-      desc: 'The open-source foundation for developers and researchers.',
-      features: [
-        'Evaluation Engine & Hooks',
-        'JSON Schemas & AES Foundation',
-        '4,600+ Open Benchmark Scenarios',
-        'Pass@k Multi-attempt Scoring',
-        'Local React Native App',
-        'Community Support'
-      ],
-      icon: Zap,
-      color: 'text-accent-blue',
-      btn: 'Download OSS Core',
-      secondary: true
-    }
-  ];
 
   return (
     <div className="pt-32 pb-20">
@@ -43,84 +23,135 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {plans.map((plan) => (
+        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          {[
+            {
+              name: 'FOSS Foundation',
+              price: '$0',
+              period: '',
+              desc: 'Our gift to the community. A high-fidelity evaluation foundation.',
+              features: [
+                'Core Eval Engine & Hooks',
+                'JSON Schemas & AES Framework',
+                '4,600+ Open Benchmark Scenarios',
+                'Pass@k Multi-attempt Scoring',
+                'Standard JSONL Workflows',
+                'Community Support'
+              ],
+              icon: Zap,
+              color: 'accent-green',
+              borderClass: 'border-accent-green/30',
+              bgClass: 'bg-accent-green/[0.03]',
+              badgeBg: 'bg-accent-green',
+              shadowClass: 'shadow-[0_0_80px_rgba(0,255,148,0.05)]',
+              btn: 'Download OSS Core',
+              path: "https://github.com/najeed/ai-agent-eval-harness",
+              isExternal: true
+            },
+            {
+              name: 'SaaS Growth',
+              price: 'Connect',
+              period: '',
+              desc: 'Verification-as-a-Service for scaling teams.',
+              features: [
+                'Public Category Leaderboards',
+                'Proof of Performance Badges',
+                'Native Adapters (OpenAI, Gemini, Anthropic, Ollama, Grok)',
+                'Token-optimized VaaS Run',
+                'Priority Support Early Access',
+                'Shadow Mode Evaluation'
+              ],
+              icon: Globe,
+              color: 'accent-blue',
+              borderClass: 'border-accent-blue/30',
+              bgClass: 'bg-accent-blue/[0.03]',
+              badgeBg: 'bg-accent-blue',
+              shadowClass: 'shadow-[0_0_80px_rgba(56,189,248,0.1)]',
+              btn: 'Request Early Access',
+              path: "/book-demo",
+              badge: 'Recommended for Vendors and Power Users'
+            },
+            {
+              name: 'Enterprise Edition',
+              price: 'Custom',
+              period: '',
+              desc: 'Hardened OS for high-stakes environments.',
+              features: [
+                'PII Redaction Pods',
+                'WORM Audit Logs',
+                'Air-gapped Deployment',
+                'Regulatory Audit Packs',
+                '24/7 Priority Support',
+                'Adaptive Sandbox Controls'
+              ],
+              icon: Shield,
+              color: 'accent-purple',
+              borderClass: 'border-accent-purple/30',
+              bgClass: 'bg-accent-purple/[0.03]',
+              badgeBg: 'bg-accent-purple',
+              shadowClass: 'shadow-[0_0_80px_rgba(168,85,247,0.15)]',
+              btn: 'Request Enterprise Audit',
+              path: "/contact",
+              isExternal: false,
+              badge: 'Recommended for Mission Critical Ops'
+            }
+          ].map((plan, i) => (
             <motion.div
               key={plan.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="relative p-10 rounded-[2.5rem] border border-white/10 bg-white/5 flex flex-col"
+              transition={{ delay: i * 0.1 }}
+              className={`relative p-10 rounded-[2.5rem] border transition-all hover:-translate-y-2 ${plan.badge ? `${plan.borderClass} ${plan.bgClass} ${plan.shadowClass}` : 'border-white/10 bg-white/5'} flex flex-col group`}
             >
+              <div className={`absolute -inset-px rounded-[2.5rem] border border-transparent group-hover:${plan.borderClass} transition-all blur-md`}></div>
+              <div className="relative h-full flex flex-col">
+              {plan.badge && (
+                 <div className={`absolute -top-14 left-1/2 -translate-x-1/2 ${plan.badgeBg} text-white text-[10px] uppercase font-bold px-4 py-1.5 rounded-full tracking-widest shadow-lg z-20 whitespace-nowrap`}>
+                   {plan.badge}
+                 </div>
+              )}
               <div className="flex items-center gap-4 mb-8">
-                <div className={`p-4 rounded-2xl bg-white/5 ${plan.color}`}>
+                <div className={`p-4 rounded-2xl bg-white/5 text-${plan.color} group-hover:scale-110 transition-transform`}>
                   <plan.icon className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold">{plan.name}</h3>
-                  <p className="text-sm text-text-secondary">{plan.desc}</p>
+                  <h3 className="text-2xl font-bold tracking-tight">{plan.name}</h3>
                 </div>
               </div>
               <div className="mb-10">
-                <span className="text-5xl font-bold tracking-tighter">{plan.price}</span>
+                <span className="text-5xl font-extrabold tracking-tighter">{plan.price}</span>
                 {plan.period && <span className="text-text-secondary ml-2 font-medium">{plan.period}</span>}
               </div>
-              <ul className="space-y-5 mb-12 flex-1">
+              <p className="text-sm text-text-secondary mb-10 leading-relaxed font-medium min-h-[40px]">{plan.desc}</p>
+              <ul className="space-y-5 mb-12 flex-1 pt-8 border-t border-white/5">
                 {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-center gap-4 text-sm font-medium">
-                    <Check className={`w-5 h-5 shrink-0 ${plan.color}`} />
+                  <li key={feat} className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-wider text-text-muted group-hover:text-white transition-colors">
+                    <Check className={`w-4 h-4 shrink-0 text-${plan.color}`} />
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
-              <button className="w-full py-4 rounded-2xl font-bold text-lg bg-white/10 hover:bg-white/20 transition-all">
-                {plan.btn}
-              </button>
+              {plan.isExternal ? (
+                <a 
+                  href={plan.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full py-4 rounded-2xl font-bold text-base text-center transition-all ${plan.badge ? `bg-${plan.color} text-white` : 'bg-white/5 hover:bg-white/10 border border-white/10'}`}
+                >
+                  {plan.btn}
+                </a>
+              ) : (
+                <Link 
+                  to={plan.path}
+                  className={`w-full py-4 rounded-2xl font-bold text-base text-center transition-all ${plan.badge ? `${plan.badgeBg} text-white shadow-xl group-hover:scale-[1.02]` : 'bg-white/5 hover:bg-white/10 border border-white/10'}`}
+                >
+                  {plan.btn}
+                </Link>
+              )}
+              </div>
             </motion.div>
           ))}
-
-          {/* Enterprise Edition */}
-          <div className="glass-card p-10 relative overflow-hidden group hover:border-accent-blue transition-all">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-accent-blue/5 blur-3xl rounded-full"></div>
-            <div className="mb-8">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-4 rounded-2xl bg-white/5 text-accent-green">
-                  <Globe className="w-8 h-8" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold mb-2">Enterprise Edition</h3>
-                  <p className="text-sm text-text-secondary">Industrial governance & audit-grade intelligence.</p>
-                </div>
-              </div>
-            </div>
-            <div className="mb-10">
-              <span className="text-5xl font-bold tracking-tighter">Custom</span>
-              <div className="text-sm text-accent-blue font-bold mt-2 uppercase tracking-widest">Enterprise Pilots Open</div>
-            </div>
-            <ul className="space-y-5 mb-12 flex-1">
-              {[
-                'Certified Evaluation Reports',
-                'Private Execution Labs',
-                'Enterprise Service Bus Integration',
-                'Air-gapped Deployment Options',
-                'Automatic PII Redaction',
-                'Turn-key Compliance (HIPAA, GDPR)',
-                'WORM Audit Logs',
-                '24/7 Priority Support'
-              ].map((feat) => (
-                <li key={feat} className="flex items-center gap-4 text-sm font-medium">
-                  <Check className="w-5 h-5 shrink-0 text-accent-blue" />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-            <Link 
-              to="/contact" 
-              className="btn btn-secondary w-full py-4 font-bold flex items-center justify-center gap-2"
-            >
-              Request Enterprise Audit <ExternalLink className="w-4 h-4 text-accent-blue" />
-            </Link>
-          </div>
         </div>
 
         {/* Early Adopter Program */}

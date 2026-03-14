@@ -4,18 +4,18 @@ const HowItWorks = () => {
   const steps = [
     {
       icon: Search,
-      title: "Standardized Scenarios",
-      description: "Test agents on structured, repeatable tasks designed to surface edge cases and logic failures."
+      title: "Attack",
+      description: "Mutator Engine injects typos and ambiguity to test agent edge-resistance."
     },
     {
       icon: Zap,
-      title: "Flight Recorder & Replay",
-      description: "Inspect every step of an agent's reasoning process with deep-trace visual debugging and replay."
+      title: "Judge",
+      description: "Luna-Judge automatically scores trajectories based on multi-attempt rubrics."
     },
     {
       icon: CheckCircle,
-      title: "Public Benchmarks",
-      description: "Compare your agent against the first open, transparent leaderboard for agentic systems."
+      title: "Deploy",
+      description: "Export certified reports and artifacts for industrial deployment."
     }
   ];
 
@@ -23,9 +23,9 @@ const HowItWorks = () => {
     <section id="architecture" className="bg-bg-dark border-t border-glass-border">
       <div className="section-container">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Our Framework Enables</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tighter">The Standard <span className="text-accent-green">Workflow</span></h2>
           <p className="text-text-secondary max-w-xl mx-auto">
-            ai-agent-eval-harness makes evaluation reproducible and transparent.
+            AgentEval OS makes evaluation reproducible and transparent.
           </p>
         </div>
 

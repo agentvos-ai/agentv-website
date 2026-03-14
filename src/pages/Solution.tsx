@@ -11,14 +11,116 @@ export default function Solution() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-20"
         >
-          <span className="version-badge mb-4">The Solution</span>
+          <span className="version-badge mb-4">The Verification OS</span>
           <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-6">
             Engineered for <span className="text-gradient">Open Core Trust</span>
           </h1>
-          <p className="text-xl text-text-secondary leading-relaxed">
+          <p className="text-xl text-text-secondary leading-relaxed mb-10">
             AgentEval follows an Open Core model: providing a robust, open-source evaluation engine for researchers and developers, while delivering high-assurance governance for the global enterprise.
           </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/5 border border-white/10 rounded-3xl p-8 mb-12">
+            <div>
+              <div className="text-4xl font-bold text-white mb-2">91%</div>
+              <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold">Industry Adoption</div>
+              <p className="text-[10px] text-text-muted/60 mt-1">Teams moving agents to production</p>
+            </div>
+            <div className="border-y md:border-y-0 md:border-x border-white/10 py-6 md:py-0">
+              <div className="text-4xl font-bold text-red-400 mb-2">76%</div>
+              <div className="text-[10px] text-red-400/70 uppercase tracking-widest font-bold">Industry Failure</div>
+              <p className="text-[10px] text-red-400/40 mt-1">Tasks failing without verification OS</p>
+            </div>
+            <div>
+              <div className="text-4xl font-bold text-accent-blue mb-2">2%</div>
+              <div className="text-[10px] text-accent-blue/70 uppercase tracking-widest font-bold">Enterprise Success</div>
+              <p className="text-[10px] text-accent-blue/40 mt-1">Teams automating at scale safely</p>
+            </div>
+          </div>
+          <p className="text-sm italic text-text-muted">2026 is the year 'vibe checks' became an existential liability.</p>
         </motion.div>
+
+        <section className="mb-32">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4 tracking-tighter uppercase italic">Thrice The <span className="text-gradient">Thrill</span></h2>
+            <p className="text-text-secondary max-w-xl mx-auto">Three distinct offerings engineered for transparency, scale, and high-assurance governance.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 relative">
+            {/* Background Glows for Cards */}
+            <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-full h-[500px] bg-accent-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
+            
+            {[
+              {
+                title: 'FOSS Foundation',
+                color: 'accent-green',
+                borderClass: 'border-accent-green/20',
+                bgClass: 'bg-accent-green/10',
+                textClass: 'text-accent-green',
+                dotClass: 'bg-accent-green/40',
+                ringClass: 'ring-accent-green/5',
+                desc: 'Our gift to the community. A high-fidelity evaluation OS with 4,600+ industrial scenarios to help developers move past "vibe checks" and build verifiable AI.',
+                features: ['Industry Benchmark Sets', 'Core Architecture Hooks', 'pass@k Multi-attempt Scoring'],
+                tag: 'OPEN CORE'
+              },
+              {
+                title: 'SaaS Growth',
+                color: 'accent-blue',
+                borderClass: 'border-accent-blue/20',
+                bgClass: 'bg-accent-blue/10',
+                textClass: 'text-accent-blue',
+                dotClass: 'bg-accent-blue/40',
+                ringClass: 'ring-accent-blue/5',
+                desc: 'Verification-as-a-Service provides badge certifications for vendors and hosts public category leaderboards to showcase agent performance.',
+                features: ['Public Leaderboards', 'Native Adapters (OpenAI, Gemini, Anthropic, Ollama, Grok)', 'Proof of Performance'],
+                tag: 'SCALING'
+              },
+              {
+                title: 'Enterprise Edition',
+                color: 'accent-purple',
+                borderClass: 'border-accent-purple/20',
+                bgClass: 'bg-accent-purple/10',
+                textClass: 'text-accent-purple',
+                dotClass: 'bg-accent-purple/40',
+                ringClass: 'ring-accent-purple/5',
+                btn: "Request Enterprise Audit",
+                desc: 'A hardened OS for high-stakes environments featuring self-hosted, air-gapped instances with premium turn-key regulatory audit packs.',
+                features: ['Regulatory Compliance', 'PII Redaction Pods', 'WORM Audit Logging'],
+                tag: 'GOVERNANCE'
+              }
+            ].map((flavor, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="group relative"
+              >
+                <div className={`absolute -inset-px rounded-[2rem] bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity blur-sm`}></div>
+                <div className="relative h-full glass-card p-10 flex flex-col border-white/5 group-hover:border-white/10 transition-all rounded-[2rem]">
+                  <div className="flex justify-between items-start mb-8">
+                    <div className={`px-3 py-1 rounded-full ${flavor.bgClass} border ${flavor.borderClass} ${flavor.textClass} text-[9px] font-bold tracking-widest uppercase`}>
+                      {flavor.tag}
+                    </div>
+                  </div>
+                  <h3 className={`text-2xl font-bold mb-4 text-white group-hover:${flavor.textClass} transition-colors tracking-tight`}>
+                    {flavor.title}
+                  </h3>
+                  <p className="text-text-secondary text-sm leading-relaxed mb-8 flex-grow">
+                    {flavor.desc}
+                  </p>
+                  <ul className="space-y-4 pt-8 border-t border-white/5">
+                    {flavor.features.map((feat, j) => (
+                      <li key={j} className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-wider text-text-muted group-hover:text-white transition-colors">
+                        <div className={`w-1.5 h-1.5 rounded-full ${flavor.dotClass} ring-4 ${flavor.ringClass}`}></div>
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
 
         {/* Feature Sections */}
         <div className="space-y-32">
@@ -38,7 +140,7 @@ export default function Solution() {
               </div>
               <h3 className="text-4xl font-bold mb-6 tracking-tight">Evaluate without <span className="text-accent-green">code changes</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Our "Zero-Touch" architecture allows you to attach AgentEval to any existing agentic workflow. No SDK instrumentation required for baseline tracing—just connect your adapter and start measuring.
+                Our "Zero-Touch" architecture allows you to attach AgentEval to any existing agentic workflow. No SDK instrumentation required for baseline tracing - just connect your adapter and start measuring.
               </p>
               <ul className="space-y-4">
                 {[
@@ -62,13 +164,13 @@ export default function Solution() {
             >
               <div className="absolute inset-0 bg-accent-green/5 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
               <div className="relative font-mono text-sm space-y-2">
-                <div className="text-text-muted"># Attach AgentEval to running process</div>
+                <div className="text-text-muted"># Initialize 60-second quickstart</div>
                 <div className="flex gap-2">
                   <span className="text-accent-blue">$</span>
-                  <span className="text-white">agenteval attach --pid 4208</span>
+                  <span className="text-white">eval-harness quickstart</span>
                 </div>
                 <div className="text-accent-green mt-4">✓ Monitoring active...</div>
-                <div className="text-accent-green">✓ Brahma Tracing initialized</div>
+                <div className="text-accent-green">✓ AES Tracing initialized</div>
                 <div className="text-accent-green">✓ Capturing transition events</div>
               </div>
             </motion.div>
@@ -87,11 +189,11 @@ export default function Solution() {
                 <div className="p-3 rounded-xl bg-accent-blue/10 text-accent-blue">
                   <Activity className="w-6 h-6" />
                 </div>
-                <h2 className="text-3xl font-bold">Brahma Engine</h2>
+                <h2 className="text-3xl font-bold">Evaluation Engine</h2>
               </div>
               <h3 className="text-4xl font-bold mb-6 tracking-tight">The world's first <span className="text-accent-blue">true agent tracer</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Most tracers only see I/O. Brahma sees the latent thought process. Every token, every state transition, and every internal decision is captured in high-fidelity execution graphs.
+                Most tracers only see I/O. Our engine sees the latent thought process. Every token, every state transition, and every internal decision is captured in high-fidelity execution graphs.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 {[
@@ -131,25 +233,25 @@ export default function Solution() {
               transition={{ duration: 0.8 }}
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-xl bg-purple-400/10 text-purple-400">
+                <div className="p-3 rounded-xl bg-accent-purple/10 text-accent-purple">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <h2 className="text-3xl font-bold">Enterprise Guardrails</h2>
               </div>
-              <h3 className="text-4xl font-bold mb-6 tracking-tight">Governance <span className="text-purple-400">at scale</span>.</h3>
+              <h3 className="text-4xl font-bold mb-6 tracking-tight">Governance <span className="text-accent-purple">at scale</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
                 Define the boundaries for your agents. Implement RAG security, tool-use restrictions, and human-in-the-loop approvals for sensitive operations.
               </p>
               <div className="space-y-6">
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                  <Layers className="text-purple-400 w-6 h-6 shrink-0" />
+                  <Layers className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
-                    <h4 className="font-bold mb-1">RAG Policy Engine</h4>
-                    <p className="text-sm text-text-secondary">Enforce document-level permissions at the retrieval step.</p>
+                    <h4 className="font-bold mb-1">Compliance Packs</h4>
+                    <p className="text-sm text-text-secondary">Enforce regulatory alignment at the reasoning step.</p>
                   </div>
                 </div>
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                  <Cpu className="text-purple-400 w-6 h-6 shrink-0" />
+                  <Cpu className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
                     <h4 className="font-bold mb-1">Adaptive Sandbox</h4>
                     <p className="text-sm text-text-secondary">Automatically restrict agent capabilities based on real-time threat detection.</p>
@@ -166,7 +268,7 @@ export default function Solution() {
               {/* Security Monitor UI */}
               <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-purple-400" />
+                  <ShieldCheck className="w-5 h-5 text-accent-purple" />
                   <span className="font-bold">Security Monitor</span>
                 </div>
                 <span className="text-xs px-2 py-1 rounded bg-accent-green/20 text-accent-green font-bold">ACTIVE</span>
