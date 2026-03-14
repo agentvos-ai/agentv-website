@@ -25,14 +25,14 @@ const Footer = () => {
           <div className="lg:col-span-5 md:col-span-6">
             <Link to="/" className="flex items-center gap-2 mb-8 group cursor-pointer">
               <div className="bg-transparent p-1.5 rounded-xl transition-transform group-hover:rotate-3 group-hover:scale-105">
-                <img src={logo} alt="AgentEval Logo" className="w-10 h-10 object-contain" />
+                <img src={logo} alt="AgentEval Logo" className="w-10 h-10 object-contain invert opacity-80" />
               </div>
               <span className="text-2xl font-bold tracking-tighter">
-                Agent<span className="text-accent-green">Eval</span>
+                Agent<span className="text-accent-indigo">Eval</span>
               </span>
             </Link>
             <p className="text-text-secondary max-w-sm mb-10 text-base leading-relaxed">
-              The operational standard for multi-agent reliability. Open core, enterprise ready, and built for the future of autonomous systems.
+              Verification as Code for autonomous agents. Independent audits, behavioral trust scores, and regulatory alignment.
             </p>
             <div className="flex gap-5">
               {[
@@ -72,7 +72,7 @@ const Footer = () => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }
                     }}
-                    className="text-text-muted hover:text-accent-green transition-colors flex items-center gap-2"
+                    className="text-text-muted hover:text-accent-indigo transition-colors flex items-center gap-2"
                   >
                     {item.name}
                   </Link>
@@ -98,7 +98,7 @@ const Footer = () => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }
                     }}
-                    className="text-text-muted hover:text-accent-green transition-colors"
+                    className="text-text-muted hover:text-accent-indigo transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -114,20 +114,20 @@ const Footer = () => {
         
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-sm text-text-muted font-mono">
-            &copy; 2026 AgentEval. Reimagining AI Reliability.
+            &copy; 2026 AgentEval. Support for EU AI Act & Audit-ready statements.
           </div>
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2 group">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-green opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-green"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-indigo opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-indigo"></span>
               </span>
-              <span className="text-[10px] text-text-muted uppercase font-bold tracking-widest group-hover:text-white transition-colors">System Operational</span>
+              <span className="text-[10px] text-text-muted uppercase font-bold tracking-widest group-hover:text-white transition-colors">Audit Integrity Verified</span>
             </div>
             <div className="h-4 w-px bg-white/10 hidden sm:block"></div>
             <div className="flex gap-6 text-sm">
               <a href="#" className="text-text-muted hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="text-text-muted hover:text-white transition-colors">Terms</a>
+              <a href="#" className="text-text-muted hover:text-white transition-colors">EU AI Act Compliance</a>
             </div>
           </div>
         </div>

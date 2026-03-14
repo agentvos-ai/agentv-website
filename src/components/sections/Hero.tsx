@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal, Zap, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import LeadCaptureModal from '../ui/LeadCaptureModal';
+import MetricBar from '../ui/MetricBar';
 
 class Particle {
   x: number;
@@ -42,7 +42,12 @@ class Particle {
   }
 }
 
-const Hero = () => {
+interface HeroProps {
+  headline?: string;
+  onCtaClick?: (ctaName: string) => void;
+}
+
+const Hero = ({ headline, onCtaClick }: HeroProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isLeadOpen, setIsLeadOpen] = useState(false);
 
@@ -119,40 +124,45 @@ const Hero = () => {
       {/* Hero Content */}
       <div className="container relative z-10 grid md:grid-cols-2 items-center gap-12">
         <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-green/10 border border-accent-green/20 text-accent-green text-xs font-bold uppercase tracking-wider mb-6">
-            <Zap className="w-3 h-3" /> The "Visionary" Update v1.1 is here
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-indigo/10 border border-accent-indigo/20 text-accent-indigo text-[10px] font-bold uppercase tracking-[0.2em] mb-8 shadow-[0_0_20px_rgba(99,102,241,0.1)]">
+            <Zap className="w-3.5 h-3.5" /> The "Enterprise" Update v2.0
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-[1.1]">
-            The Open Benchmark <br />
-            <span className="text-accent-green">for AI Agents</span>
+          <h1 className="text-5xl md:text-8xl font-black mb-8 leading-[1.05] premium-gradient-text">
+            {headline || "Verification as Code: Independent audits for autonomous agents"}
           </h1>
           
           <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-xl">
-            Evaluate, compare, and scale AI agents with the world's most trusted verification engine. 
-            <span className="block mt-4 text-[10px] font-bold text-accent-green/60 uppercase tracking-[0.2em] bg-white/5 py-1 px-3 rounded-full inline-block">
-              AI Industry Index: 91% Adoption · 76% Prod Failure · 2% Safe Scale
-            </span>
+            Run 500+ industry scenarios, get a behavioral trust score and an audit report in &lt; 10 mins.
           </p>
           
           <div className="flex flex-wrap gap-4">
             <button 
               onClick={() => {
-                const el = document.getElementById('leaderboard');
+                onCtaClick?.('Run Demo');
+                const el = document.getElementById('demo-sandbox');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="btn btn-primary px-8 py-4 text-lg"
+              className="btn btn-primary bg-accent-indigo text-white hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] px-8 py-4 text-lg"
             >
-              Join the Leaderboard <ChevronRight className="w-5 h-5 ml-2" />
+              Run the Demo <ChevronRight className="w-5 h-5 ml-2" />
             </button>
-            <Link to="/docs" className="btn btn-secondary px-8 py-4 text-lg">
-              <Terminal className="w-5 h-5 mr-2" /> Run Your First Evaluation
-            </Link>
+            <button 
+              onClick={() => {
+                onCtaClick?.('Install CLI');
+                window.open('https://docs.agenteval.ai', '_blank');
+              }}
+              className="btn btn-secondary px-8 py-4 text-lg"
+            >
+              <Terminal className="w-5 h-5 mr-2" /> Install CLI
+            </button>
           </div>
+
+          <MetricBar />
 
           <div className="mt-12 flex items-center gap-6 text-sm text-text-muted">
             <div className="flex items-center gap-2">
@@ -168,12 +178,16 @@ const Hero = () => {
         
         {/* Visual Element - Mock Dashboard or Hex Grid */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
+          initial={{ opacity: 0, x: 50, scale: 0.95 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
           className="hidden md:block relative"
         >
-          <div className="glass-card p-1 aspect-square max-w-lg mx-auto overflow-hidden relative group">
+          <motion.div 
+            animate={{ y: [0, -15, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="glass-card p-1 aspect-square max-w-lg mx-auto overflow-hidden relative group"
+          >
             <div className="absolute inset-0 bg-accent-green/5 group-hover:bg-accent-green/10 transition-colors pointer-events-none"></div>
             {/* Mock UI visualization */}
             <div className="w-full h-full bg-bg-darker rounded-xl border border-glass-border p-6 flex flex-col gap-4">
@@ -222,11 +236,11 @@ const Hero = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
           
-          {/* Decorative Glow */}
-          <div className="absolute -top-20 -right-20 w-64 h-64 bg-accent-green/20 blur-[100px] rounded-full pointer-events-none"></div>
-          <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-accent-purple/20 blur-[100px] rounded-full pointer-events-none"></div>
+          {/* Decorative Glows */}
+          <div className="absolute -top-10 -right-10 w-80 h-80 bg-accent-indigo/10 blur-[120px] rounded-full pointer-events-none"></div>
+          <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-accent-purple/10 blur-[120px] rounded-full pointer-events-none"></div>
         </motion.div>
       </div>
 
