@@ -25,7 +25,7 @@ const Navbar = () => {
 
   const navItems = [
     { name: 'Run Demo', path: '/#demo-sandbox' },
-    { name: 'Leaderboards', path: '/#leaderboard' },
+    { name: 'Model Wars', path: '/model-wars' },
     { name: 'Docs', path: '/docs' },
     { name: 'Pricing', path: '/pricing' },
     { name: 'Contact', path: '/contact' },

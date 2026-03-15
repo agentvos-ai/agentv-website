@@ -4,6 +4,7 @@ import ScrollToTop from './components/layout/ScrollToTop';
 import Home from './pages/Home';
 import Solution from './pages/Solution';
 import Docs from './pages/Docs';
+import ModelWars from './pages/ModelWars';
 import PricingPage from './pages/Pricing';
 import Blog from './pages/Blog';
 import Company from './pages/Company';
@@ -20,6 +21,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="solution" element={<Solution />} />
           <Route path="docs" element={<Docs />} />
+          <Route path="model-wars" element={<ModelWars />} />
           <Route path="pricing" element={<PricingPage />} />
           <Route path="blog" element={<Blog />} />
           <Route path="company" element={<Company />} />

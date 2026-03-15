@@ -61,6 +61,7 @@ const Footer = () => {
                 { name: 'Solution', path: '/solution' },
                 { name: 'Docs', path: '/docs' },
                 { name: 'Security', path: '/solution#governance' },
+                { name: 'Model Wars', path: '/model-wars' },
                 { name: 'Pricing', path: '/#pricing' },
                 { name: 'Insights', path: '/#insights' }
               ].map((item) => (
