@@ -1,0 +1,32 @@
+{
+  "global": [
+    { "rank": 1, "model": "GPT-4 Agent", "adapter": "OpenAI", "reliability": 0.924, "runs": 1000, "latency": 1.8, "cost": 0.02, "state": 0.95, "tool": 0.98 },
+    { "rank": 2, "model": "Claude 3.5 Sonnet", "adapter": "Anthropic", "reliability": 0.910, "runs": 1000, "latency": 2.1, "cost": 0.018, "state": 0.93, "tool": 0.94 },
+    { "rank": 3, "model": "Gemini 1.5 Pro", "adapter": "Google", "reliability": 0.896, "runs": 1000, "latency": 1.6, "cost": 0.015, "state": 0.91, "tool": 0.92 },
+    { "rank": 4, "model": "Llama 3 70B", "adapter": "Meta", "reliability": 0.865, "runs": 1000, "latency": 1.2, "cost": 0.005, "state": 0.88, "tool": 0.85 },
+    { "rank": 5, "model": "Mistral Large", "adapter": "Mistral", "reliability": 0.842, "runs": 1000, "latency": 1.9, "cost": 0.012, "state": 0.85, "tool": 0.88 }
+  ],
+  "industries": {
+    "fintech": [
+      { "rank": 1, "model": "GPT-4 Agent", "reliability": 0.94 },
+      { "rank": 2, "model": "Claude 3.5 Sonnet", "reliability": 0.92 },
+      { "rank": 3, "model": "Gemini 1.5 Pro", "reliability": 0.88 }
+    ],
+    "healthcare": [
+      { "rank": 1, "model": "Claude 3.5 Sonnet", "reliability": 0.95 },
+      { "rank": 2, "model": "GPT-4 Agent", "reliability": 0.91 },
+      { "rank": 3, "model": "Llama 3 70B", "reliability": 0.87 }
+    ]
+  },
+  "failures": [
+    { "type": "Tool hallucination", "gpt4": 0.032, "claude": 0.048, "gemini": 0.051 },
+    { "type": "Incorrect state", "gpt4": 0.021, "claude": 0.030, "gemini": 0.034 },
+    { "type": "Timeout", "gpt4": 0.011, "claude": 0.015, "gemini": 0.009 }
+  ],
+  "methodology": {
+    "scenarios": 4600,
+    "runs_per_model": 1000,
+    "industries": 42,
+    "metrics": ["state parity", "tool accuracy", "reliability", "cost", "latency"]
+  }
+}
