@@ -62,8 +62,8 @@ const Footer = () => {
                 { name: 'Docs', path: '/docs' },
                 { name: 'Security', path: '/solution#governance' },
                 { name: 'Model Wars', path: '/model-wars' },
-                { name: 'Pricing', path: '/#pricing' },
-                { name: 'Insights', path: '/#insights' }
+                { name: 'Pricing', path: '/pricing' },
+                { name: 'Insights', path: '/insights' }
               ].map((item) => (
                 <li key={item.name}>
                   <Link 
@@ -88,7 +88,7 @@ const Footer = () => {
               {[
                 { name: 'About Us', path: '/company' },
                 { name: 'Blog', path: '/blog' },
-                { name: 'Careers', path: '/company' },
+                { name: 'Careers', path: '/company#careers' },
                 { name: 'Contact', path: '/contact' }
               ].map((item) => (
                 <li key={item.name}>
