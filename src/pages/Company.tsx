@@ -46,7 +46,7 @@ export default function Company() {
         </div>
 
         {/* Careers Section */}
-        <div className="max-w-5xl mx-auto">
+        <div id="careers" className="max-w-5xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
               <h2 className="text-4xl font-bold tracking-tighter mb-4">Join the <span className="text-accent-blue">Evaluation Revolution</span></h2>

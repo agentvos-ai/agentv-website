@@ -1,10 +1,15 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Trophy, Download, Share2, ChevronRight, BarChart3, AlertTriangle, Info } from 'lucide-react';
 import ModelWarsTable from '../components/ui/ModelWarsTable';
 import FailureHeatmap from '../components/ui/FailureHeatmap';
 import MethodologyPanel from '../components/ui/MethodologyPanel';
 
+export type RankingTab = 'global' | 'industries' | 'use-cases';
+
 export default function ModelWars() {
+  const [activeTab, setActiveTab] = useState<RankingTab>('global');
+
   return (
     <div className="pt-32 pb-24 min-h-screen bg-bg-dark">
       {/* Hero Section */}
@@ -45,20 +50,30 @@ export default function ModelWars() {
           <div>
             <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
               <Trophy className="text-accent-yellow w-8 h-8" />
-              Global Rankings
+              {activeTab === 'global' ? 'Global Rankings' : activeTab === 'industries' ? 'Industry Performance' : 'Use-Case Efficiency'}
             </h2>
             <p className="text-text-secondary">Updated weekly based on 4,600+ industrial scenarios.</p>
           </div>
           
           <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-white/10">
-            <button className="px-6 py-2 rounded-xl bg-bg-darker text-white text-xs font-bold uppercase tracking-widest border border-white/5 transition-all">Global</button>
-            <button className="px-6 py-2 rounded-xl text-text-muted hover:text-white text-xs font-bold uppercase tracking-widest transition-all">Industries</button>
-            <button className="px-6 py-2 rounded-xl text-text-muted hover:text-white text-xs font-bold uppercase tracking-widest transition-all">Use-Cases</button>
+            {(['global', 'industries', 'use-cases'] as RankingTab[]).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-6 py-2 rounded-xl text-xs font-bold uppercase tracking-widest border transition-all ${
+                  activeTab === tab 
+                    ? 'bg-bg-darker text-white border-white/5 shadow-lg' 
+                    : 'text-text-muted hover:text-white border-transparent'
+                }`}
+              >
+                {tab.replace('-', ' ')}
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="glass-card overflow-hidden border-white/5 bg-slate-900/40 p-0">
-          <ModelWarsTable />
+          <ModelWarsTable activeTab={activeTab} />
         </div>
       </section>
 
