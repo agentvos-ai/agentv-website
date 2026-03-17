@@ -10,7 +10,17 @@ const assets = [
     desc: 'Deep analysis of RCE and prompt injection vulnerabilities in production agents.',
     icon: ShieldCheck,
     color: 'text-red-400',
-    stats: '42 Pages • 12.4k Downloads'
+    stats: '42 Pages • 12.4k Downloads',
+    downloadPath: '/documents/safety-report-placeholder.pdf'
+  },
+  {
+    title: 'Reliability Gap Case Study',
+    type: 'Case Study',
+    desc: 'How mismatched expectations lead to catastrophic agent failures in production.',
+    icon: FileText,
+    color: 'text-accent-indigo',
+    stats: 'Focus: Engineering & ROI',
+    downloadPath: '/documents/reliability-gap-case-study.pdf'
   },
   {
     title: 'Global Bank Case Study',
@@ -18,7 +28,8 @@ const assets = [
     desc: 'How a Fortune 500 bank reduced agent hallucinations by 65% in 3 months.',
     icon: PieChart,
     color: 'text-accent-green',
-    stats: '8 Pages • ROI Analysis included'
+    stats: '8 Pages • ROI Analysis included',
+    downloadPath: '/documents/global-bank-placeholder.pdf'
   },
   {
     title: 'Agentic Infrastructure Standard',
@@ -26,15 +37,16 @@ const assets = [
     desc: 'The complete technical specification for AES (Agentic Evaluation Standard).',
     icon: BarChart3,
     color: 'text-accent-blue',
-    stats: 'Technical Deep-dive'
+    stats: 'Technical Deep-dive',
+    downloadPath: '/documents/aes-spec-placeholder.pdf'
   }
 ];
 
 export default function Insights() {
-  const [activeAsset, setActiveAsset] = useState<{ title: string; type: string } | null>(null);
+  const [activeAsset, setActiveAsset] = useState<{ title: string; type: string; downloadPath?: string } | null>(null);
 
-  const handleDownload = (title: string, type: string) => {
-    setActiveAsset({ title, type });
+  const handleDownload = (title: string, type: string, downloadPath?: string) => {
+    setActiveAsset({ title, type, downloadPath });
   };
 
   return (
@@ -77,7 +89,7 @@ export default function Insights() {
               <div className="pt-6 border-t border-white/5 flex items-center justify-between">
                  <span className="text-[10px] font-mono text-text-muted">{asset.stats}</span>
                  <button 
-                   onClick={() => handleDownload(asset.title, asset.type)}
+                   onClick={() => handleDownload(asset.title, asset.type, asset.downloadPath)}
                    className="flex items-center gap-2 text-sm font-bold text-accent-blue transition-all hover:gap-3"
                  >
                    Download <Download className="w-4 h-4" />
@@ -139,6 +151,7 @@ export default function Insights() {
         onClose={() => setActiveAsset(null)} 
         assetTitle={activeAsset?.title || ''} 
         assetType={activeAsset?.type || ''} 
+        downloadPath={activeAsset?.downloadPath}
       />
     </div>
   );

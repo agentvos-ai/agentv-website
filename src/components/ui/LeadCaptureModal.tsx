@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, User, Building2, Briefcase, Mail, CheckCircle2, Download, ArrowRight } from 'lucide-react';
+import { X, User, Building2, Briefcase, Mail, CheckCircle2, Download } from 'lucide-react';
 import { captureLead } from '../../lib/actions';
 
 interface LeadCaptureModalProps {
@@ -8,9 +8,10 @@ interface LeadCaptureModalProps {
   onClose: () => void;
   assetTitle: string;
   assetType: string;
+  downloadPath?: string;
 }
 
-export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetType }: LeadCaptureModalProps) {
+export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetType, downloadPath }: LeadCaptureModalProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [formData, setFormData] = useState({
     name: '',
@@ -18,6 +19,18 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
     company: '',
     role: ''
   });
+
+  const handleDownloadTrigger = () => {
+    if (downloadPath) {
+      const link = document.createElement('a');
+      link.href = downloadPath;
+      link.download = downloadPath.split('/').pop() || 'document.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    onClose();
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,10 +91,14 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                   </motion.div>
                   <h2 className="text-3xl font-bold mb-4">Access Granted</h2>
                   <p className="text-text-secondary mb-8 leading-relaxed">
-                    Thank you, your request for <strong>{assetTitle}</strong> has been processed. A copy has been dispatched to your work email.
+                    Thank you, your request for <strong>{assetTitle}</strong> has been processed.{' '}
+                    {downloadPath ? 'Click below to download your copy instantly.' : 'A copy has been dispatched to your work email.'}
                   </p>
-                  <button onClick={onClose} className="btn btn-primary px-10 py-3.5 flex items-center gap-2 mx-auto transition-transform hover:scale-105 active:scale-95">
-                    Start Reading <ArrowRight className="w-4 h-4" />
+                  <button 
+                    onClick={handleDownloadTrigger} 
+                    className="btn btn-primary px-10 py-3.5 flex items-center gap-2 mx-auto transition-transform hover:scale-105 active:scale-95"
+                  >
+                    {downloadPath ? 'Download Now' : 'Start Reading'} <Download className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
