@@ -35,7 +35,7 @@ const CLIQuickstart = () => {
             </div>
             <div className="flex items-start gap-4">
               <div className="w-6 h-6 rounded-full bg-accent-indigo/20 flex items-center justify-center text-accent-indigo text-xs font-bold mt-1">2</div>
-              <p className="text-text-secondary">Run any of our 4,600+ industry scenarios.</p>
+              <p className="text-text-secondary">Run any of our 5,000+ industry scenarios.</p>
             </div>
             <div className="flex items-start gap-4">
               <div className="w-6 h-6 rounded-full bg-accent-indigo/20 flex items-center justify-center text-accent-indigo text-xs font-bold mt-1">3</div>

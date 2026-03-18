@@ -2,8 +2,7 @@ import { motion } from 'framer-motion';
 
 const MetricBar = () => {
   const metrics = [
-    { label: 'Scenarios', value: '4,600+' },
-    { label: 'GitHub Stars', value: '2.3k' },
+    { label: 'Scenarios', value: '5,000+' },
     { label: 'Eval Runs', value: '120k' },
     { label: 'Pilots', value: 'Acme Bank, TeleCoX' },
   ];

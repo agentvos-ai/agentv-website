@@ -3,7 +3,7 @@ import { Check, AlertCircle, X, ShieldCheck } from 'lucide-react';
 
 const comparisonData = [
   { module: 'Core Architecture', community: '✅ Eval Engine, Hooks, JSON Schemas', enterprise: '✅ Enterprise Service Bus Integration' },
-  { module: 'Industry Benchmark Set', community: '✅ 4,600+ Scenarios', enterprise: '✅ Prioritized Scenario Updates' },
+  { module: 'Industry Benchmark Set', community: '✅ 5,000+ Scenarios', enterprise: '✅ Prioritized Scenario Updates' },
   { module: 'Reliability Metrics', community: '✅ pass@k multi-attempt scoring', enterprise: '✅ Persistent Leaderboards & Consensus' },
   { module: 'Scenario Mutations', community: '🔶 Basic (Typos & Ambiguity)', enterprise: '✅ Adversarial Fuzzing & Prompt Injections' },
   { module: 'Execution Security', community: '🔶 Basic Path/Shell Gating', enterprise: '✅ Tool Sandboxing & Context Payload Caps' },

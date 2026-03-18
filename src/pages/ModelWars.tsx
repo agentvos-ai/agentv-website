@@ -52,7 +52,7 @@ export default function ModelWars() {
               <Trophy className="text-accent-yellow w-8 h-8" />
               {activeTab === 'global' ? 'Global Rankings' : activeTab === 'industries' ? 'Industry Performance' : 'Use-Case Efficiency'}
             </h2>
-            <p className="text-text-secondary">Updated weekly based on 4,600+ industrial scenarios.</p>
+            <p className="text-text-secondary">Updated weekly based on 5,000+ industrial scenarios.</p>
           </div>
           
           <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-white/10">
