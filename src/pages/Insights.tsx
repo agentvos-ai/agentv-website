@@ -1,158 +1,232 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Download, BarChart3, Users2, ShieldCheck, PieChart } from 'lucide-react';
-import LeadCaptureModal from '../components/ui/LeadCaptureModal';
+import { Sparkles, ChevronRight } from 'lucide-react';
 
-const assets = [
-  {
-    title: 'The AI Safety Report 2026',
-    type: 'White Paper',
-    desc: 'Deep analysis of RCE and prompt injection vulnerabilities in production agents.',
-    icon: ShieldCheck,
-    color: 'text-red-400',
-    stats: '42 Pages • 12.4k Downloads',
-    downloadPath: '/documents/safety-report-placeholder.pdf'
-  },
-  {
-    title: 'Reliability Gap Case Study',
-    type: 'Case Study',
-    desc: 'How mismatched expectations lead to catastrophic agent failures in production.',
-    icon: FileText,
-    color: 'text-accent-indigo',
-    stats: 'Focus: Engineering & ROI',
-    downloadPath: '/documents/reliability-gap-case-study.pdf'
-  },
-  {
-    title: 'Global Bank Case Study',
-    type: 'Case Study',
-    desc: 'How a Fortune 500 bank reduced agent hallucinations by 65% in 3 months.',
-    icon: PieChart,
-    color: 'text-accent-green',
-    stats: '8 Pages • ROI Analysis included',
-    downloadPath: '/documents/global-bank-placeholder.pdf'
-  },
-  {
-    title: 'Agentic Infrastructure Standard',
-    type: 'Industry Spec',
-    desc: 'The complete technical specification for AES (Agentic Evaluation Standard).',
-    icon: BarChart3,
-    color: 'text-accent-blue',
-    stats: 'Technical Deep-dive',
-    downloadPath: '/documents/aes-spec-placeholder.pdf'
-  }
-];
+// Components
+import { ResourceCard, ResourceGrid, InlineStrip, AmbientPrompt, FuturePhaseCard } from '../components/insights/UngatedCtas';
+import { SplitCard, SidebarCTA, GatedModal, ModalTrigger } from '../components/insights/GatedCtas';
+import { ProductionReadinessCalculator, RoiEstimator } from '../components/insights/Calculators';
+
+/**
+ * Editorial Prose Segment — For narrative flow
+ */
+const ArticleSegment = ({ title, body }: { title: string; body: string }) => (
+  <motion.div 
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-100px" }}
+    className="max-w-3xl mx-auto py-12 md:py-20"
+  >
+    <h2 className="guru-title text-3xl md:text-5xl mb-8 leading-[1.1]">{title}</h2>
+    <div className="text-text-secondary text-lg md:text-xl leading-relaxed opacity-80 space-y-6">
+      {body.split('\n\n').map((para, i) => (
+        <p key={i}>{para}</p>
+      ))}
+    </div>
+  </motion.div>
+);
+
+
+const SectionDivider = ({ label }: { label: string }) => (
+  <div className="relative py-24 flex items-center gap-8">
+    <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-white/10" />
+    <span className="font-mono text-[10px] uppercase tracking-[0.5em] text-text-muted whitespace-nowrap px-4 border border-white/10 py-2 rounded-full backdrop-blur-sm">
+      {label}
+    </span>
+    <div className="h-[1px] flex-1 bg-gradient-to-r from-white/10 via-white/10 to-transparent" />
+  </div>
+);
 
 export default function Insights() {
-  const [activeAsset, setActiveAsset] = useState<{ title: string; type: string; downloadPath?: string } | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
 
-  const handleDownload = (title: string, type: string, downloadPath?: string) => {
-    setActiveAsset({ title, type, downloadPath });
+  // Stagger variants for the container
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
   };
 
   return (
-    <div className="pt-32 pb-20">
-      <div className="container">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-xs font-bold uppercase tracking-widest mb-6"
-          >
-            <Users2 className="w-3.5 h-3.5" /> Intelligence Hub
-          </motion.div>
-          <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-8 italic">
-            Knowledge for <span className="text-gradient">Scale</span>
-          </h1>
-          <p className="text-xl text-text-secondary leading-relaxed">
-            Access our library of technical research, industry benchmarks, and clinical case studies to accelerate your agent reliability journey.
-          </p>
-        </div>
-
-        {/* Lead Gen Assets */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
-          {assets.map((asset, i) => (
-            <motion.div
-              key={asset.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="group p-8 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl hover:border-accent-blue/30 transition-all flex flex-col"
-            >
-              <div className={`p-4 rounded-2xl bg-white/5 ${asset.color} w-fit mb-8`}>
-                <asset.icon className="w-8 h-8" />
-              </div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-text-muted mb-2">{asset.type}</div>
-              <h3 className="text-2xl font-bold mb-4 group-hover:text-accent-blue transition-colors leading-tight">{asset.title}</h3>
-              <p className="text-text-secondary text-sm mb-8 flex-1 leading-relaxed">{asset.desc}</p>
-              
-              <div className="pt-6 border-t border-white/5 flex items-center justify-between">
-                 <span className="text-[10px] font-mono text-text-muted">{asset.stats}</span>
-                 <button 
-                   onClick={() => handleDownload(asset.title, asset.type, asset.downloadPath)}
-                   className="flex items-center gap-2 text-sm font-bold text-accent-blue transition-all hover:gap-3"
-                 >
-                   Download <Download className="w-4 h-4" />
-                 </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Teaser Highlight */}
-        <motion.div
-           initial={{ opacity: 0 }}
-           whileInView={{ opacity: 1 }}
-           viewport={{ once: true }}
-           className="relative p-12 lg:p-20 rounded-[3rem] border border-white/10 bg-gradient-to-br from-bg-dark to-accent-blue/10 overflow-hidden"
+    <div className="min-h-screen pt-32 pb-48">
+      {/* Hero Section */}
+      <section className="container-custom mb-20 relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-accent-indigo/10 blur-[150px] rounded-full pointer-events-none" />
+        
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="max-w-4xl mx-auto text-center relative z-10"
         >
-          <div className="absolute top-0 right-0 p-12 text-accent-blue/5">
-             <FileText className="w-64 h-64 rotate-12" />
+          <div className="inline-flex items-center gap-3 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl mb-6">
+            <Sparkles className="w-4 h-4 text-accent-amber animate-pulse" />
+            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/80">Intelligence Hub v2.0</span>
+          </div>
+          <h1 className="font-display font-black text-5xl md:text-7xl text-white italic tracking-tighter leading-[0.95] mb-8">
+            Scaling <span className="premium-gradient-text">Reliability</span> <br/> 
+            through Rigor.
+          </h1>
+          <p className="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed opacity-80">
+            Stop guessing your agent's safety margin. Our research library provides the benchmarks, patterns, and tools needed to ship autonomous systems with extreme confidence.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* Main Content Loop */}
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="container-custom"
+      >
+        {/* [ 02 Resource cards — full width, 2-up grid ] */}
+        <SectionDivider label="Technical Briefs" />
+        <ResourceGrid>
+          <ResourceCard 
+            type="Case Study"
+            title="Achieving Production Confidence for AI Agents"
+            body="How enterprises move from 'vibe-check' validation to evidence-driven deployment with deterministic replay and AES benchmarks."
+            readTime="8 min"
+            format="PDF"
+            href="/documents/reliability-gap-case-study.pdf"
+          />
+          <ResourceCard 
+            type="Guide"
+            title="AES Specification: The Definitive Author's Guide"
+            body="Schema reference, validation rules, and 12 worked examples for writing production-quality evaluation scenarios."
+            readTime="15 min"
+            format="Docs"
+            href="/docs/aes-spec"
+          />
+        </ResourceGrid>
+
+        {/* [ Article 1 ] */}
+        <ArticleSegment 
+          title="The death of the static test suite."
+          body="For decades, we relied on unit tests. If Input A yields Output B, the test passes. But in the world of autonomous agents, indeterminacy is the feature, not the bug. \n\nA static check can't verify if an agent acted ethically when faced with conflicting instructions, or if a chain-of-thought process was technically sound even if the final answer was correct. We need dynamic evaluation: systems that score systems."
+        />
+
+        {/* [ 01 Inline strip ] */}
+        <div className="my-16">
+          <InlineStrip 
+            eyebrow="New Case Study"
+            title="The Reliability Gap: How AgentEval closes it"
+            sub="8-page deep dive on production failure modes across 5,000+ scenarios"
+            primaryLabel="Download PDF"
+            primaryHref="#"
+            ghostLabel="Preview"
+          />
+        </div>
+
+        {/* [ Article 2 ] */}
+        <ArticleSegment 
+          title="Scenarios are the new code."
+          body="Your evaluation library is now as important as your production source. A library with 500 low-quality scenarios is significantly worse than 50 high-stakes edge cases. \n\nWe design 'stress scenarios' — environments where we intentionally degrade context, introduce emotional manipulators, or inject conflicting tools. Only then do we know the true breaking point of the model."
+        />
+
+        {/* [ Article 3 ] */}
+        <ArticleSegment 
+          title="The CI/CD Gate."
+          body="Reliability isn't a one-time event; it's a constant posture. Every PR should trigger a full AES scenario run. If the pass rate drops even 1%, the build should fail. This is the only way to prevent regression in systems as complex as tool-using agents."
+        />
+
+        {/* [ 10 Readiness calculator — full width feature row ] */}
+        <div className="my-24">
+          <ProductionReadinessCalculator />
+        </div>
+
+        {/* [ Article 4 + sidebar: 07 sidebar CTA ] */}
+        <div className="grid lg:grid-cols-3 gap-12 my-20 items-start">
+          <div className="lg:col-span-2">
+            <ArticleSegment 
+              title="Rubric Calibration."
+              body="When an LLM scores another LLM, who watches the watchmen? The answer is Pearson correlation. We measure the alignment between your highest-performing human evaluators and Luna-Judge. \n\nIf the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-Drift', and it's the #1 reason why platform teams lose trust in automated evaluation."
+            />
+          </div>
+          <div className="lg:col-span-1 pt-12">
+            <SidebarCTA 
+              tag="Premium Guide"
+              title="Luna-Judge Calibration Playbook"
+              sub="Rubric authoring, human-eval alignment, and domain-specific tuning for Finance, Healthcare, and Legal."
+            />
+          </div>
+        </div>
+
+        {/* [ 11 ROI estimator — full width feature row ] */}
+        <div className="my-24">
+          <RoiEstimator />
+        </div>
+
+        {/* [ 06 Split card — full width anchor ] */}
+        <div className="my-24">
+          <SplitCard />
+        </div>
+
+        {/* [ Article 5 + sidebar: 07 sidebar CTA variant ] */}
+        <div className="grid lg:grid-cols-3 gap-12 my-20 items-start">
+          <div className="lg:col-span-2">
+            <ArticleSegment 
+              title="Adversarial Paradigms."
+              body="Standard testing is cooperative. Adversarial testing is combative. We use Luna-Judge not just as an evaluator, but as an attacker — searching for the shortest prompt that causes your agent to leak system instructions or bypass safety gates. \n\nTrue reliability is only found in the struggle."
+            />
+          </div>
+          <div className="lg:col-span-1 pt-12">
+            <SidebarCTA 
+               tag="Premium Guide"
+               title="Stress-Test Pack"
+               sub="Red-teaming rubrics for tool-calling agents and complex multi-turn logic."
+            />
+          </div>
+        </div>
+
+        {/* [ 08 Modal trigger — contextual, near quickstart content ] */}
+        <div className="my-16">
+          <ModalTrigger label="Everything a platform team needs to ship eval-gated CI pipelines — scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries." onOpen={() => setModalOpen(true)} />
+        </div>
+
+        {/* [ 04 Ambient GitHub strip ] — last live CTA */}
+        <div className="my-24">
+          <AmbientPrompt />
+        </div>
+
+        {/* ─── Coming Soon ──────────────────────────────────────── */}
+        <div className="mt-48 relative">
+          <SectionDivider label="Future Phases" />
+          
+          <div className="grid md:grid-cols-2 gap-8 mt-12 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700">
+            {/* [ 03 Model Wars banner — greyed out ] */}
+            <FuturePhaseCard 
+              icon="📊"
+              title="Model Wars: Benchmark Report 2026"
+              eyebrow="Awaiting benchmark data"
+              sub="Full-width featured banner with live stats panel — LLM head-to-head results, scenario count, industry breakdown."
+            />
+            {/* [ 05 Enterprise report card — greyed out ] */}
+            <FuturePhaseCard 
+              icon="📬"
+              title="2026 Enterprise Agent Reliability Report"
+              eyebrow="Awaiting content"
+              sub="Single-field amber email capture for a gated annual report. Activate once the Enterprise reliability dataset is complete."
+            />
           </div>
           
-          <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-8">
-                The Quarterly <br /> <span className="text-accent-blue italic">Reliability Report</span>
-              </h2>
-              <p className="text-lg text-text-secondary mb-10 leading-relaxed">
-                Join our private intelligence briefing for senior engineering leaders. We share data-driven insights gathered from auditing million-dollar agent deployments.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                 <button 
-                   onClick={() => handleDownload('Quarterly Reliability Report Q1 2026', 'Intelligence Report')}
-                   className="btn btn-primary px-8 py-4"
-                 >
-                   Download Q1 2026 Report
-                 </button>
-                 <button className="text-sm font-bold border-b border-accent-blue pb-1 h-fit">Explore Methodology</button>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-               {[
-                 { label: 'Latency Drift', val: '+12%', sub: 'Avg across tools' },
-                 { label: 'Security Breaches', val: 'Low', sub: 'In AES compliant systems' },
-                 { label: 'Token Efficiency', val: '92%', sub: 'With re-optimization' },
-                 { label: 'Hofstader Score', val: '0.82', sub: 'Reliability index' },
-               ].map((stat) => (
-                 <div key={stat.label} className="p-6 rounded-2xl bg-bg-dark/60 border border-white/5">
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-text-muted mb-4">{stat.label}</div>
-                    <div className="text-3xl font-bold text-accent-blue mb-1">{stat.val}</div>
-                    <div className="text-[10px] text-text-secondary italic">{stat.sub}</div>
-                 </div>
-               ))}
-            </div>
+          <div className="mt-16 text-center">
+             <motion.button 
+               whileHover={{ y: -2 }}
+               className="font-mono text-[9px] uppercase tracking-[0.4em] text-text-muted hover:text-white transition-all flex items-center gap-2 mx-auto"
+             >
+               View Research Roadmap <ChevronRight className="w-3 h-3" />
+             </motion.button>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </motion.div>
 
-      <LeadCaptureModal 
-        isOpen={!!activeAsset} 
-        onClose={() => setActiveAsset(null)} 
-        assetTitle={activeAsset?.title || ''} 
-        assetType={activeAsset?.type || ''} 
-        downloadPath={activeAsset?.downloadPath}
-      />
+      {/* Gated Modal */}
+      <GatedModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   );
 }
