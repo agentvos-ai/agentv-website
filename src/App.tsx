@@ -9,8 +9,10 @@ import PricingPage from './pages/Pricing';
 import Blog from './pages/Blog';
 import Company from './pages/Company';
 import Insights from './pages/Insights';
+import InsightDetail from './pages/InsightDetail';
 import Contact from './pages/Contact';
 import BookDemo from './pages/BookDemo';
+import AesSpec from './pages/AesSpec';
 
 function App() {
   return (
@@ -26,8 +28,10 @@ function App() {
           <Route path="blog" element={<Blog />} />
           <Route path="company" element={<Company />} />
           <Route path="insights" element={<Insights />} />
+          <Route path="insights/:id" element={<InsightDetail />} />
           <Route path="contact" element={<Contact />} />
           <Route path="book-demo" element={<BookDemo />} />
+          <Route path="docs/aes-spec" element={<AesSpec />} />
         </Route>
       </Routes>
     </>
