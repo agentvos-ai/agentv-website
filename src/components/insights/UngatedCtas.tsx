@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Download, ArrowRight, Github, Lock } from 'lucide-react';
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 /**
  * Inline Strip — A compact, high-impact bar for lead generation
@@ -12,7 +13,8 @@ export const InlineStrip = ({
   primaryLabel = "Download PDF",
   primaryHref = "#",
   ghostLabel = "Preview",
-  onAction
+  onAction,
+  onPreview
 }: { 
   eyebrow?: string, 
   title?: string, 
@@ -20,14 +22,15 @@ export const InlineStrip = ({
   primaryLabel?: string, 
   primaryHref?: string, 
   ghostLabel?: string, 
-  onAction?: () => void 
+  onAction?: () => void,
+  onPreview?: () => void
 }) => {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="relative flex flex-wrap items-center justify-between gap-6 p-6 sm:p-8 glass-card border-l-4 border-l-accent-green bg-slate-900/40"
+      className="relative flex flex-wrap items-center justify-between gap-8 p-8 md:p-12 glass-card border-l-4 border-l-accent-green bg-slate-900/40"
     >
       <div className="flex-1 min-w-[280px]">
         <div className="font-mono text-[10px] uppercase tracking-widest text-accent-green mb-2">
@@ -48,7 +51,10 @@ export const InlineStrip = ({
           <Download className="w-4 h-4" />
           {primaryLabel}
         </motion.a>
-        <button className="text-xs font-bold text-text-muted hover:text-white transition-colors">
+        <button 
+          onClick={onPreview}
+          className="text-xs font-bold text-text-muted hover:text-white transition-colors"
+        >
           {ghostLabel} →
         </button>
       </div>
@@ -74,7 +80,7 @@ export const ResourceCard = ({
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       viewport={{ once: true }}
-      className="group relative flex flex-col h-full p-6 sm:p-8 glass-card bg-slate-900/40"
+      className="group relative flex flex-col h-full p-8 md:p-10 glass-card bg-slate-900/40"
     >
       <div className="relative z-10">
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent-cyan mb-4">
@@ -115,7 +121,7 @@ export const ResourceGrid = ({ children }: { children: React.ReactNode }) => (
  * Ambient GitHub Strip — Mission-driven low-friction conversion
  */
 export const AmbientPrompt = () => (
-  <div className="p-6 md:p-8 glass shadow-2xl rounded-3xl border border-white/10 bg-slate-900/40 flex flex-col md:flex-row items-center justify-between gap-8">
+  <div className="p-8 md:p-12 glass-card shadow-2xl bg-slate-900/40 flex flex-col md:flex-row items-center justify-between gap-8">
     <div className="flex items-center gap-6">
       <div className="w-16 h-16 rounded-2xl bg-accent-green/10 border border-accent-green/20 flex items-center justify-center text-3xl shrink-0">
         🔬
@@ -138,9 +144,9 @@ export const AmbientPrompt = () => (
         <Github className="w-4 h-4" />
         Star on GitHub
       </motion.a>
-      <button className="text-xs font-bold text-text-muted hover:text-white transition-colors">
+      <Link to="/docs" className="text-xs font-bold text-text-muted hover:text-white transition-colors">
         Quickstart docs →
-      </button>
+      </Link>
     </div>
   </div>
 );

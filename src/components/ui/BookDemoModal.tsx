@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Calendar, Users, Building2, CheckCircle2 } from 'lucide-react';
+import { X, Calendar, Users, Building2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useState } from 'react';
+import { requestDemo } from '../../lib/actions';
+import { BookDemoSchema, BookDemoData } from '../../lib/definitions';
 
 interface BookDemoModalProps {
   isOpen: boolean;
@@ -8,12 +10,56 @@ interface BookDemoModalProps {
 }
 
 export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [formData, setFormData] = useState<BookDemoData>({
+    name: '',
+    email: '',
+    company: '',
+    focus: 'Production Monitoring & Tracing'
+  });
+  const [errors, setErrors] = useState<Partial<Record<keyof BookDemoData, string>>>({});
+  const [generalError, setGeneralError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validate = () => {
+    const result = BookDemoSchema.safeParse(formData);
+    if (!result.success) {
+      const fieldErrors: Partial<Record<keyof BookDemoData, string>> = {};
+      result.error.issues.forEach((issue) => {
+        fieldErrors[issue.path[0] as keyof BookDemoData] = issue.message;
+      });
+      setErrors(fieldErrors);
+      return false;
+    }
+    setErrors({});
+    return true;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setGeneralError(null);
+    
+    if (!validate()) {
+      setStatus('error');
+      return;
+    }
+
     setStatus('loading');
-    setTimeout(() => setStatus('success'), 2000);
+    const result = await requestDemo(formData);
+    if (result.success) {
+      setStatus('success');
+    } else {
+      setStatus('error');
+      setGeneralError(result.error || 'Failed to request demo.');
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear error for field when typing
+    if (errors[name as keyof BookDemoData]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
   };
 
   return (
@@ -50,7 +96,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
               }}
               className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors z-50 cursor-pointer"
             >
-              <X className="w-5 h-5 pointer-events-none" />
+              <X className="w-5 h-5 pointer-events-none text-text-muted" />
             </button>
 
             <div className="p-8 sm:p-12 relative z-10">
@@ -78,20 +124,43 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {generalError && (
+                      <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold text-center">
+                        {generalError}
+                      </div>
+                    )}
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Full Name</label>
                         <div className="relative">
                            <Users className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
-                           <input type="text" required placeholder="John Doe" className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors" />
+                           <input 
+                             name="name"
+                             type="text" 
+                             value={formData.name}
+                             onChange={handleChange}
+                             placeholder="John Doe" 
+                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.name ? 'border-red-500/50' : 'border-white/10'}`} 
+                           />
+                           {errors.name && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
+                        {errors.name && <p className="text-[10px] text-red-400 font-bold uppercase px-1">{errors.name}</p>}
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Work Email</label>
                         <div className="relative">
                            <X className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted rotate-45" />
-                           <input type="email" required placeholder="john@company.com" className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors" />
+                           <input 
+                             name="email"
+                             type="email" 
+                             value={formData.email}
+                             onChange={handleChange}
+                             placeholder="john@company.com" 
+                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.email ? 'border-red-500/50' : 'border-white/10'}`} 
+                           />
+                           {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
+                        {errors.email && <p className="text-[10px] text-red-400 font-bold uppercase px-1">{errors.email}</p>}
                       </div>
                     </div>
 
@@ -99,22 +168,37 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                       <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Company & Scale</label>
                       <div className="relative">
                          <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
-                         <input type="text" required placeholder="Organization Name" className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors" />
+                         <input 
+                           name="company"
+                           type="text" 
+                           value={formData.company}
+                           onChange={handleChange}
+                           placeholder="Organization Name" 
+                           className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.company ? 'border-red-500/50' : 'border-white/10'}`} 
+                         />
+                         {errors.company && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                       </div>
+                      {errors.company && <p className="text-[10px] text-red-400 font-bold uppercase px-1">{errors.company}</p>}
                     </div>
 
                     <div className="space-y-2">
                       <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Specific Focus</label>
-                      <select className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 px-4 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary">
-                        <option>Production Monitoring & Tracing</option>
-                        <option>Automated Evals & Benchmarking</option>
-                        <option>Security & Governance Policies</option>
-                        <option>Custom Enterprise Integration</option>
+                      <select 
+                        name="focus"
+                        value={formData.focus}
+                        onChange={handleChange}
+                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 px-4 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary"
+                      >
+                        <option value="Production Monitoring & Tracing">Production Monitoring & Tracing</option>
+                        <option value="Automated Evals & Benchmarking">Automated Evals & Benchmarking</option>
+                        <option value="Security & Governance Policies">Security & Governance Policies</option>
+                        <option value="Custom Enterprise Integration">Custom Enterprise Integration</option>
                       </select>
                     </div>
 
                     <div className="pt-4">
-                      <button 
+                      <motion.button 
+                        whileTap={{ scale: 0.98 }}
                         disabled={status === 'loading'}
                         className="w-full btn btn-primary py-4 text-lg bg-accent-blue hover:bg-accent-blue/90 font-bold group"
                       >
@@ -123,7 +207,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                             Request Private Demo <Calendar className="w-5 h-5 transition-transform group-hover:scale-110" />
                           </span>
                         )}
-                      </button>
+                      </motion.button>
                       <p className="text-center mt-6 text-[10px] font-mono text-text-muted uppercase tracking-widest">
                         Available for Engineering and Security Leaders.
                       </p>

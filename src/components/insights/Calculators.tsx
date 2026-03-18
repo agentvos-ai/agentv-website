@@ -63,7 +63,7 @@ export const ProductionReadinessCalculator = () => {
   }, [scenarios, passRate, turns, mutations, ciConnected]);
 
   return (
-    <div className="glass shadow-xl rounded-3xl overflow-hidden">
+    <div className="glass-card !p-0 shadow-xl overflow-hidden">
       <div className="p-6 sm:p-8 border-b border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-slate-900/40">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-2xl">
@@ -258,7 +258,7 @@ export const RoiEstimator = () => {
   }, [engineers, deploys, incidentCost, approach]);
 
   return (
-    <div className="glass shadow-xl rounded-3xl overflow-hidden mt-8">
+    <div className="glass-card !p-0 shadow-xl overflow-hidden mt-8">
       <div className="p-6 sm:p-8 border-b border-white/5 flex items-start gap-4 bg-slate-900/40">
         <div className="w-12 h-12 rounded-xl bg-accent-green/10 border border-accent-green/20 flex items-center justify-center text-2xl">
           💰

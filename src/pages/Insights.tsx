@@ -6,12 +6,13 @@ import { Sparkles, ChevronRight } from 'lucide-react';
 import { ResourceCard, ResourceGrid, InlineStrip, AmbientPrompt, FuturePhaseCard } from '../components/insights/UngatedCtas';
 import { SplitCard, SidebarCTA, GatedModal, ModalTrigger } from '../components/insights/GatedCtas';
 import { ProductionReadinessCalculator, RoiEstimator } from '../components/insights/Calculators';
+import { CaseStudyPreviewModal } from '../components/insights/CaseStudyPreviewModal';
 
 /**
  * Editorial Prose Segment — For narrative flow
  */
 const ArticleSegment = ({ title, body }: { title: string; body: string }) => (
-  <motion.div 
+  <motion.div
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-100px" }}
@@ -39,6 +40,7 @@ const SectionDivider = ({ label }: { label: string }) => (
 
 export default function Insights() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   // Stagger variants for the container
   const containerVariants = {
@@ -56,8 +58,8 @@ export default function Insights() {
       {/* Hero Section */}
       <section className="container-custom mb-20 relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-accent-indigo/10 blur-[150px] rounded-full pointer-events-none" />
-        
-        <motion.div 
+
+        <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           className="max-w-4xl mx-auto text-center relative z-10"
@@ -67,7 +69,7 @@ export default function Insights() {
             <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/80">Intelligence Hub v2.0</span>
           </div>
           <h1 className="font-display font-black text-5xl md:text-7xl text-white italic tracking-tighter leading-[0.95] mb-8">
-            Scaling <span className="premium-gradient-text">Reliability</span> <br/> 
+            Scaling <span className="premium-gradient-text">Reliability</span> <br />
             through Rigor.
           </h1>
           <p className="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed opacity-80">
@@ -77,7 +79,7 @@ export default function Insights() {
       </section>
 
       {/* Main Content Loop */}
-      <motion.div 
+      <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -86,15 +88,15 @@ export default function Insights() {
         {/* [ 02 Resource cards — full width, 2-up grid ] */}
         <SectionDivider label="Technical Briefs" />
         <ResourceGrid>
-          <ResourceCard 
+          <ResourceCard
             type="Case Study"
             title="Achieving Production Confidence for AI Agents"
             body="How enterprises move from 'vibe-check' validation to evidence-driven deployment with deterministic replay and AES benchmarks."
             readTime="8 min"
             format="PDF"
-            href="/documents/reliability-gap-case-study.pdf"
+            href="/public/documents/production-confidence-case-study.pdf"
           />
-          <ResourceCard 
+          <ResourceCard
             type="Guide"
             title="AES Specification: The Definitive Author's Guide"
             body="Schema reference, validation rules, and 12 worked examples for writing production-quality evaluation scenarios."
@@ -105,31 +107,36 @@ export default function Insights() {
         </ResourceGrid>
 
         {/* [ Article 1 ] */}
-        <ArticleSegment 
+        <ArticleSegment
           title="The death of the static test suite."
-          body="For decades, we relied on unit tests. If Input A yields Output B, the test passes. But in the world of autonomous agents, indeterminacy is the feature, not the bug. \n\nA static check can't verify if an agent acted ethically when faced with conflicting instructions, or if a chain-of-thought process was technically sound even if the final answer was correct. We need dynamic evaluation: systems that score systems."
+          body={`For decades, we relied on unit tests. If Input A yields Output B, the test passes. But in the world of autonomous agents, indeterminacy is the feature, not the bug.
+
+A static check can't verify if an agent acted ethically when faced with conflicting instructions, or if a chain-of-thought process was technically sound even if the final answer was correct. We need dynamic evaluation: systems that score systems.`}
         />
 
         {/* [ 01 Inline strip ] */}
         <div className="my-16">
-          <InlineStrip 
+          <InlineStrip
             eyebrow="New Case Study"
             title="The Reliability Gap: How AgentEval closes it"
-            sub="8-page deep dive on production failure modes across 5,000+ scenarios"
+            sub="8-chapter deep dive on production failure modes across 5,000+ scenarios"
             primaryLabel="Download PDF"
-            primaryHref="#"
+            primaryHref="/public/documents/reliability-gap-case-study.pdf"
             ghostLabel="Preview"
+            onPreview={() => setIsPreviewOpen(true)}
           />
         </div>
 
         {/* [ Article 2 ] */}
-        <ArticleSegment 
+        <ArticleSegment
           title="Scenarios are the new code."
-          body="Your evaluation library is now as important as your production source. A library with 500 low-quality scenarios is significantly worse than 50 high-stakes edge cases. \n\nWe design 'stress scenarios' — environments where we intentionally degrade context, introduce emotional manipulators, or inject conflicting tools. Only then do we know the true breaking point of the model."
+          body={`Your evaluation library is now as important as your production source. A library with 500 low-quality scenarios is significantly worse than 50 high-stakes edge cases.
+
+We design 'stress scenarios' — environments where we intentionally degrade context, introduce emotional manipulators, or inject conflicting tools. Only then do we know the true breaking point of the model.`}
         />
 
         {/* [ Article 3 ] */}
-        <ArticleSegment 
+        <ArticleSegment
           title="The CI/CD Gate."
           body="Reliability isn't a one-time event; it's a constant posture. Every PR should trigger a full AES scenario run. If the pass rate drops even 1%, the build should fail. This is the only way to prevent regression in systems as complex as tool-using agents."
         />
@@ -142,16 +149,19 @@ export default function Insights() {
         {/* [ Article 4 + sidebar: 07 sidebar CTA ] */}
         <div className="grid lg:grid-cols-3 gap-12 my-20 items-start">
           <div className="lg:col-span-2">
-            <ArticleSegment 
+            <ArticleSegment
               title="Rubric Calibration."
-              body="When an LLM scores another LLM, who watches the watchmen? The answer is Pearson correlation. We measure the alignment between your highest-performing human evaluators and Luna-Judge. \n\nIf the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-Drift', and it's the #1 reason why platform teams lose trust in automated evaluation."
+              body={`When an LLM scores another LLM, who watches the watchmen? The answer is Pearson correlation. We measure the alignment between your highest-performing human evaluators and Luna-Judge.
+
+If the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-Drift', and it's the #1 reason why platform teams lose trust in automated evaluation.`}
             />
           </div>
           <div className="lg:col-span-1 pt-12">
-            <SidebarCTA 
+            <SidebarCTA
               tag="Premium Guide"
               title="Luna-Judge Calibration Playbook"
               sub="Rubric authoring, human-eval alignment, and domain-specific tuning for Finance, Healthcare, and Legal."
+              downloadHref="/public/documents/luna-judge.pdf"
             />
           </div>
         </div>
@@ -163,22 +173,24 @@ export default function Insights() {
 
         {/* [ 06 Split card — full width anchor ] */}
         <div className="my-24">
-          <SplitCard />
+          <SplitCard downloadHref="/public/documents/invisible-failures.pdf" />
         </div>
 
         {/* [ Article 5 + sidebar: 07 sidebar CTA variant ] */}
         <div className="grid lg:grid-cols-3 gap-12 my-20 items-start">
           <div className="lg:col-span-2">
-            <ArticleSegment 
+            <ArticleSegment
               title="Adversarial Paradigms."
-              body="Standard testing is cooperative. Adversarial testing is combative. We use Luna-Judge not just as an evaluator, but as an attacker — searching for the shortest prompt that causes your agent to leak system instructions or bypass safety gates. \n\nTrue reliability is only found in the struggle."
+              body={`Standard testing is cooperative. Adversarial testing is combative. We use Luna-Judge not just as an evaluator, but as an attacker — searching for the shortest prompt that causes your agent to leak system instructions or bypass safety gates.
+
+True reliability is only found in the struggle.`}
             />
           </div>
           <div className="lg:col-span-1 pt-12">
-            <SidebarCTA 
-               tag="Premium Guide"
-               title="Stress-Test Pack"
-               sub="Red-teaming rubrics for tool-calling agents and complex multi-turn logic."
+            <SidebarCTA
+              tag="Premium Guide"
+              title="Stress-Test Pack"
+              sub="Red-teaming rubrics for tool-calling agents and complex multi-turn logic."
             />
           </div>
         </div>
@@ -196,37 +208,39 @@ export default function Insights() {
         {/* ─── Coming Soon ──────────────────────────────────────── */}
         <div className="mt-48 relative">
           <SectionDivider label="Future Phases" />
-          
+
           <div className="grid md:grid-cols-2 gap-8 mt-12 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700">
             {/* [ 03 Model Wars banner — greyed out ] */}
-            <FuturePhaseCard 
+            <FuturePhaseCard
               icon="📊"
               title="Model Wars: Benchmark Report 2026"
               eyebrow="Awaiting benchmark data"
-              sub="Full-width featured banner with live stats panel — LLM head-to-head results, scenario count, industry breakdown."
             />
             {/* [ 05 Enterprise report card — greyed out ] */}
-            <FuturePhaseCard 
+            <FuturePhaseCard
               icon="📬"
               title="2026 Enterprise Agent Reliability Report"
               eyebrow="Awaiting content"
-              sub="Single-field amber email capture for a gated annual report. Activate once the Enterprise reliability dataset is complete."
             />
           </div>
-          
+
           <div className="mt-16 text-center">
-             <motion.button 
-               whileHover={{ y: -2 }}
-               className="font-mono text-[9px] uppercase tracking-[0.4em] text-text-muted hover:text-white transition-all flex items-center gap-2 mx-auto"
-             >
-               View Research Roadmap <ChevronRight className="w-3 h-3" />
-             </motion.button>
+            <motion.button
+              whileHover={{ y: -2 }}
+              className="font-mono text-[9px] uppercase tracking-[0.4em] text-text-muted hover:text-white transition-all flex items-center gap-2 mx-auto"
+            >
+              View Research Roadmap <ChevronRight className="w-3 h-3" />
+            </motion.button>
           </div>
         </div>
       </motion.div>
 
       {/* Gated Modal */}
       <GatedModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      <CaseStudyPreviewModal 
+        isOpen={isPreviewOpen} 
+        onClose={() => setIsPreviewOpen(false)} 
+      />
     </div>
   );
 }

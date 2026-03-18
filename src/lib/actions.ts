@@ -1,5 +1,14 @@
 import Airtable from 'airtable';
-import { NewsletterSchema, LeadCaptureSchema, ContactSchema, NewsletterData, LeadCaptureData, ContactData } from './definitions';
+import { 
+  NewsletterSchema, 
+  LeadCaptureSchema, 
+  ContactSchema, 
+  BookDemoSchema,
+  NewsletterData, 
+  LeadCaptureData, 
+  ContactData,
+  BookDemoData
+} from './definitions';
 
 // Airtable Configuration (Configure these in your .env file)
 const AIRTABLE_API_KEY = import.meta.env.VITE_AIRTABLE_API_KEY; 
@@ -108,5 +117,35 @@ export async function submitContactRequest(data: ContactData) {
     }
 
     return { success: false, error: error.message || 'Failed to send message. Please try again.' };
+  }
+}
+
+export async function requestDemo(data: BookDemoData) {
+  try {
+    if (!base) {
+      console.warn('Airtable not configured. Skipping demo request.');
+      return { success: false, error: 'Airtable integration not configured.' };
+    }
+
+    const validatedData = BookDemoSchema.parse(data);
+    
+    await base(LEADS_TABLE).create([
+      {
+        fields: {
+          Name: validatedData.name,
+          Email: validatedData.email,
+          Organization: validatedData.company,
+          Role: 'Demo Request',
+          Asset: `Private Demo: ${validatedData.focus}`,
+          Type: 'Demo',
+          Date: new Date().toISOString()
+        }
+      }
+    ]);
+    
+    return { success: true };
+  } catch (error) {
+    console.error('Airtable Demo Request Error:', error);
+    return { success: false, error: 'Failed to request demo. Please try again.' };
   }
 }
