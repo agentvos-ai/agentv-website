@@ -18,7 +18,15 @@ const ProcessingState = () => (
   </div>
 );
 
-const SuccessState = ({ title = "Access granted", sub = "Resource sent to your primary workspace." }) => (
+const SuccessState = ({ 
+  title = "Access granted", 
+  sub = "Resource sent to your primary workspace.",
+  downloadHref
+}: { 
+  title?: string; 
+  sub?: string; 
+  downloadHref?: string 
+}) => (
   <motion.div 
     initial={{ opacity: 0, scale: 0.9, y: 10 }}
     animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -29,14 +37,28 @@ const SuccessState = ({ title = "Access granted", sub = "Resource sent to your p
     </div>
     <div className="font-display font-black text-2xl text-white italic uppercase tracking-tight mb-2">{title}</div>
     <div className="text-sm text-text-muted max-w-[240px] leading-relaxed">{sub}</div>
-    <motion.button 
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.5 }}
-      className="mt-8 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted hover:text-white transition-colors"
-    >
-      Click here if download doesn't start
-    </motion.button>
+    {downloadHref && (
+      <motion.a 
+        href={downloadHref}
+        download
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="mt-8 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted hover:text-white hover:bg-white/10 transition-colors"
+      >
+        Click here to download PDF
+      </motion.a>
+    )}
+    {!downloadHref && (
+      <motion.button 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5 }}
+        className="mt-8 text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted hover:text-white transition-colors"
+      >
+        Click here if download doesn't start
+      </motion.button>
+    )}
   </motion.div>
 );
 
@@ -52,8 +74,9 @@ export const SplitCard = ({
     "AES scenario templates for each failure class",
     "Luna-Judge calibration benchmarks",
     "CI/CD gate configuration snippets"
-  ]
-}: { kicker?: string, title?: string, sub?: string, perks?: string[] }) => {
+  ],
+  downloadHref
+}: { kicker?: string, title?: string, sub?: string, perks?: string[], downloadHref?: string }) => {
   const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -63,7 +86,7 @@ export const SplitCard = ({
   };
 
   return (
-    <div className="grid lg:grid-cols-2 bg-bg-dark border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+    <div className="grid lg:grid-cols-2 glass-card !p-0 overflow-hidden shadow-2xl">
       <div className="relative p-8 lg:p-12 bg-slate-900/40 border-r border-white/5">
         <div className="relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-amber/10 border border-accent-amber/20 text-accent-amber font-mono text-[9px] uppercase tracking-widest mb-6">
@@ -120,7 +143,7 @@ export const SplitCard = ({
           ) : status === 'processing' ? (
             <ProcessingState />
           ) : (
-            <SuccessState />
+            <SuccessState downloadHref={downloadHref} />
           )}
         </AnimatePresence>
       </div>
@@ -139,7 +162,14 @@ export const SidebarCTA = ({
     "Rubric templates for 6 industries",
     "Calibration scripts (Pearson + MAE)",
     "Edge-case failure gallery"
-  ]
+  ],
+  downloadHref
+}: { 
+  tag?: string, 
+  title?: string, 
+  sub?: string, 
+  perks?: string[], 
+  downloadHref?: string 
 }) => {
   const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
 
@@ -174,16 +204,21 @@ export const SidebarCTA = ({
               ))}
             </div>
             <form onSubmit={(e) => { e.preventDefault(); setStatus('processing'); setTimeout(() => setStatus('success'), 1500); }} className="space-y-2">
-              <input className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-xs text-white focus:border-accent-amber outline-none transition-all" type="email" placeholder="Work email" required />
+              <input className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-xs text-white focus:border-accent-amber outline-none transition-all placeholder:text-text-muted/50" type="email" placeholder="Work email" required />
               <button type="submit" className="w-full py-3 bg-accent-amber text-bg-dark font-bold text-xs uppercase rounded-xl hover:bg-[#ffc94d] transition-colors">
                 Get the playbook
               </button>
             </form>
           </motion.div>
         ) : status === 'processing' ? (
-          <div className="py-20 flex justify-center"><ProcessingState /></div>
+          <div key="processing" className="py-20 flex justify-center"><ProcessingState /></div>
         ) : (
-          <SuccessState title="Access granted" sub="The playbook has been dispatched to your inbox." />
+          <SuccessState 
+            key="success"
+            title="Access granted" 
+            sub="The playbook is ready for your evaluation." 
+            downloadHref={downloadHref}
+          />
         )}
       </AnimatePresence>
     </div>
@@ -194,7 +229,7 @@ export const ModalTrigger = ({
   label = "AES templates, CI workflow YAML, and scenario packs for 5 industries. Everything from the open repo in one download.",
   buttonLabel = "Get the pack",
   onOpen}: { label?: string; buttonLabel?: string; onOpen?: () => void }) => (
-  <div className="flex flex-wrap items-center justify-between gap-8 p-6 sm:p-8 glass-card bg-slate-900/40">
+  <div className="flex flex-wrap items-center justify-between gap-8 p-8 md:p-12 glass-card bg-slate-900/40">
     <div className="flex-1 min-w-[280px]">
       <div className="text-sm text-text-secondary leading-relaxed">
         <strong className="text-white mr-2">Open Core Starter Pack</strong> 
@@ -322,7 +357,7 @@ export const InlineEmailCard = ({
   const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
 
   return (
-    <div className="p-12 glass shadow-3xl rounded-[3rem] relative overflow-hidden group">
+    <div className="p-8 md:p-16 glass-card shadow-3xl relative overflow-hidden group">
       <div className="absolute top-0 left-0 right-0 h-1 bg-accent-amber transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-700" />
       
       <AnimatePresence mode="wait">

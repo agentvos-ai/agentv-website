@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, User, Building2, Briefcase, Mail, CheckCircle2, Download } from 'lucide-react';
+import { X, User, Building2, Briefcase, Mail, CheckCircle2, Download, AlertCircle } from 'lucide-react';
 import { captureLead } from '../../lib/actions';
+import { LeadCaptureSchema, LeadCaptureData } from '../../lib/definitions';
 
 interface LeadCaptureModalProps {
   isOpen: boolean;
@@ -13,12 +14,16 @@ interface LeadCaptureModalProps {
 
 export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetType, downloadPath }: LeadCaptureModalProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<LeadCaptureData>({
     name: '',
     email: '',
     company: '',
-    role: ''
+    role: '',
+    assetTitle,
+    assetType
   });
+  const [errors, setErrors] = useState<Partial<Record<keyof LeadCaptureData, string>>>({});
+  const [generalError, setGeneralError] = useState<string | null>(null);
 
   const handleDownloadTrigger = () => {
     if (downloadPath) {
@@ -32,18 +37,43 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
     onClose();
   };
 
+  const validate = () => {
+    const result = LeadCaptureSchema.safeParse(formData);
+    if (!result.success) {
+      const fieldErrors: Partial<Record<keyof LeadCaptureData, string>> = {};
+      result.error.issues.forEach((issue) => {
+        fieldErrors[issue.path[0] as keyof LeadCaptureData] = issue.message;
+      });
+      setErrors(fieldErrors);
+      return false;
+    }
+    setErrors({});
+    return true;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setGeneralError(null);
+
+    if (!validate()) {
+      setStatus('error');
+      return;
+    }
+
     setStatus('loading');
-    const result = await captureLead({
-      ...formData,
-      assetTitle,
-      assetType
-    });
+    const result = await captureLead(formData);
     if (result.success) {
       setStatus('success');
     } else {
       setStatus('error');
+      setGeneralError(result.error || 'Connection error. Please check your network.');
+    }
+  };
+
+  const handleChange = (name: keyof LeadCaptureData, value: string) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: undefined }));
     }
   };
 
@@ -116,74 +146,79 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    {status === 'error' && (
+                    {generalError && (
                       <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold text-center">
-                        Connection error. Please check your network.
+                        {generalError}
                       </div>
                     )}
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Full Name</label>
                       <div className="relative group">
-                         <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-accent-green transition-colors" />
+                         <User className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.name ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
                          <input 
                            type="text" 
-                           required 
                            value={formData.name}
-                           onChange={(e) => setFormData({...formData, name: e.target.value})}
+                           onChange={(e) => handleChange('name', e.target.value)}
                            placeholder="Enter your name" 
-                           className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
+                           className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.name ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
                          />
+                         {errors.name && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                       </div>
+                      {errors.name && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.name}</p>}
                     </div>
 
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Work Email</label>
                       <div className="relative group">
-                         <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-accent-green transition-colors" />
+                         <Mail className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.email ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
                          <input 
                            type="email" 
-                           required 
                            value={formData.email}
-                           onChange={(e) => setFormData({...formData, email: e.target.value})}
+                           onChange={(e) => handleChange('email', e.target.value)}
                            placeholder="name@company.com" 
-                           className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
+                           className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.email ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
                          />
+                         {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                       </div>
+                      {errors.email && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.email}</p>}
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Organization</label>
                         <div className="relative group">
-                           <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-accent-green transition-colors" />
+                           <Building2 className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.company ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
                            <input 
                              type="text" 
-                             required 
                              value={formData.company}
-                             onChange={(e) => setFormData({...formData, company: e.target.value})}
+                             onChange={(e) => handleChange('company', e.target.value)}
                              placeholder="Company" 
-                             className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
+                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.company ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
                            />
+                           {errors.company && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
+                        {errors.company && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.company}</p>}
                       </div>
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Role</label>
                         <div className="relative group">
-                           <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-accent-green transition-colors" />
+                           <Briefcase className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.role ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
                            <input 
                              type="text" 
-                             required 
                              value={formData.role}
-                             onChange={(e) => setFormData({...formData, role: e.target.value})}
+                             onChange={(e) => handleChange('role', e.target.value)}
                              placeholder="e.g. CTO" 
-                             className="w-full bg-white/5 border border-white/10 rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-green/50 focus:bg-white/10 outline-none transition-all" 
+                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.role ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
                            />
+                           {errors.role && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
+                        {errors.role && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.role}</p>}
                       </div>
                     </div>
 
                     <div className="pt-4">
-                      <button 
+                      <motion.button 
+                        whileTap={{ scale: 0.98 }}
                         disabled={status === 'loading'}
                         className="w-full btn btn-primary py-4 text-base bg-accent-green text-bg-dark hover:bg-accent-green/90 font-bold group shadow-lg shadow-accent-green/10"
                       >
@@ -197,7 +232,7 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                             Secure Instant Access <Download className="w-5 h-5 transition-transform group-hover:translate-y-0.5" />
                           </span>
                         )}
-                      </button>
+                      </motion.button>
                       <p className="text-center mt-6 text-[9px] font-mono text-text-muted uppercase tracking-[0.2em]">
                         Privacy secured by Visionary Guard v1.1
                       </p>

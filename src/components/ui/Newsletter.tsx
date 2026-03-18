@@ -1,20 +1,41 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send, CheckCircle2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { subscribeToNewsletter } from '../../lib/actions';
+import { NewsletterSchema } from '../../lib/definitions';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setValidationError(null);
+
+    // Client-side validation
+    const result = NewsletterSchema.safeParse({ email });
+    if (!result.success) {
+      setValidationError(result.error.issues[0].message);
+      setStatus('error');
+      return;
+    }
+
     setStatus('loading');
-    const result = await subscribeToNewsletter({ email });
-    if (result.success) {
+    const response = await subscribeToNewsletter({ email });
+    if (response.success) {
       setStatus('success');
     } else {
       setStatus('error');
+      setValidationError(response.error || 'Submission failed. Try again.');
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value);
+    if (validationError) {
+      setValidationError(null);
+      if (status === 'error') setStatus('idle');
     }
   };
 
@@ -37,20 +58,37 @@ export default function Newsletter() {
           </motion.div>
         ) : (
           <div className="flex flex-col gap-2">
-            <input
-              type="email"
-              required
-              placeholder="engineer@company.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={`w-full bg-white/5 border rounded-xl px-4 py-3 focus:outline-none transition-colors text-sm text-white placeholder:text-text-muted ${
-                status === 'error' ? 'border-red-500/50' : 'border-white/10 focus:border-accent-blue'
-              }`}
-            />
-            {status === 'error' && (
-              <p className="text-[10px] text-red-400 font-bold uppercase ml-1">Submission failed. Try again.</p>
-            )}
+            <motion.div
+              animate={status === 'error' ? { x: [-2, 2, -2, 2, 0] } : {}}
+              transition={{ duration: 0.4 }}
+              className="relative"
+            >
+              <input
+                type="email"
+                placeholder="engineer@company.com"
+                value={email}
+                onChange={handleChange}
+                className={`w-full bg-white/5 border rounded-xl px-4 py-3 focus:outline-none transition-colors text-sm text-white placeholder:text-text-muted ${
+                  status === 'error' ? 'border-red-500/50' : 'border-white/10 focus:border-accent-blue'
+                }`}
+              />
+            </motion.div>
+            
+            <AnimatePresence>
+              {validationError && (
+                <motion.p 
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  className="text-[10px] text-red-400 font-bold uppercase ml-1 flex items-center gap-1"
+                >
+                  <AlertCircle className="w-3 h-3" /> {validationError}
+                </motion.p>
+              )}
+            </AnimatePresence>
+
             <button
+              type="submit"
               disabled={status === 'loading'}
               className="w-full btn btn-primary py-3 bg-accent-blue hover:bg-accent-blue/90 disabled:opacity-50 text-sm"
             >

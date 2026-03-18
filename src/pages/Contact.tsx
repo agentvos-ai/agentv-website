@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
-import { Mail, MessageSquare, Send, CheckCircle2, Globe, Linkedin, Twitter, Github } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, MessageSquare, Send, CheckCircle2, Globe, Linkedin, Twitter, Github, AlertCircle } from 'lucide-react';
 import { useState } from 'react';
 import { submitContactRequest } from '../lib/actions';
-import { ContactData } from '../lib/definitions';
+import { ContactData, ContactSchema } from '../lib/definitions';
 
 const DiscordIcon = ({ className }: { className?: string }) => (
   <svg 
@@ -25,13 +25,36 @@ export default function Contact() {
     phone: '',
     company: '',
     title: '',
-    industry: undefined as any,
+    industry: undefined,
     subject: 'General Inquiry',
     message: ''
   });
+  const [errors, setErrors] = useState<Partial<Record<keyof ContactData, string>>>({});
+
+  const validate = () => {
+    const result = ContactSchema.safeParse(formData);
+    if (!result.success) {
+      const fieldErrors: Partial<Record<keyof ContactData, string>> = {};
+      result.error.issues.forEach((issue) => {
+        fieldErrors[issue.path[0] as keyof ContactData] = issue.message;
+      });
+      setErrors(fieldErrors);
+      return false;
+    }
+    setErrors({});
+    return true;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
+    
+    if (!validate()) {
+      setStatus('error');
+      setErrorMsg('Please correct the highlighted errors.');
+      return;
+    }
+
     setStatus('loading');
     
     try {
@@ -51,11 +74,14 @@ export default function Contact() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev: ContactData) => ({ ...prev, [name]: value }));
+    if (errors[name as keyof ContactData]) {
+      setErrors(prev => ({ ...prev, [name]: undefined }));
+    }
   };
 
   return (
     <div className="pt-32 pb-20">
-      <div className="container">
+      <div className="container px-4">
         <div className="grid lg:grid-cols-2 gap-20 items-start">
           {/* Left Column: Info */}
           <motion.div
@@ -77,7 +103,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Email</div>
-                  <div className="text-lg font-bold">ai.eval.harness.contact+enterprise@gmail.com</div>
+                  <div className="text-lg font-bold break-all">ai.eval.harness.contact+enterprise@gmail.com</div>
                 </div>
               </div>
 
@@ -160,41 +186,50 @@ export default function Contact() {
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-text-muted">First Name</label>
-                    <input 
-                      type="text" 
-                      name="firstName"
-                      required 
-                      value={formData.firstName}
-                      onChange={handleChange}
-                      placeholder="Najeed" 
-                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" 
-                    />
+                    <div className="relative">
+                      <input 
+                        type="text" 
+                        name="firstName"
+                        value={formData.firstName}
+                        onChange={handleChange}
+                        placeholder="Najeed" 
+                        className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.firstName ? 'border-red-500/50' : 'border-white/10'}`} 
+                      />
+                      {errors.firstName && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                    </div>
+                    {errors.firstName && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.firstName}</p>}
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Last Name</label>
-                    <input 
-                      type="text" 
-                      name="lastName"
-                      required 
-                      value={formData.lastName}
-                      onChange={handleChange}
-                      placeholder="Khan" 
-                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" 
-                    />
+                    <div className="relative">
+                      <input 
+                        type="text" 
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        placeholder="Khan" 
+                        className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.lastName ? 'border-red-500/50' : 'border-white/10'}`} 
+                      />
+                      {errors.lastName && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                    </div>
+                    {errors.lastName && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.lastName}</p>}
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Work Email</label>
-                  <input 
-                    type="email" 
-                    name="email"
-                    required 
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="you@company.com" 
-                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors" 
-                  />
+                  <div className="relative">
+                    <input 
+                      type="email" 
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="you@company.com" 
+                      className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.email ? 'border-red-500/50' : 'border-white/10'}`} 
+                    />
+                    {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                  </div>
+                  {errors.email && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.email}</p>}
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-6">
@@ -236,52 +271,66 @@ export default function Contact() {
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Industry (Optional)</label>
-                    <select
-                      name="industry"
-                      value={formData.industry || ''}
-                      onChange={handleChange}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary"
-                    >
-                      <option value="">Select Industry</option>
-                      <option value="finance">Finance</option>
-                      <option value="healthcare">Healthcare</option>
-                      <option value="manufacturing">Manufacturing</option>
-                      <option value="telecom">Telecom</option>
-                      <option value="government">Government</option>
-                      <option value="other">Other</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        name="industry"
+                        value={formData.industry || ''}
+                        onChange={handleChange}
+                        className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary"
+                      >
+                        <option value="">Select Industry</option>
+                        <option value="finance">Finance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="telecom">Telecom</option>
+                        <option value="government">Government</option>
+                        <option value="other">Other</option>
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted">
+                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Subject</label>
-                  <select 
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary"
-                  >
-                    <option>General Inquiry</option>
-                    <option>Enterprise Partnership</option>
-                    <option>Technical Support</option>
-                    <option>Developer Program</option>
-                  </select>
+                  <div className="relative">
+                    <select 
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors appearance-none text-text-secondary"
+                    >
+                      <option>General Inquiry</option>
+                      <option>Enterprise Partnership</option>
+                      <option>Technical Support</option>
+                      <option>Developer Program</option>
+                    </select>
+                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted">
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Message</label>
-                  <textarea 
-                    name="message"
-                    rows={5} 
-                    required 
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell us how we can help..." 
-                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors resize-none" 
-                  />
+                  <div className="relative">
+                    <textarea 
+                      name="message"
+                      rows={5} 
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Tell us how we can help..." 
+                      className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors resize-none ${errors.message ? 'border-red-500/50' : 'border-white/10'}`} 
+                    />
+                    {errors.message && <AlertCircle className="absolute right-4 top-4 w-4 h-4 text-red-500" />}
+                  </div>
+                  {errors.message && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.message}</p>}
                 </div>
 
-                <button
+                <motion.button
+                  whileTap={{ scale: 0.98 }}
                   disabled={status === 'loading'}
                   className="w-full btn btn-primary py-4 text-lg bg-accent-blue hover:bg-accent-blue/90 font-bold group mt-4 shadow-xl shadow-accent-blue/20"
                 >
@@ -290,12 +339,19 @@ export default function Contact() {
                       Send Message <Send className="w-5 h-5" />
                     </span>
                   )}
-                </button>
-                {status === 'error' && (
-                  <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-bold mt-4">
-                    {errorMsg}
-                  </div>
-                )}
+                </motion.button>
+                <AnimatePresence>
+                  {status === 'error' && errorMsg && (
+                    <motion.div 
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-bold mt-4 flex items-center gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      {errorMsg}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </form>
             )}
           </motion.div>

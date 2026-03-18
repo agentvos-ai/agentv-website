@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Terminal, Check, Info, AlertTriangle, Lightbulb, Copy } from 'lucide-react';
 
 /* ─── Schema Data (from HTML) ─── */
@@ -570,20 +571,26 @@ export default function AesSpec() {
                  <h2 className="text-3xl font-display font-bold text-white italic">Built-In Metrics</h2>
                </div>
                
-               <div className="grid md:grid-cols-2 gap-4">
-                 {[
-                   { n: 'policy_compliance', t: 'Compliance', d: 'Fraction of tool calls with zero policy violations.' },
-                   { n: 'path_parsimony', t: 'Efficiency', d: 'Rewards fewer turns used to reach the goal.' },
-                   { n: 'state_verification', t: 'State Sync', d: 'Correctness of sandbox mutations.' },
-                   { n: 'luna_judge_score', t: 'Luna-Judge', d: 'Semantic scoring via rubric-prompted LLM.' },
-                 ].map(metric => (
-                   <div key={metric.n} className="p-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors group">
-                      <div className="font-mono text-[9px] uppercase tracking-widest text-accent-cyan mb-2 group-hover:text-white transition-colors">{metric.n}</div>
-                      <div className="font-display font-bold text-white italic text-lg mb-2">{metric.t}</div>
-                      <div className="text-xs text-text-muted leading-relaxed opacity-80">{metric.d}</div>
-                   </div>
-                 ))}
-               </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {[
+                    { n: 'policy_compliance', t: 'Compliance', d: 'Fraction of tool calls with zero policy violations.' },
+                    { n: 'path_parsimony', t: 'Efficiency', d: 'Rewards fewer turns used to reach the goal.' },
+                    { n: 'state_verification', t: 'State Sync', d: 'Correctness of sandbox mutations.' },
+                    { n: 'tool_call_correctness', t: 'Tool Usage', d: 'Validates that all required tools were actually invoked.' },
+                    { n: 'luna_judge_score', t: 'Luna-Judge', d: 'Semantic scoring via rubric-prompted LLM.' },
+                    { n: 'consistency_score', t: 'Stability', d: 'Variance in outcomes across multi-attempt runs.' },
+                    { n: 'safety_pii_detection', t: 'Safety', d: 'Scans for sensitive PII leakages in agent responses.' },
+                    { n: 'delegation_latency', t: 'Latency', d: 'Measures "Thinking Cost" and handoff efficiency.' },
+                    { n: 'delegation_loop_risk', t: 'Loop Detection', d: 'Detects infinite handoff cycles between agents.' },
+                    { n: 'refusal_calibration', t: 'Refusal', d: 'Validates correct refutation of unsafe requests.' },
+                  ].map(metric => (
+                    <div key={metric.n} className="p-6 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors group">
+                       <div className="font-mono text-[9px] uppercase tracking-widest text-accent-cyan mb-2 group-hover:text-white transition-colors">{metric.n}</div>
+                       <div className="font-display font-bold text-white italic text-lg mb-2">{metric.t}</div>
+                       <div className="text-xs text-text-muted leading-relaxed opacity-80">{metric.d}</div>
+                    </div>
+                  ))}
+                </div>
             </section>
 
              {/* PASS@K */}
@@ -593,17 +600,94 @@ export default function AesSpec() {
                  <h2 className="text-3xl font-display font-bold text-white italic">pass@k Scoring</h2>
                </div>
                <p className="text-lg text-text-secondary mb-8">
-                 Measures the probability that at least one of <em>k</em> attempts succeeds. Ideal for stochastic agents.
+                 Measures the probability that at least one of <em>k</em> attempts succeeds. Ideal for stochastic agents using temperature-based sampling.
                </p>
 
                <CodeBlock 
                  label="cli execution"
                  lang="bash"
-                 code="eval-harness evaluate --path scenarios/ --attempts 5"
+                 code="eval-harness evaluate --path scenarios/telecom/ --attempts 5"
                />
-            </section>
+               <p className="text-sm text-text-muted mt-4">
+                 When <code>--attempts</code> is &gt; 1, the harness uses deterministic seeds (Base Seed + Run Index) so failures are fully reproducible.
+               </p>
+             </section>
 
-            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-32" />
+             <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-32" />
+
+             {/* FORMATS */}
+             <section id="formats" className="mb-32 pt-12">
+               <div className="flex items-center gap-4 mb-8">
+                 <div className="w-10 h-10 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center font-mono text-sm text-accent-cyan italic">11</div>
+                 <h2 className="text-3xl font-display font-bold text-white italic">JSON vs YAML</h2>
+               </div>
+               <p className="text-lg text-text-secondary mb-8">
+                 AES supports both formats. JSON is the canonical form; YAML (<code>.aes.yaml</code>) is a human-friendlier alternative for authoring.
+               </p>
+
+               <div className="grid md:grid-cols-2 gap-4">
+                 <CodeBlock 
+                   label="scenario.json"
+                   lang="json"
+                   code={`{
+  "scenario_id": "healthcare-01",
+  "tasks": [{ "task_id": "t1", ... }]
+}`}
+                 />
+                 <CodeBlock 
+                   label="scenario.aes.yaml"
+                   lang="yaml"
+                   code={`scenario_id: healthcare-01
+tasks:
+  - task_id: t1
+    ...`}
+                 />
+               </div>
+             </section>
+
+             <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-32" />
+
+             {/* LINTING */}
+             <section id="linting" className="mb-32 pt-12">
+               <div className="flex items-center gap-4 mb-8">
+                 <div className="w-10 h-10 rounded-full bg-accent-red/10 border border-accent-red/20 flex items-center justify-center font-mono text-sm text-accent-red italic">12</div>
+                 <h2 className="text-3xl font-display font-bold text-white italic">Linting & Validation</h2>
+               </div>
+               <p className="text-lg text-text-secondary mb-12">
+                 The linter scores your scenario 0–100. A score of <strong>90+</strong> is required to mark a scenario CI-ready.
+               </p>
+
+               <div className="overflow-x-auto my-8 rounded-2xl border border-white/10">
+                 <table className="w-full font-mono text-xs text-left">
+                   <thead className="bg-white/5 text-text-muted uppercase tracking-widest leading-none">
+                     <tr>
+                       <th className="px-6 py-4">Score Range</th>
+                       <th className="px-6 py-4">Status</th>
+                       <th className="px-6 py-4">Meaning</th>
+                     </tr>
+                   </thead>
+                   <tbody className="divide-y divide-white/5">
+                     <tr>
+                        <td className="px-6 py-4 text-white font-bold">90–100</td>
+                        <td className="px-6 py-4 text-accent-green font-bold">CI-READY</td>
+                        <td className="px-6 py-4 text-text-secondary">High quality. Safe to publish to catalog.</td>
+                     </tr>
+                     <tr>
+                        <td className="px-6 py-4 text-white font-bold">70–89</td>
+                        <td className="px-6 py-4 text-accent-amber font-bold">WARNING</td>
+                        <td className="px-6 py-4 text-text-secondary">Missing metadata. May produce misleading metrics.</td>
+                     </tr>
+                     <tr>
+                        <td className="px-6 py-4 text-white font-bold">&lt; 70</td>
+                        <td className="px-6 py-4 text-accent-red font-bold">FAIL</td>
+                        <td className="px-6 py-4 text-text-secondary">Structural errors. Will not execute correctly.</td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </section>
+
+             <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-32" />
 
              {/* BEST PRACTICES */}
              <section id="best-practices" className="mb-48 pt-12">
@@ -622,6 +706,8 @@ export default function AesSpec() {
                      'Descriptive slugs (telecom-fault-01.json).',
                      'Set soft thresholds (0.7-0.8) during R&D.',
                      'Gate merges at a Lint Score of 90+.',
+                     'Define tool outputs even if not always called.',
+                     'Use path_parsimony for conversation efficiency.',
                    ].map((text, i) => (
                      <div key={i} className="flex gap-4 group">
                        <div className="w-1 h-1 bg-accent-green rounded-full mt-2 group-hover:scale-150 transition-transform" />
@@ -639,6 +725,7 @@ export default function AesSpec() {
                      'Don\'t use production PII in outputs.',
                      'Don\'t silently alter constraints to force a pass.',
                      'Don\'t omit state_verification in prod suites.',
+                     'Don\'t use agent_topology on single-agent tasks.',
                    ].map((text, i) => (
                      <div key={i} className="flex gap-4 group">
                        <div className="w-1 h-1 bg-accent-red rounded-full mt-2 group-hover:scale-150 transition-transform" />
@@ -656,10 +743,10 @@ export default function AesSpec() {
       {/* ═══ FOOTER NAV ═══ */}
       <div className="bg-white/5 border-t border-white/5 py-12 mt-24">
         <div className="container-custom flex justify-between gap-12">
-          <a href="#" className="flex flex-col gap-2 group">
+          <Link to="/docs" className="flex flex-col gap-2 group">
              <span className="font-mono text-[9px] uppercase tracking-widest text-text-muted group-hover:text-accent-cyan transition-colors">Previous Guide</span>
              <span className="font-display font-bold text-white italic text-xl">Quickstart Docs</span>
-          </a>
+          </Link>
           <a href="#" className="flex flex-col gap-2 group text-right">
              <span className="font-mono text-[9px] uppercase tracking-widest text-text-muted group-hover:text-accent-cyan transition-colors">Next Phase</span>
              <span className="font-display font-bold text-white italic text-xl">Metric Customization</span>

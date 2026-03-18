@@ -1,17 +1,24 @@
 import { z } from 'zod';
 
 export const NewsletterSchema = z.object({
-  email: z.string().email('Invalid work email address'),
+  email: z.string().email('Please enter a valid work email address'),
   source: z.string().optional(),
 });
 
 export const LeadCaptureSchema = z.object({
-  name: z.string().min(2, 'Name is required'),
-  email: z.string().email('Invalid work email address'),
-  company: z.string().min(2, 'Organization is required'),
-  role: z.string().min(2, 'Role is required'),
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Please enter a valid work email address'),
+  company: z.string().min(2, 'Organization name is required'),
+  role: z.string().min(2, 'Professional role is required'),
   assetTitle: z.string(),
   assetType: z.string(),
+});
+
+export const BookDemoSchema = z.object({
+  name: z.string().min(2, 'Full name is required'),
+  email: z.string().email('Valid work email required'),
+  company: z.string().min(2, 'Organization is required'),
+  focus: z.enum(['Production Monitoring & Tracing', 'Automated Evals & Benchmarking', 'Security & Governance Policies', 'Custom Enterprise Integration']),
 });
 
 export const ContactSchema = z.object({
@@ -28,4 +35,5 @@ export const ContactSchema = z.object({
 
 export type NewsletterData = z.infer<typeof NewsletterSchema>;
 export type LeadCaptureData = z.infer<typeof LeadCaptureSchema>;
+export type BookDemoData = z.infer<typeof BookDemoSchema>;
 export type ContactData = z.infer<typeof ContactSchema>;
