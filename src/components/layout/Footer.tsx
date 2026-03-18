@@ -87,7 +87,7 @@ const Footer = () => {
             <ul className="space-y-5 text-sm">
               {[
                 { name: 'About Us', path: '/company' },
-                { name: 'Blog', path: '/blog' },
+                { name: 'Webinars', path: '/webinars' },
                 { name: 'Careers', path: '/company#careers' },
                 { name: 'Contact', path: '/contact' }
               ].map((item) => (

@@ -8,26 +8,72 @@ interface Props {
 }
 
 const ModelWarsTable = ({ activeTab }: Props) => {
+  const [subCategory, setSubCategory] = useState<string>('');
   const [data, setData] = useState(leaderboardData.global);
+
+  // Reset sub-category when main tab changes
+  useEffect(() => {
+    if (activeTab === 'industries') setSubCategory('fintech');
+    else if (activeTab === 'use-cases') setSubCategory('extraction');
+    else setSubCategory('');
+  }, [activeTab]);
 
   useEffect(() => {
     if (activeTab === 'global') {
       setData(leaderboardData.global);
-    } else if (activeTab === 'industries') {
-      // Flatten or pick primary industries for demo
-      const industryRecords = [
-        ...leaderboardData.industries.fintech.map(m => ({ ...m, adapter: 'Fintech Focus', runs: 1200, latency: 1.4, cost: 0.012, state: 0.94, tool: 0.96 })),
-        ...leaderboardData.industries.healthcare.map(m => ({ ...m, adapter: 'Healthcare Focus', runs: 850, latency: 2.2, cost: 0.025, state: 0.92, tool: 0.95 }))
-      ];
-      setData(industryRecords);
-    } else {
-        // Use cases fallback or placeholder
-        setData(leaderboardData.global.slice(0, 3).map(m => ({ ...m, adapter: 'Optimized Use-Case', state: 0.90, tool: 0.88 })));
+    } else if (activeTab === 'industries' && subCategory) {
+      const industryKey = subCategory as keyof typeof leaderboardData.industries;
+      const records = (leaderboardData.industries[industryKey] || []).map(m => ({
+        ...m,
+        adapter: `${subCategory.charAt(0).toUpperCase() + subCategory.slice(1)} Adapter`,
+        runs: 1200, latency: 1.4, cost: 0.012, state: 0.94, tool: 0.96
+      }));
+      setData(records);
+    } else if (activeTab === 'use-cases' && subCategory) {
+      const useCaseKey = subCategory as keyof typeof leaderboardData.useCases;
+      const records = (leaderboardData.useCases[useCaseKey] || []).map(m => ({
+        ...m,
+        adapter: 'Optimized Logic',
+        runs: 1000, latency: 1.2, cost: 0.01, state: 0.92, tool: 0.94
+      }));
+      setData(records);
     }
-  }, [activeTab]);
+  }, [activeTab, subCategory]);
+
+  const industryOptions = [
+    { id: 'fintech', label: 'Fintech' },
+    { id: 'healthcare', label: 'Healthcare' }
+  ];
+
+  const useCaseOptions = [
+    { id: 'extraction', label: 'Extraction' },
+    { id: 'summarization', label: 'Summarization' },
+    { id: 'action_calling', label: 'Action Calling' }
+  ];
 
   return (
     <div className="w-full overflow-x-auto">
+      {/* Sub-navigation for categories */}
+      {(activeTab === 'industries' || activeTab === 'use-cases') && (
+        <div className="px-6 py-4 bg-white/[0.03] border-b border-white/5 flex items-center gap-6">
+          <span className="text-[10px] font-mono text-text-muted uppercase tracking-widest">Select {activeTab === 'industries' ? 'Industry' : 'Use Case'}:</span>
+          <div className="flex gap-2">
+            {(activeTab === 'industries' ? industryOptions : useCaseOptions).map(opt => (
+              <button
+                key={opt.id}
+                onClick={() => setSubCategory(opt.id)}
+                className={`px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
+                  subCategory === opt.id 
+                    ? 'bg-accent-indigo/20 text-accent-indigo border border-accent-indigo/30' 
+                    : 'bg-white/5 text-text-muted hover:text-white border border-transparent'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-white/5 bg-white/[0.02]">
