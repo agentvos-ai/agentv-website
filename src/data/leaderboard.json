@@ -18,13 +18,30 @@
       { "rank": 3, "model": "Llama 3 70B", "reliability": 0.87 }
     ]
   },
+  "useCases": {
+    "extraction": [
+      { "rank": 1, "model": "GPT-4 Agent", "reliability": 0.98 },
+      { "rank": 2, "model": "Gemini 1.5 Pro", "reliability": 0.96 },
+      { "rank": 3, "model": "Mistral Large", "reliability": 0.92 }
+    ],
+    "summarization": [
+      { "rank": 1, "model": "Claude 3.5 Sonnet", "reliability": 0.94 },
+      { "rank": 2, "model": "GPT-4 Agent", "reliability": 0.91 },
+      { "rank": 3, "model": "Llama 3 70B", "reliability": 0.89 }
+    ],
+    "action_calling": [
+      { "rank": 1, "model": "GPT-4 Agent", "reliability": 0.91 },
+      { "rank": 2, "model": "Claude 3.5 Sonnet", "reliability": 0.89 },
+      { "rank": 3, "model": "Gemini 1.5 Pro", "reliability": 0.84 }
+    ]
+  },
   "failures": [
     { "type": "Tool hallucination", "gpt4": 0.032, "claude": 0.048, "gemini": 0.051 },
     { "type": "Incorrect state", "gpt4": 0.021, "claude": 0.030, "gemini": 0.034 },
     { "type": "Timeout", "gpt4": 0.011, "claude": 0.015, "gemini": 0.009 }
   ],
   "methodology": {
-    "scenarios": 4600,
+    "scenarios": 5000,
     "runs_per_model": 1000,
     "industries": 42,
     "metrics": ["state parity", "tool accuracy", "reliability", "cost", "latency"]

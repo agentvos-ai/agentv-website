@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Play, CheckCircle2, Loader2, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -14,6 +14,15 @@ const ScenarioRunner = () => {
   const [logs, setLogs] = useState<string[]>([]);
   const [score, setScore] = useState<number | null>(null);
 
+  // Reset state when sector changes
+  useEffect(() => {
+    if (status !== 'running') {
+      setStatus('idle');
+      setLogs([]);
+      setScore(null);
+    }
+  }, [selectedSector]);
+ 
   const runSimulation = () => {
     setStatus('running');
     setLogs([]);

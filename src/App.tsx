@@ -6,12 +6,12 @@ import Solution from './pages/Solution';
 import Docs from './pages/Docs';
 import ModelWars from './pages/ModelWars';
 import PricingPage from './pages/Pricing';
-import Blog from './pages/Blog';
 import Company from './pages/Company';
 import Insights from './pages/Insights';
 import InsightDetail from './pages/InsightDetail';
 import Contact from './pages/Contact';
 import BookDemo from './pages/BookDemo';
+import Webinars from './pages/Webinars';
 import AesSpec from './pages/AesSpec';
 
 function App() {
@@ -25,12 +25,12 @@ function App() {
           <Route path="docs" element={<Docs />} />
           <Route path="model-wars" element={<ModelWars />} />
           <Route path="pricing" element={<PricingPage />} />
-          <Route path="blog" element={<Blog />} />
           <Route path="company" element={<Company />} />
           <Route path="insights" element={<Insights />} />
           <Route path="insights/:id" element={<InsightDetail />} />
           <Route path="contact" element={<Contact />} />
           <Route path="book-demo" element={<BookDemo />} />
+          <Route path="webinars" element={<Webinars />} />
           <Route path="docs/aes-spec" element={<AesSpec />} />
         </Route>
       </Routes>
