@@ -9,7 +9,7 @@ const Pricing = () => {
       description: "Our gift to the community. A high-fidelity evaluation OS.",
       features: [
         "Core Eval Engine & Hooks",
-        "4,600+ Baseline Scenarios",
+        "5,000+ Baseline Scenarios",
         "pass@k Multi-attempt Scoring",
         "Standard JSONL Workflows",
         "Community Support"

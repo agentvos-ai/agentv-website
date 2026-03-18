@@ -72,7 +72,7 @@ export default function Solution() {
                 textClass: 'text-accent-green',
                 dotClass: 'bg-accent-green/40',
                 ringClass: 'ring-accent-green/5',
-                desc: 'Our gift to the community. A high-fidelity evaluation OS with 4,600+ industrial scenarios to help developers move past "vibe checks" and build verifiable AI.',
+                desc: 'Our gift to the community. A high-fidelity evaluation OS with 5,000+ industrial scenarios to help developers move past "vibe checks" and build verifiable AI.',
                 features: ['Industry Benchmark Sets', 'Core Architecture Hooks', 'pass@k Multi-attempt Scoring'],
                 tag: 'OPEN CORE'
               },

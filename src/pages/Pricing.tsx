@@ -33,7 +33,7 @@ export default function Pricing() {
               features: [
                 'Core Eval Engine & Hooks',
                 'JSON Schemas & AES Framework',
-                '4,600+ Open Benchmark Scenarios',
+                '5,000+ Open Benchmark Scenarios',
                 'Pass@k Multi-attempt Scoring',
                 'Standard JSONL Workflows',
                 'Community Support'
