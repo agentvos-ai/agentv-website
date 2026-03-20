@@ -94,7 +94,7 @@ export default function Insights() {
             body="How enterprises move from 'vibe-check' validation to evidence-driven deployment with deterministic replay and AES benchmarks."
             readTime="8 min"
             format="PDF"
-            href="/public/documents/production-confidence-case-study.pdf"
+            href="/documents/production-confidence-case-study.pdf"
           />
           <ResourceCard
             type="Guide"
@@ -121,7 +121,7 @@ A static check can't verify if an agent acted ethically when faced with conflict
             title="The Reliability Gap: How AgentEval closes it"
             sub="8-chapter deep dive on production failure modes across 5,000+ scenarios"
             primaryLabel="Download PDF"
-            primaryHref="/public/documents/reliability-gap-case-study.pdf"
+            primaryHref="/documents/reliability-gap-case-study.pdf"
             ghostLabel="Preview"
             onPreview={() => setIsPreviewOpen(true)}
           />
@@ -161,7 +161,7 @@ If the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-D
               tag="Premium Guide"
               title="Luna-Judge Calibration Playbook"
               sub="Rubric authoring, human-eval alignment, and domain-specific tuning for Finance, Healthcare, and Legal."
-              downloadHref="/public/documents/luna-judge.pdf"
+              downloadHref="/documents/luna-judge.pdf"
             />
           </div>
         </div>
@@ -173,7 +173,7 @@ If the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-D
 
         {/* [ 06 Split card — full width anchor ] */}
         <div className="my-24">
-          <SplitCard downloadHref="/public/documents/invisible-failures.pdf" />
+          <SplitCard downloadHref="/documents/invisible-failures.pdf" />
         </div>
 
         {/* [ Article 5 + sidebar: 07 sidebar CTA variant ] */}
@@ -237,9 +237,9 @@ True reliability is only found in the struggle.`}
 
       {/* Gated Modal */}
       <GatedModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
-      <CaseStudyPreviewModal 
-        isOpen={isPreviewOpen} 
-        onClose={() => setIsPreviewOpen(false)} 
+      <CaseStudyPreviewModal
+        isOpen={isPreviewOpen}
+        onClose={() => setIsPreviewOpen(false)}
       />
     </div>
   );
