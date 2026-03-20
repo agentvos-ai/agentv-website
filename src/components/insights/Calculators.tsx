@@ -18,7 +18,7 @@ const CountUp = ({ value, prefix = "", suffix = "" }: { value: number, prefix?: 
 };
 
 /**
- * 10 — Agent production readiness calculator
+ * 10 - Agent production readiness calculator
  */
 export const ProductionReadinessCalculator = () => {
   const [scenarios, setScenarios] = useState(50);
@@ -221,7 +221,7 @@ export const ProductionReadinessCalculator = () => {
 };
 
 /**
- * 11 — Evaluation ROI estimator
+ * 11 - Evaluation ROI estimator
  */
 export const RoiEstimator = () => {
   const [engineers, setEngineers] = useState(5);

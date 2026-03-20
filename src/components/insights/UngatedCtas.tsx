@@ -4,7 +4,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 /**
- * Inline Strip — A compact, high-impact bar for lead generation
+ * Inline Strip - A compact, high-impact bar for lead generation
  */
 export const InlineStrip = ({
   eyebrow = "New Case Study",
@@ -63,7 +63,7 @@ export const InlineStrip = ({
 };
 
 /**
- * Resource Card — High-impact grid item for documents and reports
+ * Resource Card - High-impact grid item for documents and reports
  */
 export const ResourceCard = ({
   type = "Research",
@@ -109,7 +109,7 @@ export const ResourceCard = ({
 };
 
 /**
- * Resource Grid — Wrapper for Resource Cards
+ * Resource Grid - Wrapper for Resource Cards
  */
 export const ResourceGrid = ({ children }: { children: React.ReactNode }) => (
   <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
@@ -118,7 +118,7 @@ export const ResourceGrid = ({ children }: { children: React.ReactNode }) => (
 );
 
 /**
- * Ambient GitHub Strip — Mission-driven low-friction conversion
+ * Ambient GitHub Strip - Mission-driven low-friction conversion
  */
 export const AmbientPrompt = () => (
   <div className="p-8 md:p-12 glass-card shadow-2xl bg-slate-900/40 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -152,7 +152,7 @@ export const AmbientPrompt = () => (
 );
 
 /**
- * Future Phase Card — Teaser for upcoming items
+ * Future Phase Card - Teaser for upcoming items
  */
 export const FuturePhaseCard = ({
   icon = "📊",

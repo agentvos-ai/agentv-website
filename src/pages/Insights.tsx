@@ -9,7 +9,7 @@ import { ProductionReadinessCalculator, RoiEstimator } from '../components/insig
 import { CaseStudyPreviewModal } from '../components/insights/CaseStudyPreviewModal';
 
 /**
- * Editorial Prose Segment — For narrative flow
+ * Editorial Prose Segment - For narrative flow
  */
 const ArticleSegment = ({ title, body }: { title: string; body: string }) => (
   <motion.div
@@ -85,7 +85,7 @@ export default function Insights() {
         animate="visible"
         className="container-custom"
       >
-        {/* [ 02 Resource cards — full width, 2-up grid ] */}
+        {/* [ 02 Resource cards - full width, 2-up grid ] */}
         <SectionDivider label="Technical Briefs" />
         <ResourceGrid>
           <ResourceCard
@@ -111,7 +111,7 @@ export default function Insights() {
           title="The death of the static test suite."
           body={`For decades, we relied on unit tests. If Input A yields Output B, the test passes. But in the world of autonomous agents, indeterminacy is the feature, not the bug.
 
-A static check can't verify if an agent acted ethically when faced with conflicting instructions, or if a chain-of-thought process was technically sound even if the final answer was correct. We need dynamic evaluation: systems that score systems.`}
+A dynamic check can't verify if an agent acted ethically when faced with conflicting instructions, or if a chain-of-thought process was technically sound even if the final answer was correct. We need dynamic evaluation: systems that score systems.`}
         />
 
         {/* [ 01 Inline strip ] */}
@@ -132,7 +132,7 @@ A static check can't verify if an agent acted ethically when faced with conflict
           title="Scenarios are the new code."
           body={`Your evaluation library is now as important as your production source. A library with 500 low-quality scenarios is significantly worse than 50 high-stakes edge cases.
 
-We design 'stress scenarios' — environments where we intentionally degrade context, introduce emotional manipulators, or inject conflicting tools. Only then do we know the true breaking point of the model.`}
+We design 'stress scenarios' - environments where we intentionally degrade context, introduce emotional manipulators, or inject conflicting tools. Only then do we know the true breaking point of the model.`}
         />
 
         {/* [ Article 3 ] */}
@@ -141,7 +141,7 @@ We design 'stress scenarios' — environments where we intentionally degrade con
           body="Reliability isn't a one-time event; it's a constant posture. Every PR should trigger a full AES scenario run. If the pass rate drops even 1%, the build should fail. This is the only way to prevent regression in systems as complex as tool-using agents."
         />
 
-        {/* [ 10 Readiness calculator — full width feature row ] */}
+        {/* [ 10 Readiness calculator - full width feature row ] */}
         <div className="my-24">
           <ProductionReadinessCalculator />
         </div>
@@ -166,12 +166,12 @@ If the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-D
           </div>
         </div>
 
-        {/* [ 11 ROI estimator — full width feature row ] */}
+        {/* [ 11 ROI estimator - full width feature row ] */}
         <div className="my-24">
           <RoiEstimator />
         </div>
 
-        {/* [ 06 Split card — full width anchor ] */}
+        {/* [ 06 Split card - full width anchor ] */}
         <div className="my-24">
           <SplitCard downloadHref="/documents/invisible-failures.pdf" />
         </div>
@@ -181,7 +181,7 @@ If the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-D
           <div className="lg:col-span-2">
             <ArticleSegment
               title="Adversarial Paradigms."
-              body={`Standard testing is cooperative. Adversarial testing is combative. We use Luna-Judge not just as an evaluator, but as an attacker — searching for the shortest prompt that causes your agent to leak system instructions or bypass safety gates.
+              body={`Standard testing is cooperative. Adversarial testing is combative. We use Luna-Judge not just as an evaluator, but as an attacker - searching for the shortest prompt that causes your agent to leak system instructions or bypass safety gates.
 
 True reliability is only found in the struggle.`}
             />
@@ -195,12 +195,12 @@ True reliability is only found in the struggle.`}
           </div>
         </div>
 
-        {/* [ 08 Modal trigger — contextual, near quickstart content ] */}
+        {/* [ 08 Modal trigger - contextual, near quickstart content ] */}
         <div className="my-16">
-          <ModalTrigger label="Everything a platform team needs to ship eval-gated CI pipelines — scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries." onOpen={() => setModalOpen(true)} />
+          <ModalTrigger label="Everything a platform team needs to ship eval-gated CI pipelines: scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries." onOpen={() => setModalOpen(true)} />
         </div>
 
-        {/* [ 04 Ambient GitHub strip ] — last live CTA */}
+        {/* [ 04 Ambient GitHub strip ] - last live CTA */}
         <div className="my-24">
           <AmbientPrompt />
         </div>
@@ -210,13 +210,13 @@ True reliability is only found in the struggle.`}
           <SectionDivider label="Future Phases" />
 
           <div className="grid md:grid-cols-2 gap-8 mt-12 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700">
-            {/* [ 03 Model Wars banner — greyed out ] */}
+            {/* [ 03 Model Wars banner - greyed out ] */}
             <FuturePhaseCard
               icon="📊"
               title="Model Wars: Benchmark Report 2026"
               eyebrow="Awaiting benchmark data"
             />
-            {/* [ 05 Enterprise report card — greyed out ] */}
+            {/* [ 05 Enterprise report card - greyed out ] */}
             <FuturePhaseCard
               icon="📬"
               title="2026 Enterprise Agent Reliability Report"

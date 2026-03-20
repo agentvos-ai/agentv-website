@@ -91,7 +91,7 @@ export const CaseStudyPreviewModal: React.FC<CaseStudyPreviewModalProps> = ({ is
                     {[
                       "Isolated single turns in clean, predictable state",
                       "Deterministic tool outputs with no failure modes",
-                      "Neutral user prompts — no adversarial pressure",
+                      "Neutral user prompts - no adversarial pressure",
                       "Output text similarity to static reference answers",
                       "Single-attempt pass/fail with no consistency measure"
                     ].map((item, i) => (
@@ -111,7 +111,7 @@ export const CaseStudyPreviewModal: React.FC<CaseStudyPreviewModalProps> = ({ is
                       "Full trajectory evaluation across 20+ turn conversations",
                       "Stateful sandboxes with realistic conditional tool responses",
                       "Adversarial personas: angry, urgent, manipulative users",
-                      "Semantic compliance scoring — not just n-gram overlap",
+                      "Semantic compliance scoring - not just n-gram overlap",
                       "pass@k stability scoring across stochastic sampling"
                     ].map((item, i) => (
                       <li key={i} className="flex gap-3 text-sm text-white italic">
