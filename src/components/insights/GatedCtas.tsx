@@ -63,12 +63,12 @@ const SuccessState = ({
 );
 
 /**
- * 06 — Split card — Terminal-style lead capture
+ * 06 - Split card - Terminal-style lead capture
  */
 export const SplitCard = ({
   kicker = "Exclusive Report",
   title = "The Invisible Failures Your Agents Are Making Right Now",
-  sub = "Five failure classes that evade sandbox testing — with real traces, root causes, and eval patterns that catch them before production.",
+  sub = "Five failure classes that evade sandbox testing: with real traces, root causes, and eval patterns that catch them before production.",
   perks = [
     "Real run.jsonl traces from production incidents",
     "AES scenario templates for each failure class",
@@ -135,7 +135,7 @@ export const SplitCard = ({
                   <option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option>
                 </select>
                 <button type="submit" className="btn btn-primary w-full py-4 text-sm mt-4">
-                  Download Report — Free
+                  Download Report - Free
                 </button>
               </form>
               <p className="text-[10px] text-text-muted text-center mt-4">By submitting you agree to our Privacy Policy. Unsubscribe any time.</p>
@@ -152,7 +152,7 @@ export const SplitCard = ({
 };
 
 /**
- * 07 — Sidebar CTA — Strategic Lead-Gen Narrow
+ * 07 - Sidebar CTA - Strategic Lead-Gen Narrow
  */
 export const SidebarCTA = ({
   tag = "Premium Guide",
@@ -307,7 +307,7 @@ export const GatedModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                     <h3 className="text-2xl font-bold text-white mb-4">
                       Open Core <span className="text-accent-green">Starter Pack</span>
                     </h3>
-                    <p className="text-sm text-text-secondary mb-8 leading-relaxed">Everything a platform team needs to ship eval-gated CI pipelines — scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries.</p>
+                    <p className="text-sm text-text-secondary mb-8 leading-relaxed">Everything a platform team needs to ship eval-gated CI pipelines: scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries.</p>
                     
                     <div className="grid grid-cols-2 gap-3 mb-8">
                       {stats.map((stat, i) => (
@@ -331,10 +331,10 @@ export const GatedModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                       <input className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50" type="email" placeholder="Work Email" required />
                       <input className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50" type="text" placeholder="Company name" />
                       <button type="submit" className="btn btn-primary w-full py-4 text-sm mt-2">
-                        Download the Pack — Free
+                        Download the Pack - Free
                       </button>
                     </form>
-                    <p className="text-[9px] text-text-muted text-center mt-4">We only send resources you request — no cold outreach.</p>
+                    <p className="text-[9px] text-text-muted text-center mt-4">We only send resources you request: no cold outreach.</p>
                   </motion.div>
                 ) : status === 'processing' ? (
                   <div className="py-24"><ProcessingState /></div>

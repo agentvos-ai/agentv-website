@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Terminal, Check, Info, AlertTriangle, Lightbulb, Copy } from 'lucide-react';
 
-/* ─── Schema Data (from HTML) ─── */
+/* â”€â”€â”€ Schema Data (from HTML) â”€â”€â”€ */
 const schemaFields = [
   { key:'scenario_id',    type:'str',  req:true,
     desc:'Unique identifier for this scenario within the catalog. Used to reference the scenario in index.json, leaderboard records, and flight recorder traces. Should be slug-formatted: lowercase, hyphens, no spaces.',
     example:'"telecom-fault-diagnosis-001"' },
   { key:'title',          type:'str',  req:true,
-    desc:'Human-readable name. Shown in the console scenario explorer, lint reports, and leaderboard dashboards. Keep it concise — under 80 characters.',
+    desc: 'Human-readable name. Shown in the console scenario explorer, lint reports, and leaderboard dashboards. Keep it concise - under 80 characters.',
     example:'"Network fault diagnosis for residential customers"' },
   { key:'tasks',          type:'arr',  req:true,
     desc:'Array of task objects. Each task is one evaluation step: a prompt, success criteria, and optional tool/state requirements. At least one task is required; there is no maximum.',
@@ -49,7 +49,7 @@ const schemaFields = [
     example:'{ "cleanup_workspace": true, "tags": ["regression", "pii"] }' },
 ];
 
-/* ─── Components ─── */
+/* â”€â”€â”€ Components â”€â”€â”€ */
 
 const CodeBlock = ({ label, code, lang }: { label: string; code: string; lang: string }) => {
   const [copied, setCopied] = useState(false);
@@ -112,7 +112,7 @@ const SchemaExplorer = () => {
   return (
     <div className="my-12 rounded-2xl border border-white/10 overflow-hidden shadow-2xl bg-white/5">
       <div className="px-6 py-4 bg-white/5 border-b border-white/5 flex items-center justify-between">
-        <span className="font-display font-medium text-white italic">scenario.json — Root Schema</span>
+        <span className="font-display font-medium text-white italic">scenario.json - Root Schema</span>
         <span className="font-mono text-[9px] uppercase tracking-widest text-accent-cyan px-2 py-1 rounded bg-accent-cyan/10 border border-accent-cyan/20">specification v1.1</span>
       </div>
       <div className="grid md:grid-cols-2 divide-x divide-white/5">
@@ -227,7 +227,7 @@ export default function AesSpec() {
       <div className="container-custom">
         <div className="grid lg:grid-cols-[280px_1fr] gap-12 relative">
           
-          {/* ═══ SIDEBAR ═══ */}
+          {/* â•â•â• SIDEBAR â•â•â• */}
           <aside className="hidden lg:block sticky top-24 h-[calc(100vh-120px)] overflow-y-auto pr-4 scrollbar-hide border-r border-white/5">
              <NavSection 
                label="Getting Started" 
@@ -244,7 +244,7 @@ export default function AesSpec() {
                links={[
                  { hash: 'top-level', label: 'Top-level Fields', num: '04' },
                  { hash: 'tasks', label: 'Tasks', num: '05' },
-                 { hash: 'success-criteria', label: 'Success Criteria', num: '•', sub: true },
+                 { hash: 'success-criteria', label: 'Success Criteria', num: 'â€¢', sub: true },
                  { hash: 'tools', label: 'Tools', num: '06' },
                  { hash: 'policies', label: 'Policies', num: '07' },
                  { hash: 'topology', label: 'Agent Topology', num: '08' },
@@ -269,7 +269,7 @@ export default function AesSpec() {
              />
           </aside>
 
-          {/* ═══ MAIN CONTENT ═══ */}
+          {/* â•â•â• MAIN CONTENT â•â•â• */}
           <main className="max-w-4xl scroll-smooth">
             
             {/* HER0 */}
@@ -282,7 +282,7 @@ export default function AesSpec() {
                  AES <span className="premium-gradient-text">Specification</span>
                </h1>
                <p className="text-xl text-text-secondary leading-relaxed opacity-90 max-w-2xl italic mb-8">
-                 A standardised schema for defining benchmarks, tasks, expected outcomes, and governance — enabling reproducible evaluation across any agent framework.
+                 A standardised schema for defining benchmarks, tasks, expected outcomes, and governance - enabling reproducible evaluation across any agent framework.
                </p>
 
                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
@@ -301,11 +301,11 @@ export default function AesSpec() {
 
                <div className="prose prose-invert prose-p:text-text-secondary prose-p:leading-relaxed prose-p:text-lg max-w-none">
                  <p>Before AES, every team invented their own evaluation format. Traces lived in Slack threads. Pass/fail decisions were vibes. Reproducing a failure from two sprints ago required archaeology.</p>
-                 <p>AES is the common language. A scenario file authored by your ML team in healthcare should run identically on another team's harness in fintech. The spec defines <strong>what</strong> to test, <strong>how</strong> to score it, and <strong>what rules</strong> govern the agent during execution — all in one document.</p>
+                 <p>AES is the common language. A scenario file authored by your ML team in healthcare should run identically on another team's harness in fintech. The spec defines <strong>what</strong> to test, <strong>how</strong> to score it, and <strong>what rules</strong> govern the agent during execution - all in one document.</p>
                </div>
 
                <Callout type="note" title="How AES relates to AgentEval">
-                 AES is the file format. AgentEval is the runtime. You write <code>.json</code> or <code>.aes.yaml</code> files following this spec; the harness reads them, executes the scenario, and produces scored traces. AES files are portable — any compliant runtime can execute them.
+                 AES is the file format. AgentEval is the runtime. You write <code>.json</code> or <code>.aes.yaml</code> files following this spec; the harness reads them, executes the scenario, and produces scored traces. AES files are portable â€” any compliant runtime can execute them.
                </Callout>
             </section>
 
@@ -318,14 +318,14 @@ export default function AesSpec() {
                  <h2 className="text-3xl font-display font-bold text-white italic">Scenario Anatomy</h2>
                </div>
                <p className="text-lg text-text-secondary mb-12">
-                 A scenario file is a single JSON (or YAML) document. It has four logical zones — identity, state, behaviour, and governance — that together describe the complete context an agent needs to be evaluated fairly.
+                 A scenario file is a single JSON (or YAML) document. It has four logical zones â€” identity, state, behaviour, and governance â€” that together describe the complete context an agent needs to be evaluated fairly.
                </p>
 
                <div className="rounded-3xl border border-white/10 bg-slate-900/50 overflow-hidden shadow-2xl group">
                  <div className="px-6 py-4 bg-white/5 border-b border-white/5 flex items-center justify-between">
                    <div className="flex items-center gap-3">
                      <Terminal className="w-4 h-4 text-accent-cyan" />
-                     <span className="font-mono text-xs text-text-secondary">scenario.json — structure</span>
+                     <span className="font-mono text-xs text-text-secondary">scenario.json â€” structure</span>
                    </div>
                    <span className="font-mono text-[9px] uppercase tracking-widest text-text-muted">Annotated breakdown</span>
                  </div>
@@ -334,12 +334,12 @@ export default function AesSpec() {
                       <div className="flex-1 opacity-80"><span className="text-slate-500">01</span> <span className="text-white/40">{'{'}</span></div>
                     </div>
                     {[
-                      { l: '02', key: 'scenario_id', val: '"telecom-fault-001"', note: 'Identity — unique key', color: 'text-sky-400' },
-                      { l: '03', key: 'title', val: '"Network fault diagnosis"', note: 'Identity — human label', color: 'text-white' },
-                      { l: '04', key: 'tasks', val: '[ ... ]', note: 'Behaviour — what to do', color: 'text-violet-400' },
-                      { l: '05', key: 'initial_state', val: '{ ... }', note: 'State — sandbox seed', color: 'text-accent-green' },
-                      { l: '06', key: 'tools', val: '{ ... }', note: 'Behaviour — capabilities', color: 'text-accent-cyan' },
-                      { l: '07', key: 'policies', val: '{ ... }', note: 'Governance — limits', color: 'text-amber-400' },
+                      { l: '02', key: 'scenario_id', val: '"telecom-fault-001"', note: 'Identity - unique key', color: 'text-sky-400' },
+                      { l: '03', key: 'title', val: '"Network fault diagnosis"', note: 'Identity - human label', color: 'text-white' },
+                      { l: '04', key: 'tasks', val: '[ ... ]', note: 'Behaviour - what to do', color: 'text-violet-400' },
+                      { l: '05', key: 'initial_state', val: '{ ... }', note: 'State - sandbox seed', color: 'text-accent-green' },
+                      { l: '06', key: 'tools', val: '{ ... }', note: 'Behaviour - capabilities', color: 'text-accent-cyan' },
+                      { l: '07', key: 'policies', val: '{ ... }', note: 'Governance - limits', color: 'text-amber-400' },
                     ].map(line => (
                       <div key={line.l} className="flex gap-8 py-1 group/line hover:bg-white/5 -mx-8 px-8 transition-colors">
                         <div className="flex-1">
@@ -428,7 +428,7 @@ export default function AesSpec() {
                </p>
 
                <CodeBlock 
-                 label="task object — full schema"
+                 label="task object - full schema"
                  lang="json"
                  code={
 `{
@@ -471,7 +471,7 @@ export default function AesSpec() {
                         <td className="px-6 py-4 text-accent-cyan">threshold</td>
                         <td className="px-6 py-4 opacity-60">float</td>
                         <td className="px-6 py-4 text-accent-red font-bold">REQ</td>
-                        <td className="px-6 py-4 text-text-secondary">Minimum score (0.0–1.0) for the task to pass.</td>
+                        <td className="px-6 py-4 text-text-secondary">Minimum score (0.0â€“1.0) for the task to pass.</td>
                      </tr>
                      <tr>
                         <td className="px-6 py-4 text-accent-cyan">weight</td>
@@ -491,7 +491,7 @@ export default function AesSpec() {
                  <h2 className="text-3xl font-display font-bold text-white italic">Tools</h2>
                </div>
                <p className="text-lg text-text-secondary mb-12 italic opacity-80">
-                 The <code>tools</code> object defines mock tool behaviours. No real API calls are made — the harness intercepts tool invocations and returns configured outputs.
+                 The <code>tools</code> object defines mock tool behaviours. No real API calls are made â€” the harness intercepts tool invocations and returns configured outputs.
                </p>
 
                <CodeBlock 
@@ -654,7 +654,7 @@ tasks:
                  <h2 className="text-3xl font-display font-bold text-white italic">Linting & Validation</h2>
                </div>
                <p className="text-lg text-text-secondary mb-12">
-                 The linter scores your scenario 0–100. A score of <strong>90+</strong> is required to mark a scenario CI-ready.
+                 The linter scores your scenario 0â€“100. A score of <strong>90+</strong> is required to mark a scenario CI-ready.
                </p>
 
                <div className="overflow-x-auto my-8 rounded-2xl border border-white/10">
@@ -668,12 +668,12 @@ tasks:
                    </thead>
                    <tbody className="divide-y divide-white/5">
                      <tr>
-                        <td className="px-6 py-4 text-white font-bold">90–100</td>
+                        <td className="px-6 py-4 text-white font-bold">90â€“100</td>
                         <td className="px-6 py-4 text-accent-green font-bold">CI-READY</td>
                         <td className="px-6 py-4 text-text-secondary">High quality. Safe to publish to catalog.</td>
                      </tr>
                      <tr>
-                        <td className="px-6 py-4 text-white font-bold">70–89</td>
+                        <td className="px-6 py-4 text-white font-bold">70â€“89</td>
                         <td className="px-6 py-4 text-accent-amber font-bold">WARNING</td>
                         <td className="px-6 py-4 text-text-secondary">Missing metadata. May produce misleading metrics.</td>
                      </tr>
@@ -692,7 +692,7 @@ tasks:
              {/* BEST PRACTICES */}
              <section id="best-practices" className="mb-48 pt-12">
                <div className="flex items-center gap-4 mb-12">
-                 <div className="w-12 h-12 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-2xl">🚀</div>
+                 <div className="w-12 h-12 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-2xl">ðŸš€</div>
                  <h2 className="text-4xl font-display font-bold text-white italic">Best Practices</h2>
                </div>
 
@@ -740,7 +740,7 @@ tasks:
         </div>
       </div>
       
-      {/* ═══ FOOTER NAV ═══ */}
+      {/* â•â•â• FOOTER NAV â•â•â• */}
       <div className="bg-white/5 border-t border-white/5 py-12 mt-24">
         <div className="container-custom flex justify-between gap-12">
           <Link to="/docs" className="flex flex-col gap-2 group">

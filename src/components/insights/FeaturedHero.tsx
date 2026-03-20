@@ -9,7 +9,7 @@ interface FeaturedHeroProps {
 }
 
 /**
- * 03 — Featured hero banner — full-width with a live stats panel on the right side
+ * 03: Featured hero banner - full-width with a live stats panel on the right side
  */
 export const FeaturedHero = ({
   eyebrow = "Global Research Report",
