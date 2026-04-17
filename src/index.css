@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Palette - AgentEval Electric Indigo & Slate */
+  /* Color Palette - AgentV Electric Indigo & Slate */
   --color-bg-dark: hsl(215 25% 15%); /* Slate-800 approximation */
   --color-bg-darker: hsl(215 25% 10%);
   --color-surface: hsl(215 25% 18%);
@@ -33,6 +33,7 @@
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
 
   :root {
+    --neon: #5dffa8;
     --glass-bg: rgba(15, 23, 42, 0.6);
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-reflection: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
@@ -213,6 +214,10 @@
   /* Section Layouts */
   .narrative-container {
     @apply max-w-5xl mx-auto px-6 md:px-12 py-32;
+  }
+
+  .dot {
+    color: var(--neon);
   }
 }
 

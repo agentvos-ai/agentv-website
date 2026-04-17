@@ -31,7 +31,7 @@ export default function Solution() {
             Engineered for <span className="text-gradient">Open Core Trust</span>
           </h1>
           <p className="text-xl text-text-secondary leading-relaxed mb-10">
-            AgentEval follows an Open Core model: providing a robust, open-source evaluation engine for researchers and developers, while delivering high-assurance governance for the global enterprise.
+            AgentV follows an Open Core model: providing a robust, open-source evaluation engine for researchers and developers, while delivering high-assurance governance for the global enterprise.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/5 border border-white/10 rounded-3xl p-8 mb-12">
@@ -155,7 +155,7 @@ export default function Solution() {
               </div>
               <h3 className="text-4xl font-bold mb-6 tracking-tight">Evaluate without <span className="text-accent-green">code changes</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Our "Zero-Touch" architecture allows you to attach AgentEval to any existing agentic workflow. No SDK instrumentation required for baseline tracing - just connect your adapter and start measuring.
+                Our "Zero-Touch" architecture allows you to attach AgentV to any existing agentic workflow. No SDK instrumentation required for baseline tracing - just connect your adapter and start measuring.
               </p>
               <ul className="space-y-4">
                 {[

@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
  */
 export const InlineStrip = ({
   eyebrow = "New Case Study",
-  title = "The Reliability Gap: How AgentEval closes it",
+  title = "The Reliability Gap: How AgentV closes it",
   sub = "8-page deep dive on production failure modes across 5,000+ scenarios",
   primaryLabel = "Download PDF",
   primaryHref = "#",
@@ -127,7 +127,7 @@ export const AmbientPrompt = () => (
         🔬
       </div>
       <div>
-        <h4 className="font-bold text-xl text-white tracking-tight">Try AgentEval on your codebase in 60 seconds</h4>
+        <h4 className="font-bold text-xl text-white tracking-tight">Try AgentV on your codebase in 60 seconds</h4>
         <p className="text-text-muted text-sm mt-1">
           Run <code className="bg-accent-cyan/10 text-accent-cyan px-2 py-0.5 rounded border border-accent-cyan/20">eval-harness quickstart</code> and get a full evaluation report with trajectory maps.
         </p>

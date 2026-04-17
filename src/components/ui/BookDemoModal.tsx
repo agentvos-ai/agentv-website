@@ -37,7 +37,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setGeneralError(null);
-    
+
     if (!validate()) {
       setStatus('error');
       return;
@@ -76,7 +76,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
             }}
             className="absolute inset-0 bg-bg-darker/80 backdrop-blur-sm"
           />
-          
+
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -86,8 +86,8 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
           >
             {/* Header Image/Pattern */}
             <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-r from-accent-blue/20 to-purple-500/20 blur-3xl opacity-50" />
-            
-            <button 
+
+            <button
               type="button"
               onClick={(e) => {
                 e.preventDefault();
@@ -133,32 +133,32 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                       <div className="space-y-2">
                         <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Full Name</label>
                         <div className="relative">
-                           <Users className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
-                           <input 
-                             name="name"
-                             type="text" 
-                             value={formData.name}
-                             onChange={handleChange}
-                             placeholder="John Doe" 
-                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.name ? 'border-red-500/50' : 'border-white/10'}`} 
-                           />
-                           {errors.name && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                          <Users className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+                          <input
+                            name="name"
+                            type="text"
+                            value={formData.name}
+                            onChange={handleChange}
+                            placeholder="John Doe"
+                            className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.name ? 'border-red-500/50' : 'border-white/10'}`}
+                          />
+                          {errors.name && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
                         {errors.name && <p className="text-[10px] text-red-400 font-bold uppercase px-1">{errors.name}</p>}
                       </div>
                       <div className="space-y-2">
                         <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Work Email</label>
                         <div className="relative">
-                           <X className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted rotate-45" />
-                           <input 
-                             name="email"
-                             type="email" 
-                             value={formData.email}
-                             onChange={handleChange}
-                             placeholder="john@company.com" 
-                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.email ? 'border-red-500/50' : 'border-white/10'}`} 
-                           />
-                           {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                          <X className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted rotate-45" />
+                          <input
+                            name="email"
+                            type="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            placeholder="email@company.com"
+                            className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.email ? 'border-red-500/50' : 'border-white/10'}`}
+                          />
+                          {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
                         {errors.email && <p className="text-[10px] text-red-400 font-bold uppercase px-1">{errors.email}</p>}
                       </div>
@@ -167,23 +167,23 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                     <div className="space-y-2">
                       <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Company & Scale</label>
                       <div className="relative">
-                         <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
-                         <input 
-                           name="company"
-                           type="text" 
-                           value={formData.company}
-                           onChange={handleChange}
-                           placeholder="Organization Name" 
-                           className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.company ? 'border-red-500/50' : 'border-white/10'}`} 
-                         />
-                         {errors.company && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                        <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+                        <input
+                          name="company"
+                          type="text"
+                          value={formData.company}
+                          onChange={handleChange}
+                          placeholder="Organization Name"
+                          className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-4 focus:border-accent-blue outline-none transition-colors ${errors.company ? 'border-red-500/50' : 'border-white/10'}`}
+                        />
+                        {errors.company && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                       </div>
                       {errors.company && <p className="text-[10px] text-red-400 font-bold uppercase px-1">{errors.company}</p>}
                     </div>
 
                     <div className="space-y-2">
                       <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Specific Focus</label>
-                      <select 
+                      <select
                         name="focus"
                         value={formData.focus}
                         onChange={handleChange}
@@ -197,7 +197,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                     </div>
 
                     <div className="pt-4">
-                      <motion.button 
+                      <motion.button
                         whileTap={{ scale: 0.98 }}
                         disabled={status === 'loading'}
                         className="w-full btn btn-primary py-4 text-lg bg-accent-blue hover:bg-accent-blue/90 font-bold group"

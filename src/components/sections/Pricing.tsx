@@ -73,7 +73,7 @@ const Pricing = () => {
         <div className="text-center mb-24 max-w-3xl mx-auto">
           <span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent-indigo opacity-80 mb-4 block">Offering Flavors</span>
           <h2 className="text-5xl md:text-6xl font-black tracking-tighter mb-8 premium-gradient-text">
-            Scale with AgentEval OS
+            Scale with AgentV OS
           </h2>
           <p className="text-lg text-text-secondary leading-relaxed">
             Start with the open foundation. Scale with high-assurance <br className="hidden md:block" /> governance and managed infrastructure.

@@ -118,7 +118,7 @@ A dynamic check can't verify if an agent acted ethically when faced with conflic
         <div className="my-16">
           <InlineStrip
             eyebrow="New Case Study"
-            title="The Reliability Gap: How AgentEval closes it"
+            title="The Reliability Gap: How AgentV closes it"
             sub="8-chapter deep dive on production failure modes across 5,000+ scenarios"
             primaryLabel="Download PDF"
             primaryHref="/documents/reliability-gap-case-study.pdf"

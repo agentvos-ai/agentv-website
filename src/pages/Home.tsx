@@ -12,7 +12,7 @@ import { useState, useEffect } from 'react';
 
 const CLIQuickstart = () => {
   const [copied, setCopied] = useState(false);
-  const command = 'pip install agenteval && agenteval run --scenario fintech/loan-processing --agent ./my_agent.py';
+  const command = 'pip install agentv && agentv run --scenario fintech/loan-processing --agent ./my_agent.py';
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(command);
@@ -43,10 +43,10 @@ const CLIQuickstart = () => {
             </div>
           </div>
         </div>
-        
+
         <div className="space-y-6">
           <div className="glass-card bg-black/40 border-white/10 p-6 font-mono text-sm relative group">
-            <button 
+            <button
               onClick={copyToClipboard}
               className="absolute top-4 right-4 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
             >
@@ -62,18 +62,18 @@ const CLIQuickstart = () => {
               </div>
               <div className="flex gap-3">
                 <span className="text-accent-green">$</span>
-                <span className="text-white">pip install agenteval</span>
+                <span className="text-white">pip install agentv</span>
               </div>
               <div className="flex gap-3 mt-4">
                 <span className="text-accent-indigo"># Run evaluation</span>
               </div>
               <div className="flex gap-3">
                 <span className="text-accent-green">$</span>
-                <span className="text-white">agenteval run --scenario fintech/loan-processing --agent ./my_agent.py</span>
+                <span className="text-white">agentv run --scenario fintech/loan-processing --agent ./my_agent.py</span>
               </div>
             </div>
           </div>
-          
+
           <ScenarioRunner />
         </div>
       </div>

@@ -48,7 +48,7 @@ export default function Newsletter() {
 
       <form onSubmit={handleSubmit} className="relative">
         {status === 'success' ? (
-          <motion.div 
+          <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             className="p-3 rounded-xl bg-accent-green/10 border border-accent-green/20 flex items-center justify-center gap-2 text-accent-green text-sm font-bold"
@@ -65,18 +65,17 @@ export default function Newsletter() {
             >
               <input
                 type="email"
-                placeholder="engineer@company.com"
+                placeholder="email@company.com"
                 value={email}
                 onChange={handleChange}
-                className={`w-full bg-white/5 border rounded-xl px-4 py-3 focus:outline-none transition-colors text-sm text-white placeholder:text-text-muted ${
-                  status === 'error' ? 'border-red-500/50' : 'border-white/10 focus:border-accent-blue'
-                }`}
+                className={`w-full bg-white/5 border rounded-xl px-4 py-3 focus:outline-none transition-colors text-sm text-white placeholder:text-text-muted ${status === 'error' ? 'border-red-500/50' : 'border-white/10 focus:border-accent-blue'
+                  }`}
               />
             </motion.div>
-            
+
             <AnimatePresence>
               {validationError && (
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: -5 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -5 }}

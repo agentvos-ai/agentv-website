@@ -88,7 +88,7 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
             onClick={onClose}
             className="absolute inset-0 bg-bg-darker/80 backdrop-blur-sm"
           />
-          
+
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -97,8 +97,8 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
           >
             {/* Background Glow */}
             <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-r from-accent-green/10 to-accent-blue/10 blur-3xl opacity-50" />
-            
-            <button 
+
+            <button
               onClick={(e) => {
                 e.stopPropagation();
                 onClose();
@@ -124,8 +124,8 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                     Thank you, your request for <strong>{assetTitle}</strong> has been processed.{' '}
                     {downloadPath ? 'Click below to download your copy instantly.' : 'A copy has been dispatched to your work email.'}
                   </p>
-                  <button 
-                    onClick={handleDownloadTrigger} 
+                  <button
+                    onClick={handleDownloadTrigger}
                     className="btn btn-primary px-10 py-3.5 flex items-center gap-2 mx-auto transition-transform hover:scale-105 active:scale-95"
                   >
                     {downloadPath ? 'Download Now' : 'Start Reading'} <Download className="w-4 h-4" />
@@ -154,15 +154,15 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Full Name</label>
                       <div className="relative group">
-                         <User className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.name ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
-                         <input 
-                           type="text" 
-                           value={formData.name}
-                           onChange={(e) => handleChange('name', e.target.value)}
-                           placeholder="Enter your name" 
-                           className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.name ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
-                         />
-                         {errors.name && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                        <User className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.name ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
+                        <input
+                          type="text"
+                          value={formData.name}
+                          onChange={(e) => handleChange('name', e.target.value)}
+                          placeholder="Enter your name"
+                          className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.name ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`}
+                        />
+                        {errors.name && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                       </div>
                       {errors.name && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.name}</p>}
                     </div>
@@ -170,15 +170,15 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Work Email</label>
                       <div className="relative group">
-                         <Mail className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.email ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
-                         <input 
-                           type="email" 
-                           value={formData.email}
-                           onChange={(e) => handleChange('email', e.target.value)}
-                           placeholder="name@company.com" 
-                           className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.email ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
-                         />
-                         {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                        <Mail className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.email ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
+                        <input
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) => handleChange('email', e.target.value)}
+                          placeholder="name@company.com"
+                          className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.email ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`}
+                        />
+                        {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                       </div>
                       {errors.email && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.email}</p>}
                     </div>
@@ -187,37 +187,37 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Organization</label>
                         <div className="relative group">
-                           <Building2 className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.company ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
-                           <input 
-                             type="text" 
-                             value={formData.company}
-                             onChange={(e) => handleChange('company', e.target.value)}
-                             placeholder="Company" 
-                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.company ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
-                           />
-                           {errors.company && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                          <Building2 className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.company ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
+                          <input
+                            type="text"
+                            value={formData.company}
+                            onChange={(e) => handleChange('company', e.target.value)}
+                            placeholder="Company"
+                            className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.company ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`}
+                          />
+                          {errors.company && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
                         {errors.company && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.company}</p>}
                       </div>
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold uppercase tracking-widest text-text-muted ml-1">Role</label>
                         <div className="relative group">
-                           <Briefcase className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.role ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
-                           <input 
-                             type="text" 
-                             value={formData.role}
-                             onChange={(e) => handleChange('role', e.target.value)}
-                             placeholder="e.g. CTO" 
-                             className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.role ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`} 
-                           />
-                           {errors.role && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
+                          <Briefcase className={`absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 transition-colors ${errors.role ? 'text-red-400' : 'text-text-muted group-focus-within:text-accent-green'}`} />
+                          <input
+                            type="text"
+                            value={formData.role}
+                            onChange={(e) => handleChange('role', e.target.value)}
+                            placeholder="e.g. CTO"
+                            className={`w-full bg-white/5 border rounded-xl py-3.5 pl-11 pr-10 focus:bg-white/10 outline-none transition-all ${errors.role ? 'border-red-500/50' : 'border-white/10 focus:border-accent-green/50'}`}
+                          />
+                          {errors.role && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                         </div>
                         {errors.role && <p className="text-[10px] text-red-400 font-bold uppercase ml-1">{errors.role}</p>}
                       </div>
                     </div>
 
                     <div className="pt-4">
-                      <motion.button 
+                      <motion.button
                         whileTap={{ scale: 0.98 }}
                         disabled={status === 'loading'}
                         className="w-full btn btn-primary py-4 text-base bg-accent-green text-bg-dark hover:bg-accent-green/90 font-bold group shadow-lg shadow-accent-green/10"
@@ -234,7 +234,7 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                         )}
                       </motion.button>
                       <p className="text-center mt-6 text-[9px] font-mono text-text-muted uppercase tracking-[0.2em]">
-                        Privacy secured by Visionary Guard v1.1
+                        Privacy secured
                       </p>
                     </div>
                   </form>

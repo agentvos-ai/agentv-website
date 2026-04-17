@@ -62,7 +62,7 @@ const MethodologyPanel = () => {
 
       <div className="p-6 rounded-2xl bg-accent-indigo/5 border border-accent-indigo/10">
         <p className="text-[10px] text-text-muted font-mono leading-relaxed italic">
-          "The AgentEval Model Wars represent the most rigorous independent audit framework for autonomous agents in existence today."
+          "The AgentV Model Wars represent the most rigorous independent audit framework for autonomous agents in existence today."
         </p>
       </div>
     </div>

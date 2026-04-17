@@ -27,7 +27,7 @@ const CaseStudy = () => {
             </div>
 
             <p className="text-text-secondary leading-relaxed mb-8">
-              "How a Fintech Pilot Reduced Task Failures by 40% using AgentEval Scenarios." We benchmarked their complex loan-processing agents against adversarial noise and state-parity tests, identifying 12 critical logic-gap failures before they hit production.
+              "How a Fintech Pilot Reduced Task Failures by 40% using AgentV Scenarios." We benchmarked their complex loan-processing agents against adversarial noise and state-parity tests, identifying 12 critical logic-gap failures before they hit production.
             </p>
 
             <div className="grid grid-cols-3 gap-6 mb-8">
@@ -52,7 +52,7 @@ const CaseStudy = () => {
             <span className="premium-gradient-text">Quantifiable.</span>
           </h2>
           <p className="text-text-secondary text-lg">
-            Stop guessing if your agents will behave under pressure. AgentEval provides the cryptographic proof needed for procurement, compliance, and scale.
+            Stop guessing if your agents will behave under pressure. AgentV provides the cryptographic proof needed for procurement, compliance, and scale.
           </p>
           
           <div className="space-y-6">

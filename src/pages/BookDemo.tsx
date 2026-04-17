@@ -32,12 +32,12 @@ export default function BookDemo() {
                 Experience the <span className="text-gradient">Future</span> of AI Verification.
               </h1>
               <p className="text-lg text-text-secondary leading-relaxed mb-8">
-                Join our core engineering team for a technical deep-dive into the AgentEval OS. We'll cover plugin architecture, trajectory signing, and automated compliance rubrics.
+                Join our core engineering team for a technical deep-dive into the AgentV OS. We'll cover plugin architecture, trajectory signing, and automated compliance rubrics.
               </p>
 
               <div className="space-y-6 mb-10">
                 {[
-                  { icon: Zap, title: "Custom Adapters", desc: "See how to attach AgentEval to your specific model stack." },
+                  { icon: Zap, title: "Custom Adapters", desc: "See how to attach AgentV to your specific model stack." },
                   { icon: Shield, title: "Enterprise Guardrails", desc: "Overview of WORM logs and PII redaction pods." },
                   { icon: Info, title: "Roadmap Alignment", desc: "Discuss custom feature requests for your enterprise use case." }
                 ].map((item, i) => (
@@ -55,7 +55,7 @@ export default function BookDemo() {
 
               <div className="p-6 rounded-2xl bg-accent-green/5 border border-accent-green/10">
                 <p className="text-sm text-accent-green leading-relaxed italic">
-                  "AgentEval OS is the first tool that actually gives us cryptographic proof of agent reliability." 
+                  "AgentV OS is the first tool that actually gives us cryptographic proof of agent reliability." 
                   <span className="block not-italic font-bold mt-2">- Lead AI Engineer, Fortune 500</span>
                 </p>
               </div>
