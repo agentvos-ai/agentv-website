@@ -11,12 +11,12 @@ const sections = [
       {
         title: 'Quick Installation',
         desc: 'Get up and running in 60 seconds. Our open-core harness is framework-agnostic and weights-agnostic.',
-        code: 'pip install ai-agent-eval-harness\neval-harness doctor'
+        code: 'pip install agentv\nagentv doctor'
       },
       {
         title: 'Your First Evaluation',
         desc: 'Initialize a project and run a baseline evaluation against standard benchmarks.',
-        code: 'eval-harness quickstart'
+        code: 'agentv quickstart'
       }
     ]
   },
@@ -60,7 +60,7 @@ const sections = [
       {
         title: 'Compliance Packs',
         desc: 'Turn-key regulatory rubrics that map agent behavior directly to HIPAA, FINRA, or GDPR requirements.',
-        code: 'eval-harness evaluate --path enterprise/packs/hipaa.json'
+        code: 'agentv evaluate --path enterprise/packs/hipaa.json'
       }
     ]
   },
@@ -72,7 +72,7 @@ const sections = [
       {
         title: 'Primary Commands',
         desc: 'A unified interface for local and remote orchestration.',
-        code: 'eval-harness evaluate --attempts 3  # Multi-attempt benchmark\neval-harness explain --run-id 09    # Heuristic diagnostics\neval-harness console                # Launch visual suite'
+        code: 'agentv evaluate --attempts 3  # Multi-attempt benchmark\nagentv explain --run-id 09    # Heuristic diagnostics\nagentv console                # Launch visual suite'
       }
     ]
   }
@@ -97,11 +97,10 @@ export default function Docs() {
                 <button
                   key={section.id}
                   onClick={() => setActiveSection(section.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
-                    activeSection === section.id 
-                      ? 'bg-accent-blue/10 text-accent-blue font-bold border border-accent-blue/20' 
-                      : 'text-text-secondary hover:bg-white/5 hover:text-white'
-                  }`}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${activeSection === section.id
+                    ? 'bg-accent-blue/10 text-accent-blue font-bold border border-accent-blue/20'
+                    : 'text-text-secondary hover:bg-white/5 hover:text-white'
+                    }`}
                 >
                   <section.icon className="w-4 h-4" />
                   <span className="text-sm">{section.title}</span>
@@ -139,18 +138,18 @@ export default function Docs() {
                     </div>
                   </div>
                 ) : null}
-                  <div className="mt-8 flex items-center justify-between">
-                    <a 
-                      href="https://github.com/najeed/ai-agent-eval-harness/tree/main/docs"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[10px] font-bold uppercase tracking-widest text-accent-blue/60 flex items-center gap-2 hover:text-accent-blue transition-colors group"
-                    >
-                      Reference Core API 
-                      <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                    </a>
-                    <div className="h-px flex-1 mx-8 bg-gradient-to-r from-white/5 to-transparent"></div>
-                  </div>
+                <div className="mt-8 flex items-center justify-between">
+                  <a
+                    href="https://github.com/najeed/ai-agent-eval-harness/tree/main/docs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[10px] font-bold uppercase tracking-widest text-accent-blue/60 flex items-center gap-2 hover:text-accent-blue transition-colors group"
+                  >
+                    Reference Core API
+                    <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
+                  <div className="h-px flex-1 mx-8 bg-gradient-to-r from-white/5 to-transparent"></div>
+                </div>
               </motion.div>
             ))}
           </main>

@@ -15,18 +15,18 @@ export const InlineStrip = ({
   ghostLabel = "Preview",
   onAction,
   onPreview
-}: { 
-  eyebrow?: string, 
-  title?: string, 
-  sub?: string, 
-  primaryLabel?: string, 
-  primaryHref?: string, 
-  ghostLabel?: string, 
+}: {
+  eyebrow?: string,
+  title?: string,
+  sub?: string,
+  primaryLabel?: string,
+  primaryHref?: string,
+  ghostLabel?: string,
   onAction?: () => void,
   onPreview?: () => void
 }) => {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -41,7 +41,7 @@ export const InlineStrip = ({
       </div>
 
       <div className="flex items-center gap-4 shrink-0">
-        <motion.a 
+        <motion.a
           href={primaryHref}
           onClick={onAction}
           whileHover={{ scale: 1.02 }}
@@ -51,7 +51,7 @@ export const InlineStrip = ({
           <Download className="w-4 h-4" />
           {primaryLabel}
         </motion.a>
-        <button 
+        <button
           onClick={onPreview}
           className="text-xs font-bold text-text-muted hover:text-white transition-colors"
         >
@@ -74,7 +74,7 @@ export const ResourceCard = ({
   href = "#"
 }: { type?: string, title?: string, body?: string, readTime?: string, format?: string, href?: string }) => {
   return (
-    <motion.a 
+    <motion.a
       href={href}
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -87,15 +87,15 @@ export const ResourceCard = ({
           <div className="w-1.5 h-1.5 rounded-full bg-accent-green shrink-0" />
           {type}
         </div>
-        
+
         <h3 className="text-lg font-bold text-white mb-3 leading-tight group-hover:text-accent-cyan transition-colors">
           {title}
         </h3>
-        
+
         <p className="text-sm text-text-secondary leading-relaxed mb-8">
           {body}
         </p>
-        
+
         <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
           <div className="flex items-center gap-4 font-mono text-[10px] text-text-muted">
             <span>⏱ {readTime}</span>
@@ -129,12 +129,12 @@ export const AmbientPrompt = () => (
       <div>
         <h4 className="font-bold text-xl text-white tracking-tight">Try AgentV on your codebase in 60 seconds</h4>
         <p className="text-text-muted text-sm mt-1">
-          Run <code className="bg-accent-cyan/10 text-accent-cyan px-2 py-0.5 rounded border border-accent-cyan/20">eval-harness quickstart</code> and get a full evaluation report with trajectory maps.
+          Run <code className="bg-accent-cyan/10 text-accent-cyan px-2 py-0.5 rounded border border-accent-cyan/20">agentv quickstart</code> and get a full evaluation report with trajectory maps.
         </p>
       </div>
     </div>
     <div className="flex items-center gap-4 shrink-0">
-      <motion.a 
+      <motion.a
         href="https://github.com/najeed/ai-agent-eval-harness"
         target="_blank"
         whileHover={{ scale: 1.02 }}
