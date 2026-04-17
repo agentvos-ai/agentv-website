@@ -8,12 +8,12 @@ const faqs = [
     answer: "Zero-Touch Evaluation is our proprietary protocol that allows for deterministic testing of agentic behavior without pre-written test cases. It uses formal logic to verify agent steps in real-time."
   },
   {
-    question: "How does AgentEval handle multi-agent drift?",
+    question: "How does AgentV handle multi-agent drift?",
     answer: "We monitor the interaction patterns between multiple agents. If the collective behavior deviates from defined safety or efficiency benchmarks, our system triggers an automated triage alert."
   },
   {
     question: "Is it compatible with custom LLMs?",
-    answer: "Yes, AgentEval is LLM-agnostic. We provide SDKs for OpenAI, Anthropic, and local models like Llama 3 via Ollama or vLLM."
+    answer: "Yes, AgentV is LLM-agnostic. We provide SDKs for OpenAI, Anthropic, and local models like Llama 3 via Ollama or vLLM."
   },
   {
     question: "Do you offer on-premise deployment?",

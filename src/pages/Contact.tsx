@@ -5,9 +5,9 @@ import { submitContactRequest } from '../lib/actions';
 import { ContactData, ContactSchema } from '../lib/definitions';
 
 const DiscordIcon = ({ className }: { className?: string }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
     className={className}
     xmlns="http://www.w3.org/2000/svg"
   >
@@ -48,7 +48,7 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
-    
+
     if (!validate()) {
       setStatus('error');
       setErrorMsg('Please correct the highlighted errors.');
@@ -56,7 +56,7 @@ export default function Contact() {
     }
 
     setStatus('loading');
-    
+
     try {
       const result = await submitContactRequest(formData);
       if (result.success) {
@@ -103,7 +103,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Email</div>
-                  <div className="text-lg font-bold break-all">ai.eval.harness.contact+enterprise@gmail.com</div>
+                  <div className="text-lg font-bold break-all">agentV@agentVOS.ai</div>
                 </div>
               </div>
 
@@ -123,10 +123,10 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Support</div>
-                  <a 
-                    href="https://discord.gg/agenteval" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                  <a
+                    href="https://discord.gg/agentv"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-lg font-bold hover:text-purple-400 transition-colors"
                   >
                     Join our Discord Community
@@ -138,12 +138,12 @@ export default function Contact() {
             <div className="mt-16 pt-12 border-t border-white/5 flex gap-6">
               {[
                 { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness", color: "hover:text-white" },
-                { Icon: Twitter, href: "https://x.com/agenteval_os", color: "hover:text-[#1DA1F2]" },
-                { Icon: Linkedin, href: "https://linkedin.com/company/agenteval-os", color: "hover:text-[#0077b5]" },
-                { Icon: DiscordIcon, href: "https://discord.gg/agenteval", color: "hover:text-[#5865F2]" }
+                { Icon: Twitter, href: "https://x.com/agentv_os", color: "hover:text-[#1DA1F2]" },
+                { Icon: Linkedin, href: "https://linkedin.com/company/agentv-os", color: "hover:text-[#0077b5]" },
+                { Icon: DiscordIcon, href: "https://discord.gg/agentv", color: "hover:text-[#5865F2]" }
               ].map((item, i) => (
-                <a 
-                  key={i} 
+                <a
+                  key={i}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -174,7 +174,7 @@ export default function Contact() {
                 </motion.div>
                 <h2 className="text-3xl font-bold mb-4">Message Sent!</h2>
                 <p className="text-text-secondary">We'll get back to you shortly.</p>
-                <button 
+                <button
                   onClick={() => setStatus('idle')}
                   className="mt-8 text-accent-blue hover:underline font-bold"
                 >
@@ -187,13 +187,13 @@ export default function Contact() {
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-text-muted">First Name</label>
                     <div className="relative">
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         name="firstName"
                         value={formData.firstName}
                         onChange={handleChange}
-                        placeholder="Najeed" 
-                        className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.firstName ? 'border-red-500/50' : 'border-white/10'}`} 
+                        placeholder="Najeed"
+                        className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.firstName ? 'border-red-500/50' : 'border-white/10'}`}
                       />
                       {errors.firstName && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                     </div>
@@ -202,13 +202,13 @@ export default function Contact() {
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Last Name</label>
                     <div className="relative">
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         name="lastName"
                         value={formData.lastName}
                         onChange={handleChange}
-                        placeholder="Khan" 
-                        className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.lastName ? 'border-red-500/50' : 'border-white/10'}`} 
+                        placeholder="Khan"
+                        className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.lastName ? 'border-red-500/50' : 'border-white/10'}`}
                       />
                       {errors.lastName && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                     </div>
@@ -219,13 +219,13 @@ export default function Contact() {
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Work Email</label>
                   <div className="relative">
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="you@company.com" 
-                      className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.email ? 'border-red-500/50' : 'border-white/10'}`} 
+                      placeholder="you@company.com"
+                      className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.email ? 'border-red-500/50' : 'border-white/10'}`}
                     />
                     {errors.email && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
                   </div>
@@ -287,7 +287,7 @@ export default function Contact() {
                         <option value="other">Other</option>
                       </select>
                       <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted">
-                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+                        <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
                       </div>
                     </div>
                   </div>
@@ -296,7 +296,7 @@ export default function Contact() {
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Subject</label>
                   <div className="relative">
-                    <select 
+                    <select
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
@@ -308,7 +308,7 @@ export default function Contact() {
                       <option>Developer Program</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted">
-                      <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
                     </div>
                   </div>
                 </div>
@@ -316,13 +316,13 @@ export default function Contact() {
                 <div className="space-y-2">
                   <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Message</label>
                   <div className="relative">
-                    <textarea 
+                    <textarea
                       name="message"
-                      rows={5} 
+                      rows={5}
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Tell us how we can help..." 
-                      className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors resize-none ${errors.message ? 'border-red-500/50' : 'border-white/10'}`} 
+                      placeholder="Tell us how we can help..."
+                      className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors resize-none ${errors.message ? 'border-red-500/50' : 'border-white/10'}`}
                     />
                     {errors.message && <AlertCircle className="absolute right-4 top-4 w-4 h-4 text-red-500" />}
                   </div>
@@ -342,7 +342,7 @@ export default function Contact() {
                 </motion.button>
                 <AnimatePresence>
                   {status === 'error' && errorMsg && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-bold mt-4 flex items-center gap-2"

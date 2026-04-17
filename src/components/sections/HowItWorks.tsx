@@ -25,7 +25,7 @@ const HowItWorks = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tighter">The Standard <span className="text-accent-green">Workflow</span></h2>
           <p className="text-text-secondary max-w-xl mx-auto">
-            AgentEval OS makes evaluation reproducible and transparent.
+            AgentV OS makes evaluation reproducible and transparent.
           </p>
         </div>
 

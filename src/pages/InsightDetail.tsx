@@ -14,13 +14,13 @@ interface InsightContent {
 
 const contentMap: Record<string, InsightContent> = {
   'reliability-gap': {
-    title: "The Reliability Gap: How AgentEval Closes It",
+    title: "The Reliability Gap: How AgentV Closes It",
     category: "Case Study",
     readTime: "8 min",
     date: "March 2026",
     eyebrow: "Engineering Deep Dive",
     body: `
-      <p>Semantic scoring matters more than exact-match metrics when agents operate in ambiguous, multi-turn contexts. Here's the calibration methodology behind AgentEval's built-in LLM judge, including Pearson correlation and MAE benchmarks against human ground truth across six industries.</p>
+      <p>Semantic scoring matters more than exact-match metrics when agents operate in ambiguous, multi-turn contexts. Here's the calibration methodology behind AgentV's built-in LLM judge, including Pearson correlation and MAE benchmarks against human ground truth across six industries.</p>
       <p>In this comprehensive white paper, we explore the five critical failure classes that evade traditional sandbox testing. Based on data from 5,000+ real-world agent traces, we've identified patterns in production failure that remain invisible to standard "vibe-check" validation.</p>
       <h2>The Five Failure Classes</h2>
       <ul>
@@ -30,7 +30,7 @@ const contentMap: Record<string, InsightContent> = {
         <li><strong>Ambiguity Paralysis:</strong> Failing to ask clarifying questions in low-confidence scenarios.</li>
         <li><strong>Instruction Bypass:</strong> Ignoring negative constraints in complex prompt sequences.</li>
       </ul>
-      <p>Our research shows that systematic evaluation via AES (Agentic Evaluation Standard) can catch up to 72% of these issues before they reach production. The paper details how to implement these gates within your existing CI/CD pipeline using the AgentEval harness.</p>
+      <p>Our research shows that systematic evaluation via AES (Agentic Evaluation Standard) can catch up to 72% of these issues before they reach production. The paper details how to implement these gates within your existing CI/CD pipeline using the AgentV harness.</p>
     `
   },
   'aes-spec': {

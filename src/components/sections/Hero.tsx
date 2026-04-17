@@ -71,7 +71,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
     const animate = () => {
       if (!ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       particles.forEach(p => {
         p.update();
         p.draw(ctx);
@@ -116,32 +116,32 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       {/* Background Canvas */}
-      <canvas 
-        ref={canvasRef} 
+      <canvas
+        ref={canvasRef}
         className="absolute inset-0 z-0 opacity-40"
       />
-      
+
       {/* Hero Content */}
       <div className="container relative z-10 grid md:grid-cols-2 items-center gap-12">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-indigo/10 border border-accent-indigo/20 text-accent-indigo text-[10px] font-bold uppercase tracking-[0.2em] mb-8 shadow-[0_0_20px_rgba(99,102,241,0.1)]">
-            <Zap className="w-3.5 h-3.5" /> The "Enterprise" Update v1.1
+            <Zap className="w-3.5 h-3.5" /> The "Enterprise" Update v1.5.0
           </div>
-          
+
           <h1 className="text-4xl md:text-7xl font-black mb-8 leading-[1.05] premium-gradient-text tracking-tighter">
             {headline || "Verification as Code: Independent audits for autonomous agents"}
           </h1>
-          
+
           <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-xl">
             Run 500+ industry scenarios, get a behavioral trust score and an audit report in &lt; 10 mins.
           </p>
-          
+
           <div className="flex flex-wrap gap-4">
-            <button 
+            <button
               onClick={() => {
                 onCtaClick?.('Run Demo');
                 const el = document.getElementById('demo-sandbox');
@@ -151,7 +151,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
             >
               Run the Demo <ChevronRight className="w-5 h-5 ml-2" />
             </button>
-            <button 
+            <button
               onClick={() => {
                 onCtaClick?.('Install CLI');
                 window.open('https://github.com/najeed/ai-agent-eval-harness', '_blank');
@@ -175,7 +175,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
             </div>
           </div>
         </motion.div>
-        
+
         {/* Visual Element - Mock Dashboard or Hex Grid */}
         <motion.div
           initial={{ opacity: 0, x: 50, scale: 0.95 }}
@@ -183,7 +183,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
           transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
           className="hidden md:block relative"
         >
-          <motion.div 
+          <motion.div
             animate={{ y: [0, -15, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             className="glass-card p-1 aspect-square max-w-lg mx-auto overflow-hidden relative group"
@@ -197,9 +197,9 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
                   <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/20 border border-yellow-500/50"></div>
                   <div className="w-2.5 h-2.5 rounded-full bg-green-400/20 border border-green-500/50"></div>
                 </div>
-                <div className="text-[10px] font-mono text-text-muted">agenteval-session-v2.logs</div>
+                <div className="text-[10px] font-mono text-text-muted">agentv-session-v2.logs</div>
               </div>
-              
+
               <div className="flex-1 space-y-4 font-mono text-xs">
                 <div className="flex gap-3">
                   <span className="text-text-muted">[04:57:45]</span>
@@ -226,7 +226,7 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
                   <span className="text-text-secondary">Neutralizing potential PII leak...</span>
                 </div>
               </div>
-              
+
               <div className="h-24 grid grid-cols-4 gap-2">
                 {[1, 2, 3, 4].map(i => (
                   <div key={i} className="bg-surface-light/30 rounded-lg flex flex-col items-center justify-center gap-1">
@@ -237,18 +237,18 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
               </div>
             </div>
           </motion.div>
-          
+
           {/* Decorative Glows */}
           <div className="absolute -top-10 -right-10 w-80 h-80 bg-accent-indigo/10 blur-[120px] rounded-full pointer-events-none"></div>
           <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-accent-purple/10 blur-[120px] rounded-full pointer-events-none"></div>
         </motion.div>
       </div>
 
-      <LeadCaptureModal 
-        isOpen={isLeadOpen} 
-        onClose={() => setIsLeadOpen(false)} 
-        assetTitle="AgentEval Enterprise Ecosystem" 
-        assetType="Platform Access" 
+      <LeadCaptureModal
+        isOpen={isLeadOpen}
+        onClose={() => setIsLeadOpen(false)}
+        assetTitle="AgentV Enterprise Ecosystem"
+        assetType="Platform Access"
       />
     </section>
   );

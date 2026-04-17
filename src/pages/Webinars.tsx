@@ -7,7 +7,7 @@ const upcomingWebinars = [
     id: 1,
     title: "Scaling Agent Reliability for Enterprise",
     speaker: "Najeed Khan",
-    role: "Lead Architect, AgentEval",
+    role: "Lead Architect, AgentV",
     date: "March 26, 2026",
     time: "10:00 AM PT",
     description: "Deep dive into the AES framework, trajectory signing, and automated compliance rubrics for production-grade autonomous systems.",
@@ -270,7 +270,7 @@ export default function Webinars() {
                       Register Now
                     </button>
                     <p className="text-[10px] text-center text-text-muted leading-relaxed">
-                      By registering, you agree to receive technical updates from AgentEval. <br />You can unsubscribe at any time.
+                      By registering, you agree to receive technical updates from AgentV. <br />You can unsubscribe at any time.
                     </p>
                   </form>
                 </>

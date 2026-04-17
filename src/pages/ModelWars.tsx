@@ -145,7 +145,7 @@ export default function ModelWars() {
           <div className="absolute inset-0 bg-accent-indigo/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
           <h2 className="text-5xl font-black mb-6 tracking-tighter">Prove your dominance.</h2>
           <p className="text-xl text-text-secondary mb-12 max-w-2xl mx-auto font-medium">
-            Get certified by AgentEval and earn your <span className="text-accent-green-bright">Fintech Reliability badge</span>. Trusted by procurement teams worldwide.
+            Get certified by AgentV and earn your <span className="text-accent-green-bright">Fintech Reliability badge</span>. Trusted by procurement teams worldwide.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-6">
             <Button size="lg" className="px-12 font-black tracking-widest text-base shadow-2xl shadow-accent-green/30">
@@ -157,8 +157,8 @@ export default function ModelWars() {
               onClick={() => {
                 if (navigator.share) {
                   navigator.share({
-                    title: 'AgentEval Model Wars',
-                    text: 'Check out the latest AI agent rankings on AgentEval!',
+                    title: 'AgentV Model Wars',
+                    text: 'Check out the latest AI agent rankings on AgentV!',
                     url: window.location.href,
                   });
                 } else {

@@ -3,7 +3,7 @@ import { Quote } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: "AgentEval transformed our multi-agent orchestration. We finally have deterministic proof of reliability.",
+    quote: "AgentV transformed our multi-agent orchestration. We finally have deterministic proof of reliability.",
     author: "Elena Soroka",
     role: "VP of AI, FinTech Global",
     image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Elena"
@@ -15,7 +15,7 @@ const testimonials = [
     image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus"
   },
   {
-    quote: "Observability for agents was a black box until we integrated AgentEval. Incredible depth.",
+    quote: "Observability for agents was a black box until we integrated AgentV. Incredible depth.",
     author: "Sarah Jenkins",
     role: "Lead Scientist, RoboLogistics",
     image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
@@ -30,7 +30,7 @@ const Testimonials = () => {
       <div className="text-center mb-16">
         <h2 className="text-4xl md:text-5xl font-bold mb-4">Trusted by AI Visionaries</h2>
         <p className="text-text-secondary max-w-2xl mx-auto">
-          Leading enterprises use AgentEval to deploy agentic systems with confidence.
+          Leading enterprises use AgentV to deploy agentic systems with confidence.
         </p>
       </div>
 

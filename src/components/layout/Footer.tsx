@@ -4,9 +4,9 @@ import logo from '../../assets/logo-premium.png';
 import Newsletter from '../ui/Newsletter';
 
 const DiscordIcon = ({ className }: { className?: string }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
     className={className}
     xmlns="http://www.w3.org/2000/svg"
   >
@@ -19,16 +19,16 @@ const Footer = () => {
     <footer className="bg-bg-darker border-t border-white/5 py-24 relative overflow-hidden">
       {/* Decorative Glow */}
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-green/10 blur-[120px] rounded-full"></div>
-      
+
       <div className="container">
         <div className="grid lg:grid-cols-12 gap-12 mb-20">
           <div className="lg:col-span-5 md:col-span-6">
             <Link to="/" className="flex items-center gap-2 mb-8 group cursor-pointer">
               <div className="bg-transparent p-1.5 rounded-xl transition-transform group-hover:rotate-3 group-hover:scale-105">
-                <img src={logo} alt="AgentEval Logo" className="w-10 h-10 object-contain invert opacity-80" />
+                <img src={logo} alt="AgentV Logo" className="w-10 h-10 object-contain invert opacity-80" />
               </div>
-              <span className="text-2xl font-bold tracking-tighter">
-                Agent<span className="text-accent-indigo">Eval</span>
+              <span className="text-3xl font-bold tracking-tighter leading-none">
+                Agent<span className="dot">V</span>
               </span>
             </Link>
             <p className="text-text-secondary max-w-sm mb-10 text-base leading-relaxed">
@@ -37,12 +37,12 @@ const Footer = () => {
             <div className="flex gap-5">
               {[
                 { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness", hoverClass: "hover:text-white hover:border-white/50" },
-                { Icon: Twitter, href: "https://x.com/agenteval_os", hoverClass: "hover:text-[#1DA1F2] hover:border-[#1DA1F2]/50" },
-                { Icon: Linkedin, href: "https://linkedin.com/company/agenteval-os", hoverClass: "hover:text-[#0077b5] hover:border-[#0077b5]/50" },
-                { Icon: DiscordIcon, href: "https://discord.gg/agenteval", hoverClass: "hover:text-[#5865F2] hover:border-[#5865F2]/50" }
+                { Icon: Twitter, href: "https://x.com/agentv_os", hoverClass: "hover:text-[#1DA1F2] hover:border-[#1DA1F2]/50" },
+                { Icon: Linkedin, href: "https://linkedin.com/company/agentv-os", hoverClass: "hover:text-[#0077b5] hover:border-[#0077b5]/50" },
+                { Icon: DiscordIcon, href: "https://discord.gg/agentv", hoverClass: "hover:text-[#5865F2] hover:border-[#5865F2]/50" }
               ].map(({ Icon, href, hoverClass }, i) => (
-                <a 
-                  key={i} 
+                <a
+                  key={i}
                   href={href}
                   target={href !== "#" ? "_blank" : undefined}
                   rel={href !== "#" ? "noopener noreferrer" : undefined}
@@ -53,7 +53,7 @@ const Footer = () => {
               ))}
             </div>
           </div>
-          
+
           <div className="lg:col-span-2 md:col-span-3">
             <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Platform</h4>
             <ul className="space-y-5 text-sm">
@@ -66,8 +66,8 @@ const Footer = () => {
                 { name: 'Insights', path: '/insights' }
               ].map((item) => (
                 <li key={item.name}>
-                  <Link 
-                    to={item.path} 
+                  <Link
+                    to={item.path}
                     onClick={() => {
                       if (window.location.pathname === item.path) {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -81,7 +81,7 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-          
+
           <div className="lg:col-span-2 md:col-span-3 text-left">
             <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Company</h4>
             <ul className="space-y-5 text-sm">
@@ -92,8 +92,8 @@ const Footer = () => {
                 { name: 'Contact', path: '/contact' }
               ].map((item) => (
                 <li key={item.name}>
-                  <Link 
-                    to={item.path} 
+                  <Link
+                    to={item.path}
                     onClick={() => {
                       if (window.location.pathname === item.path) {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -112,10 +112,10 @@ const Footer = () => {
             <Newsletter />
           </div>
         </div>
-        
+
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-sm text-text-muted font-mono">
-            &copy; 2026 AgentEval. Support for EU AI Act & Audit-ready statements.
+            &copy; 2026 AgentV, Inc. Support for EU AI Act & Audit-ready statements.
           </div>
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2 group">

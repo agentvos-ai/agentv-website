@@ -29,7 +29,7 @@ export default function Company() {
               Empowering the World to Build <span className="text-gradient">Reliable Agents</span>
             </h1>
             <p className="text-xl text-text-secondary leading-relaxed">
-              Founded in 2024, AgentEval was born out of a simple frustration: it was too hard to know if an AI agent would actually work in production. We're building the infrastructure layer that makes autonomous systems trustworthy.
+              Founded in 2024, AgentV was born out of a simple frustration: it was too hard to know if an AI agent would actually work in production. We're building the infrastructure layer that makes autonomous systems trustworthy.
             </p>
           </motion.div>
 
