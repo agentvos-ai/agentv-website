@@ -20,7 +20,7 @@ export default function Solution() {
   return (
     <div className="pt-32 pb-20 overflow-hidden">
       <div className="container">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -33,7 +33,7 @@ export default function Solution() {
           <p className="text-xl text-text-secondary leading-relaxed mb-10">
             AgentV follows an Open Core model: providing a robust, open-source evaluation engine for researchers and developers, while delivering high-assurance governance for the global enterprise.
           </p>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/5 border border-white/10 rounded-3xl p-8 mb-12">
             <div>
               <div className="text-4xl font-bold text-white mb-2">91%</div>
@@ -62,7 +62,7 @@ export default function Solution() {
           <div className="grid md:grid-cols-3 gap-8 relative">
             {/* Background Glows for Cards */}
             <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-full h-[500px] bg-accent-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
-            
+
             {[
               {
                 title: 'FOSS Foundation',
@@ -182,7 +182,7 @@ export default function Solution() {
                 <div className="text-text-muted"># Initialize 60-second quickstart</div>
                 <div className="flex gap-2">
                   <span className="text-accent-blue">$</span>
-                  <span className="text-white">eval-harness quickstart</span>
+                  <span className="text-white">agentv quickstart</span>
                 </div>
                 <div className="text-accent-green mt-4">✓ Monitoring active...</div>
                 <div className="text-accent-green">✓ AES Tracing initialized</div>
@@ -231,10 +231,10 @@ export default function Solution() {
               className="lg:order-1 relative rounded-2xl border border-white/10 bg-bg-dark/50 p-6 overflow-hidden"
             >
               <div className="space-y-4">
-                 <div className="h-4 w-full bg-white/5 rounded animate-pulse"></div>
-                 <div className="h-4 w-5/6 bg-white/5 rounded animate-pulse delay-75"></div>
-                 <div className="h-4 w-4/6 bg-accent-blue/20 rounded border border-accent-blue/30"></div>
-                 <div className="h-4 w-full bg-white/5 rounded animate-pulse delay-150"></div>
+                <div className="h-4 w-full bg-white/5 rounded animate-pulse"></div>
+                <div className="h-4 w-5/6 bg-white/5 rounded animate-pulse delay-75"></div>
+                <div className="h-4 w-4/6 bg-accent-blue/20 rounded border border-accent-blue/30"></div>
+                <div className="h-4 w-full bg-white/5 rounded animate-pulse delay-150"></div>
               </div>
             </motion.div>
           </div>
@@ -289,19 +289,19 @@ export default function Solution() {
                 <span className="text-xs px-2 py-1 rounded bg-accent-green/20 text-accent-green font-bold">ACTIVE</span>
               </div>
               <div className="space-y-3">
-                 {[
-                   { label: 'Tool Usage', status: 'Blocked', color: 'text-red-400', sub: 'Unauthorized Python exec' },
-                   { label: 'Data Leakage', status: 'Clean', color: 'text-accent-green', sub: 'PII scrubbing active' },
-                   { label: 'Budget Cap', status: 'Nominal', color: 'text-accent-green', sub: '$1.42 / $10.00' },
-                 ].map((row) => (
-                    <div key={row.label} className="p-3 rounded bg-white/5 border border-white/5 flex items-center justify-between">
-                       <div>
-                          <div className="text-xs font-bold">{row.label}</div>
-                          <div className="text-[10px] text-text-secondary">{row.sub}</div>
-                       </div>
-                       <div className={`text-xs font-bold ${row.color}`}>{row.status}</div>
+                {[
+                  { label: 'Tool Usage', status: 'Blocked', color: 'text-red-400', sub: 'Unauthorized Python exec' },
+                  { label: 'Data Leakage', status: 'Clean', color: 'text-accent-green', sub: 'PII scrubbing active' },
+                  { label: 'Budget Cap', status: 'Nominal', color: 'text-accent-green', sub: '$1.42 / $10.00' },
+                ].map((row) => (
+                  <div key={row.label} className="p-3 rounded bg-white/5 border border-white/5 flex items-center justify-between">
+                    <div>
+                      <div className="text-xs font-bold">{row.label}</div>
+                      <div className="text-[10px] text-text-secondary">{row.sub}</div>
                     </div>
-                 ))}
+                    <div className={`text-xs font-bold ${row.color}`}>{row.status}</div>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </div>

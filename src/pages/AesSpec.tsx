@@ -52,7 +52,7 @@ const schemaFields = [
   },
   {
     key: 'dataset', type: 'str', req: false,
-    desc: 'Relative path to a synthetic CSV or JSONL file used to ground the scenario in realistic data. Linked automatically when scaffolding with eval-harness init.',
+    desc: 'Relative path to a synthetic CSV or JSONL file used to ground the scenario in realistic data. Linked automatically when scaffolding with agentv init.',
     example: '"industries/telecom/datasets/fault_tickets.csv"'
   },
   {
@@ -392,8 +392,8 @@ export default function AesSpec() {
                 {[
                   { t: '1. Create File', b: 'Add a .json file anywhere in your scenarios/ directory.' },
                   { t: '2. Write Schema', b: 'Add ID, Title, Industry, and at least one task.' },
-                  { t: '3. Lint & Audit', b: 'Run eval-harness lint <path> to catch errors.' },
-                  { t: '4. Execute', b: 'eval-harness run <path> to produce scored traces.' },
+                  { t: '3. Lint & Audit', b: 'Run agentv lint <path> to catch errors.' },
+                  { t: '4. Execute', b: 'agentv run <path> to produce scored traces.' },
                 ].map((step, i) => (
                   <div key={i} className="flex gap-4 p-6 rounded-2xl border border-white/5 bg-white/5 group hover:border-accent-cyan/30 transition-all">
                     <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-mono text-xs text-text-muted group-hover:text-accent-cyan transition-colors">{i + 1}</div>
@@ -631,7 +631,7 @@ export default function AesSpec() {
               <CodeBlock
                 label="cli execution"
                 lang="bash"
-                code="eval-harness evaluate --path scenarios/telecom/ --attempts 5"
+                code="agentv evaluate --path scenarios/telecom/ --attempts 5"
               />
               <p className="text-sm text-text-muted mt-4">
                 When <code>--attempts</code> is &gt; 1, the harness uses deterministic seeds (Base Seed + Run Index) so failures are fully reproducible.
