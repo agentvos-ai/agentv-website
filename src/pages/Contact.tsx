@@ -90,7 +90,7 @@ export default function Contact() {
           >
             <span className="version-badge mb-4">Connect</span>
             <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-8 italic">
-              Let's build <span className="text-gradient">Reliability</span> together.
+              Let's build <span className="premium-gradient-text">Reliability</span> together.
             </h1>
             <p className="text-xl text-text-secondary leading-relaxed mb-12">
               Whether you're an enterprise looking for high-scale monitoring or an engineer exploring our open-core harness, we're here to help.

@@ -119,7 +119,7 @@ export default function BookDemoModal({ isOpen, onClose }: BookDemoModalProps) {
                 <>
                   <div className="mb-10">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-accent-blue font-bold mb-4 block">Schedule a Briefing</span>
-                    <h2 className="text-4xl font-bold tracking-tighter mb-4">Experience the <span className="text-gradient">Future</span> of Reliability.</h2>
+                    <h2 className="text-4xl font-bold tracking-tighter mb-4">Experience the <span className="premium-gradient-text">Future</span> of Reliability.</h2>
                     <p className="text-text-secondary">Technical deep-dive guided by our core engineering team.</p>
                   </div>
 

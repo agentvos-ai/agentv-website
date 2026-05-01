@@ -46,7 +46,7 @@ export default function Blog() {
               <BookOpen className="w-8 h-8" />
             </div>
           </div>
-          <h1 className="text-5xl font-bold tracking-tighter mb-6">Technical <span className="text-gradient">Deep-Dives</span></h1>
+          <h1 className="text-5xl font-bold tracking-tighter mb-6">Technical <span className="premium-gradient-text">Deep-Dives</span></h1>
           <p className="text-xl text-text-secondary">Insights from the team building the future of agentic infrastructure.</p>
         </div>
 

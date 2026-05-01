@@ -23,59 +23,60 @@ export default function ModelWars() {
       </div>
 
       {/* Hero Section */}
-      <section className="container mb-24 relative">
-        <div className="max-w-4xl relative z-10">
+      <section className="container py-12 relative">
+        <div className="max-w-5xl relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 1, ease: "easeOut" }}
           >
-            <Badge variant="destructive" className="mb-8 px-4 py-1.5 shadow-[0_0_20px_rgba(239,68,68,0.2)]">
+            <div className="version-badge mb-10 !bg-accent-red/10 !text-accent-red border-accent-red/20 animate-pulse-slow">
               <AlertTriangle className="w-3.5 h-3.5 mr-2" /> Live Benchmarking Arena
-            </Badge>
+            </div>
             
-            <h1 className="text-5xl md:text-8xl font-black mb-6 tracking-tighter leading-[0.9] premium-gradient-text">
+            <h1 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9] premium-gradient-text">
               Model Wars: <br />
               Which <span className="text-accent-red italic">Agents</span> Survive?
             </h1>
             
-            <p className="text-xl md:text-2xl text-text-secondary leading-relaxed max-w-2xl mb-12 font-medium">
+            <p className="text-xl md:text-3xl text-text-secondary leading-relaxed max-w-3xl mb-16 font-medium">
               Independent, multi-dimensional evaluation of the world's leading agentic models. No "vibe checks" - just raw, verifiable performance data.
             </p>
             
-            <div className="flex flex-wrap gap-6">
-              <Button size="lg" className="px-8 font-black tracking-widest group">
+            <div className="flex flex-wrap gap-8">
+              <button className="btn btn-primary group">
                 Join the Wars 
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button variant="outline" size="lg" className="px-8 font-black tracking-widest gap-3">
+              </button>
+              <button className="btn btn-secondary gap-3">
                 <Download className="w-5 h-5" /> Download Data
-              </Button>
+              </button>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* Main Leaderboard Section */}
-      <section className="container mb-32 relative z-10">
+      <section className="container mb-40 relative z-10">
         <Tabs defaultValue="global" onValueChange={(v) => setActiveTab(v as RankingTab)} className="w-full">
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12 mb-12">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-16 mb-16">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              className="max-w-xl"
             >
-              <h2 className="text-4xl font-black mb-4 flex items-center gap-4 tracking-tighter">
-                <Trophy className="text-accent-amber w-10 h-10" />
+              <h2 className="text-4xl md:text-6xl font-black mb-6 flex items-center gap-6 tracking-tighter">
+                <Trophy className="text-accent-amber w-12 h-12" />
                 {activeTab === 'global' ? 'Global Rankings' : activeTab === 'industries' ? 'Industry Performance' : 'Use-Case Efficiency'}
               </h2>
-              <p className="text-lg text-text-muted font-medium">Updated weekly based on 5,000+ industrial scenarios.</p>
+              <p className="text-xl text-text-muted font-medium leading-relaxed">Updated weekly based on 5,000+ industrial scenarios and weighted performance metrics.</p>
             </motion.div>
             
-            <TabsList className="bg-white/5 border-white/10 backdrop-blur-2xl p-1.5 h-auto">
-              <TabsTrigger value="global" className="data-[state=active]:bg-accent-indigo data-[state=active]:text-white transition-all">Global</TabsTrigger>
-              <TabsTrigger value="industries" className="data-[state=active]:bg-accent-indigo data-[state=active]:text-white transition-all">Industries</TabsTrigger>
-              <TabsTrigger value="use-cases" className="data-[state=active]:bg-accent-indigo data-[state=active]:text-white transition-all">Use-Cases</TabsTrigger>
+            <TabsList className="bg-white/5 border border-white/10 backdrop-blur-3xl p-1.5 h-auto rounded-2xl">
+              <TabsTrigger value="global" className="data-[state=active]:bg-accent-indigo data-[state=active]:text-white px-8 py-3 rounded-xl transition-all font-black uppercase tracking-widest text-[10px]">Global</TabsTrigger>
+              <TabsTrigger value="industries" className="data-[state=active]:bg-accent-indigo data-[state=active]:text-white px-8 py-3 rounded-xl transition-all font-black uppercase tracking-widest text-[10px]">Industries</TabsTrigger>
+              <TabsTrigger value="use-cases" className="data-[state=active]:bg-accent-indigo data-[state=active]:text-white px-8 py-3 rounded-xl transition-all font-black uppercase tracking-widest text-[10px]">Use-Cases</TabsTrigger>
             </TabsList>
           </div>
 
@@ -83,7 +84,7 @@ export default function ModelWars() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="glass-card p-0 overflow-hidden border-white/10 bg-slate-900/40 shadow-2xl shadow-indigo-500/10"
+            className="glass-card !p-0 overflow-hidden"
           >
             <TabsContent value="global" className="m-0 focus-visible:ring-0">
               <ModelWarsTable activeTab="global" />
@@ -99,24 +100,22 @@ export default function ModelWars() {
       </section>
 
       {/* Insights Section */}
-      <section className="container mb-32 grid lg:grid-cols-12 gap-12 relative z-10">
+      <section className="container mb-40 grid lg:grid-cols-12 gap-16 relative z-10">
         <motion.div 
           className="lg:col-span-7"
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
         >
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-accent-blue/20 flex items-center justify-center border border-accent-blue/30 shadow-lg shadow-accent-blue/20">
-              <BarChart3 className="text-accent-blue w-6 h-6" />
+          <div className="flex items-center gap-6 mb-10">
+            <div className="w-16 h-16 rounded-[1.5rem] bg-accent-blue/10 flex items-center justify-center border border-accent-blue/20 shadow-2xl shadow-accent-blue/20">
+              <BarChart3 className="text-accent-blue w-8 h-8" />
             </div>
-            <h2 className="text-3xl font-black tracking-tighter">Failure Analysis</h2>
+            <h2 className="text-4xl font-black tracking-tighter">Failure Analysis</h2>
           </div>
-          <Card className="bg-slate-900/40 border-white/5 hover:border-white/10 transition-colors">
-            <CardContent className="p-8">
-              <FailureHeatmap />
-            </CardContent>
-          </Card>
+          <div className="glass-card">
+            <FailureHeatmap />
+          </div>
         </motion.div>
         
         <motion.div 
@@ -126,34 +125,32 @@ export default function ModelWars() {
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
         >
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-accent-indigo/20 flex items-center justify-center border border-accent-indigo/30 shadow-lg shadow-accent-indigo/20">
-              <Info className="text-accent-indigo w-6 h-6" />
+          <div className="flex items-center gap-6 mb-10">
+            <div className="w-16 h-16 rounded-[1.5rem] bg-accent-indigo/10 flex items-center justify-center border border-accent-indigo/20 shadow-2xl shadow-accent-indigo/20">
+              <Info className="text-accent-indigo w-8 h-8" />
             </div>
-            <h2 className="text-3xl font-black tracking-tighter">Methodology</h2>
+            <h2 className="text-4xl font-black tracking-tighter">Methodology</h2>
           </div>
           <MethodologyPanel />
         </motion.div>
       </section>
 
       {/* Social & Sharing */}
-      <section className="container">
+      <section className="container pb-40">
         <motion.div 
           whileHover={{ scale: 1.01 }}
-          className="p-16 rounded-[4rem] bg-gradient-to-br from-accent-indigo/20 via-slate-900/60 to-transparent border border-white/10 text-center relative overflow-hidden group shadow-2xl"
+          className="glass-card !p-20 text-center relative overflow-hidden group"
         >
           <div className="absolute inset-0 bg-accent-indigo/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
-          <h2 className="text-5xl font-black mb-6 tracking-tighter">Prove your dominance.</h2>
-          <p className="text-xl text-text-secondary mb-12 max-w-2xl mx-auto font-medium">
-            Get certified by AgentV and earn your <span className="text-accent-green-bright">Fintech Reliability badge</span>. Trusted by procurement teams worldwide.
+          <h2 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter premium-gradient-text">Prove your dominance.</h2>
+          <p className="text-xl md:text-3xl text-text-secondary mb-16 max-w-3xl mx-auto font-medium leading-relaxed">
+            Get certified by AgentV and earn your <span className="text-accent-neon">Fintech Reliability badge</span>. Trusted by procurement teams worldwide.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <Button size="lg" className="px-12 font-black tracking-widest text-base shadow-2xl shadow-accent-green/30">
+          <div className="flex flex-col sm:flex-row justify-center gap-8">
+            <button className="btn btn-primary !px-16 !text-base shadow-[0_0_50px_rgba(93,255,168,0.2)] hover:shadow-[0_0_60px_rgba(93,255,168,0.4)]">
               Submit for Audit
-            </Button>
-            <Button 
-              variant="outline"
-              size="lg"
+            </button>
+            <button 
               onClick={() => {
                 if (navigator.share) {
                   navigator.share({
@@ -165,11 +162,11 @@ export default function ModelWars() {
                   alert('Share URL: ' + window.location.href);
                 }
               }}
-              className="px-8 flex items-center gap-3 group/share"
+              className="btn btn-secondary group/share"
             >
               <Share2 className="w-5 h-5 group-hover/share:scale-110 transition-transform" /> 
               Share Results
-            </Button>
+            </button>
           </div>
         </motion.div>
       </section>

@@ -51,7 +51,7 @@ const ScenarioRunner = () => {
   };
 
   return (
-    <div id="demo-sandbox" className="glass-card bg-slate-800/40 p-0 border-white/5 overflow-hidden">
+    <div id="demo-sandbox" className="glass-card bg-bg-card/40 p-0 border-white/5 overflow-hidden scroll-mt-32">
       <div className="p-8 border-b border-white/5 bg-white/2 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <div className="w-2.5 h-2.5 rounded-full bg-accent-indigo shadow-[0_0_15px_rgba(99,102,241,0.5)] animate-pulse"></div>

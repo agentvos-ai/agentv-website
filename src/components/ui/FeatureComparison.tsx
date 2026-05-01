@@ -3,7 +3,7 @@ import { Check, AlertCircle, X, ShieldCheck } from 'lucide-react';
 
 const comparisonData = [
   { module: 'Core Architecture', community: '✅ Eval Engine, Hooks, JSON Schemas', enterprise: '✅ Enterprise Service Bus Integration' },
-  { module: 'Industry Benchmark Set', community: '✅ 5,000+ Scenarios', enterprise: '✅ Prioritized Scenario Updates' },
+  { module: 'Industry Benchmark Set', community: '✅ 5,000+ Starter Scenarios', enterprise: '✅ Prioritized Scenario Updates' },
   { module: 'Reliability Metrics', community: '✅ pass@k multi-attempt scoring', enterprise: '✅ Persistent Leaderboards & Consensus' },
   { module: 'Scenario Mutations', community: '🔶 Basic (Typos & Ambiguity)', enterprise: '✅ Adversarial Fuzzing & Prompt Injections' },
   { module: 'Execution Security', community: '🔶 Basic Path/Shell Gating', enterprise: '✅ Tool Sandboxing & Context Payload Caps' },
@@ -32,7 +32,7 @@ const FeatureComparison = () => {
   return (
     <div className="mt-32">
       <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold tracking-tighter mb-4">Detailed <span className="text-gradient">Edition Comparison</span></h2>
+        <h2 className="text-4xl font-bold tracking-tighter mb-4">Detailed <span className="premium-gradient-text">Edition Comparison</span></h2>
         <p className="text-text-secondary">Compare the capabilities of our Open Core Community Edition and the Enterprise Suite.</p>
       </div>
 
@@ -75,7 +75,7 @@ const FeatureComparison = () => {
         <div className="flex items-center gap-2"><X className="w-3.5 h-3.5 text-red-500/50" /> Enterprise Only</div>
       </div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -84,7 +84,7 @@ const FeatureComparison = () => {
         <div className="absolute top-0 right-0 p-8 text-accent-blue/5">
           <ShieldCheck className="w-48 h-48 rotate-12" />
         </div>
-        
+
         <div className="relative z-10 max-w-2xl mx-auto">
           <h3 className="text-3xl font-bold tracking-tighter mb-6 italic">Looking for Production-Grade Reliability?</h3>
           <p className="text-lg text-text-secondary mb-10 leading-relaxed">

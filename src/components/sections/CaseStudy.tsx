@@ -9,13 +9,14 @@ const CaseStudy = () => {
 
   return (
     <section id="insights" className="section-container bg-bg-darker border-y border-white/5 relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_120%,rgba(99,102,241,0.1),transparent)] pointer-events-none"></div>
+      <div className="container relative z-10">
+        {/* Background Decor */}
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_120%,rgba(99,102,241,0.1),transparent)] pointer-events-none"></div>
 
       <div className="grid lg:grid-cols-[1.2fr_1fr] gap-16 items-center">
         <div className="relative group">
           <div className="absolute -inset-4 bg-accent-indigo/10 blur-2xl rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div className="glass-card bg-slate-800/60 p-10 border-white/10 relative">
+          <div className="glass-card bg-bg-card/60 p-10 relative">
             <div className="flex items-center gap-3 mb-8">
               <div className="p-4 rounded-2xl bg-accent-indigo/10 text-accent-indigo shadow-inner">
                 <FileText className="w-7 h-7" />
@@ -73,7 +74,8 @@ const CaseStudy = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
   );
 };
 

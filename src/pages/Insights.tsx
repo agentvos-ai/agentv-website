@@ -97,6 +97,14 @@ export default function Insights() {
             href="/documents/production-confidence-case-study.pdf"
           />
           <ResourceCard
+            type="Sample Report"
+            title="Agent Verification Report: Generic Enterprise Suite"
+            body="A complete, industrial-grade verification certificate (VC v3.0) for a deterministic evaluation run across 5 industries."
+            readTime="5 min"
+            format="PDF"
+            href="/documents/agent-verification-report-generic.pdf"
+          />
+          <ResourceCard
             type="Guide"
             title="AES Specification: The Definitive Author's Guide"
             body="Schema reference, validation rules, and 12 worked examples for writing production-quality evaluation scenarios."
@@ -220,7 +228,7 @@ True reliability is only found in the struggle.`}
             <FuturePhaseCard
               icon="📬"
               title="2026 Enterprise Agent Reliability Report"
-              eyebrow="Awaiting content"
+              eyebrow="Awaiting aggregate data"
             />
           </div>
 

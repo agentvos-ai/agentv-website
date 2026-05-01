@@ -2,15 +2,15 @@ import { motion } from 'framer-motion';
 import { Users, Heart, Award, MapPin, ExternalLink, ArrowUpRight } from 'lucide-react';
 
 const values = [
-  { title: 'Reliability First', desc: 'We Believe that AI is software, and software must be reliable.', icon: Award },
-  { title: 'Transparency', desc: 'No black boxes. Everything we build is observable.', icon: Users },
-  { title: 'Developer-First', desc: 'We build for the builders. APIs and SDKs are our soul.', icon: Heart },
+  { title: 'Reliability First', desc: 'AI is software, and software must be reliable. We prioritize deterministic behavior over "vibe checks".', icon: Award },
+  { title: 'Transparency', desc: 'The independent trust layer must be observable. Open Core is not a marketing tactic; it is our soul.', icon: Users },
+  { title: 'Governance as Code', desc: 'Verification should be part of the CI/CD pipeline. We build tools that enforce safety at the reasoning step.', icon: Heart },
 ];
 
 const jobs = [
-  { title: 'Senior AI Engineer', location: 'San Francisco / Remote', team: 'Engine' },
-  { title: 'Frontend Specialist (React)', location: 'London / Remote', team: 'Product' },
-  { title: 'DevRel Engineer', location: 'Remote', team: 'Growth' },
+  { title: 'Senior AI Engine Architect', location: 'Remote', team: 'Core' },
+  { title: 'Forensic Telemetry Engineer', location: 'Remote', team: 'Infrastructure' },
+  { title: 'Developer Relations Lead', location: 'Remote', team: 'Growth' },
 ];
 
 export default function Company() {
@@ -18,26 +18,49 @@ export default function Company() {
     <div className="pt-32 pb-20">
       <div className="container">
         {/* About Section */}
-        <div className="max-w-4xl mx-auto mb-32">
+        <div className="max-w-4xl mx-auto mb-32 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-16"
+            className="mb-16"
           >
             <span className="version-badge mb-4">Our Mission</span>
             <h1 className="text-5xl md:text-6xl font-bold tracking-tighter mb-8 italic">
-              Empowering the World to Build <span className="text-gradient">Reliable Agents</span>
+              To make autonomous software <span className="premium-gradient-text">provably trustworthy</span>.
             </h1>
-            <p className="text-xl text-text-secondary leading-relaxed">
-              Founded in 2024, AgentV was born out of a simple frustration: it was too hard to know if an AI agent would actually work in production. We're building the infrastructure layer that makes autonomous systems trustworthy.
+            <p className="text-xl text-text-secondary leading-relaxed max-w-2xl mx-auto">
+              Founded in 2025, AgentV was built to solve the production reliability crisis. We are the independent standard every enterprise requires before autonomous software earns the right to act.
             </p>
           </motion.div>
+
+          {/* Vision */}
+          <div className="mb-24 p-12 glass-card border-accent-neon/20 bg-accent-neon/[0.02]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent-neon mb-6">The Long-Term Vision</div>
+            <p className="text-2xl md:text-3xl font-display italic text-white leading-relaxed">
+              "To be the independent standard every enterprise requires before autonomous software earns the right to act."
+            </p>
+          </div>
+
+          {/* Leadership */}
+          <div className="mb-24">
+            <h2 className="text-3xl font-bold mb-12 tracking-tight">Project Leadership</h2>
+            <div className="flex flex-col items-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-accent-neon to-accent-blue p-1 mb-6">
+                <div className="w-full h-full rounded-full bg-bg-dark flex items-center justify-center text-3xl">👨‍💻</div>
+              </div>
+              <h3 className="text-xl font-bold">Najeed Khan</h3>
+              <p className="text-accent-neon font-mono text-xs uppercase tracking-widest mt-1">Founder & Architect</p>
+              <p className="text-sm text-text-muted mt-4 max-w-md">
+                Building the future of agentic verification. Architect of the AES specification and the AgentV industrial harness.
+              </p>
+            </div>
+          </div>
 
           {/* Values */}
           <div className="grid md:grid-cols-3 gap-8">
             {values.map((val) => (
-              <div key={val.title} className="p-8 rounded-2xl border border-white/10 bg-white/5">
-                <val.icon className="w-8 h-8 text-accent-green mb-6" />
+              <div key={val.title} className="p-8 rounded-2xl border border-white/10 bg-white/5 text-left">
+                <val.icon className="w-8 h-8 text-accent-neon mb-6" />
                 <h3 className="text-xl font-bold mb-3">{val.title}</h3>
                 <p className="text-sm text-text-secondary leading-relaxed">{val.desc}</p>
               </div>

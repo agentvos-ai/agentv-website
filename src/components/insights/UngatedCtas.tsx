@@ -30,32 +30,32 @@ export const InlineStrip = ({
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="relative flex flex-wrap items-center justify-between gap-8 p-8 md:p-12 glass-card border-l-4 border-l-accent-green bg-slate-900/40"
+      className="relative flex flex-wrap items-center justify-between gap-8 glass-card border-l-4 border-l-accent-neon"
     >
       <div className="flex-1 min-w-[280px]">
-        <div className="font-mono text-[10px] uppercase tracking-widest text-accent-green mb-2">
+        <div className="font-mono text-[10px] uppercase tracking-widest text-accent-neon mb-2">
           {eyebrow}
         </div>
-        <h3 className="text-lg font-bold text-white mb-1">{title}</h3>
-        <p className="text-sm text-text-muted max-w-2xl">{sub}</p>
+        <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
+        <p className="text-sm text-text-secondary max-w-2xl">{sub}</p>
       </div>
 
-      <div className="flex items-center gap-4 shrink-0">
+      <div className="flex items-center gap-6 shrink-0">
         <motion.a
           href={primaryHref}
           onClick={onAction}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="btn btn-primary btn-sm py-2.5"
+          className="btn btn-primary"
         >
           <Download className="w-4 h-4" />
           {primaryLabel}
         </motion.a>
         <button
           onClick={onPreview}
-          className="text-xs font-bold text-text-muted hover:text-white transition-colors"
+          className="text-sm font-bold text-text-muted hover:text-white transition-colors flex items-center gap-2"
         >
-          {ghostLabel} →
+          {ghostLabel} <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </motion.div>
@@ -80,15 +80,15 @@ export const ResourceCard = ({
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       viewport={{ once: true }}
-      className="group relative flex flex-col h-full p-8 md:p-10 glass-card bg-slate-900/40"
+      className="group relative flex flex-col h-full glass-card"
     >
       <div className="relative z-10">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent-cyan mb-4">
-          <div className="w-1.5 h-1.5 rounded-full bg-accent-green shrink-0" />
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent-neon mb-4">
+          <div className="w-1.5 h-1.5 rounded-full bg-accent-neon shrink-0 animate-pulse" />
           {type}
         </div>
 
-        <h3 className="text-lg font-bold text-white mb-3 leading-tight group-hover:text-accent-cyan transition-colors">
+        <h3 className="text-lg font-bold text-white mb-3 leading-tight group-hover:text-accent-neon transition-colors">
           {title}
         </h3>
 
@@ -101,7 +101,7 @@ export const ResourceCard = ({
             <span>⏱ {readTime}</span>
             <span>📄 {format}</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent-cyan transition-colors" />
+          <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent-neon transition-colors" />
         </div>
       </div>
     </motion.a>
@@ -121,31 +121,31 @@ export const ResourceGrid = ({ children }: { children: React.ReactNode }) => (
  * Ambient GitHub Strip - Mission-driven low-friction conversion
  */
 export const AmbientPrompt = () => (
-  <div className="p-8 md:p-12 glass-card shadow-2xl bg-slate-900/40 flex flex-col md:flex-row items-center justify-between gap-8">
+  <div className="glass-card flex flex-col md:flex-row items-center justify-between gap-8">
     <div className="flex items-center gap-6">
-      <div className="w-16 h-16 rounded-2xl bg-accent-green/10 border border-accent-green/20 flex items-center justify-center text-3xl shrink-0">
+      <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl shrink-0">
         🔬
       </div>
       <div>
         <h4 className="font-bold text-xl text-white tracking-tight">Try AgentV on your codebase in 60 seconds</h4>
-        <p className="text-text-muted text-sm mt-1">
-          Run <code className="bg-accent-cyan/10 text-accent-cyan px-2 py-0.5 rounded border border-accent-cyan/20">agentv quickstart</code> and get a full evaluation report with trajectory maps.
+        <p className="text-text-secondary text-sm mt-1">
+          Run <code className="bg-white/10 text-accent-neon px-2 py-0.5 rounded border border-white/10">agentv quickstart</code> and get a full evaluation report with trajectory maps.
         </p>
       </div>
     </div>
-    <div className="flex items-center gap-4 shrink-0">
+    <div className="flex items-center gap-6 shrink-0">
       <motion.a
         href="https://github.com/najeed/ai-agent-eval-harness"
         target="_blank"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className="btn btn-primary btn-sm py-2.5"
+        className="btn btn-primary"
       >
         <Github className="w-4 h-4" />
         Star on GitHub
       </motion.a>
-      <Link to="/docs" className="text-xs font-bold text-text-muted hover:text-white transition-colors">
-        Quickstart docs →
+      <Link to="/docs" className="text-sm font-bold text-text-muted hover:text-white transition-colors">
+        Docs →
       </Link>
     </div>
   </div>

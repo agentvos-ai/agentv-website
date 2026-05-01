@@ -39,7 +39,7 @@ const Leaderboard = () => {
             The Leaderboard
           </h2>
           <p className="text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
-            Join the first cohort. Run your agent on the benchmark and get a public behavioral scorecard.
+            Join the first cohort. Run your agent on the industrial benchmark across 5,000+ scenarios and get a public behavioral scorecard.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ const Leaderboard = () => {
                   <div className="text-xs text-accent-blue font-mono uppercase tracking-widest">{pack.metric}</div>
                 </div>
                 <div className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                  pack.status === 'Live' ? 'bg-accent-green/10 text-accent-green' : 'bg-accent-blue/10 text-accent-blue'
+                  pack.status === 'Live' ? 'bg-accent-neon/10 text-accent-neon' : 'bg-accent-blue/10 text-accent-blue'
                 }`}>
                   {pack.status}
                 </div>
@@ -82,23 +82,23 @@ const Leaderboard = () => {
           ))}
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 p-10 rounded-3xl bg-surface/50 border border-white/5">
+        <div className="mt-24 glass-card flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="text-center md:text-left">
-            <h4 className="text-2xl font-bold mb-2">Build Behavioral Trust</h4>
-            <p className="text-text-secondary text-sm">Join 20+ model vendors in the initial evaluation cohort.</p>
+            <h4 className="text-3xl font-bold mb-3 tracking-tight">Build Behavioral Trust</h4>
+            <p className="text-text-secondary text-base max-w-md">Join 50+ model vendors in the initial evaluation cohort.</p>
           </div>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-6 shrink-0">
             <button 
               onClick={() => window.location.href = '/contact?type=leaderboard'}
-              className="btn btn-primary bg-accent-indigo text-white px-8 py-3"
+              className="btn btn-primary"
             >
               Submit Model
             </button>
             <button 
               onClick={() => window.location.href = '/contact?type=certification'}
-              className="btn btn-secondary border-accent-indigo/20 flex items-center gap-2 px-8 py-3"
+              className="btn btn-secondary flex items-center gap-2"
             >
-              Get Certified <FileCheck className="w-4 h-4 text-accent-indigo" />
+              Get Certified <FileCheck className="w-4 h-4 text-accent-blue" />
             </button>
           </div>
         </div>

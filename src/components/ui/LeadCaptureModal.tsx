@@ -138,7 +138,7 @@ export default function LeadCaptureModal({ isOpen, onClose, assetTitle, assetTyp
                       <Download className="w-3 h-3" /> Exclusive {assetType}
                     </div>
                     <h2 className="text-3xl font-bold tracking-tighter mb-3 leading-tight">
-                      Access the <span className="text-gradient">Intelligence</span>.
+                      Access the <span className="premium-gradient-text">Intelligence</span>.
                     </h2>
                     <p className="text-text-secondary text-sm">
                       Complete the verification to access <strong>{assetTitle}</strong>.

@@ -1,4 +1,4 @@
-import { Github, Twitter, Linkedin } from 'lucide-react';
+import { Github, Twitter, Linkedin, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-premium.png';
 import Newsletter from '../ui/Newsletter';
@@ -16,120 +16,99 @@ const DiscordIcon = ({ className }: { className?: string }) => (
 
 const Footer = () => {
   return (
-    <footer className="bg-bg-darker border-t border-white/5 py-24 relative overflow-hidden">
-      {/* Decorative Glow */}
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-green/10 blur-[120px] rounded-full"></div>
+    <footer className="bg-bg-darker border-t border-white/5 pt-32 pb-20 relative">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[400px] bg-accent-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
 
-      <div className="container">
-        <div className="grid lg:grid-cols-12 gap-12 mb-20">
-          <div className="lg:col-span-5 md:col-span-6">
-            <Link to="/" className="flex items-center gap-2 mb-8 group cursor-pointer">
-              <div className="bg-transparent p-1.5 rounded-xl transition-transform group-hover:rotate-3 group-hover:scale-105">
-                <img src={logo} alt="AgentV Logo" className="w-10 h-10 object-contain invert opacity-80" />
-              </div>
-              <span className="text-3xl font-bold tracking-tighter leading-none">
-                Agent<span className="dot">V</span>
-              </span>
+      <div className="container relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
+          <div className="md:col-span-12 lg:col-span-3">
+            <Link to="/" className="flex items-center gap-4 mb-8 group">
+              <img src={logo} alt="AgentV Logo" className="w-10 h-10 object-contain group-hover:scale-110 transition-transform" />
+              <span className="text-2xl font-black tracking-tighter">Agent<span className="dot">V</span></span>
             </Link>
-            <p className="text-text-secondary max-w-sm mb-10 text-base leading-relaxed">
-              Verification as Code for autonomous agents. Independent audits, behavioral trust scores, and regulatory alignment.
+            <p className="text-text-secondary text-sm leading-relaxed mb-10 max-w-sm font-medium">
+              The industrial-grade verification OS for autonomous AI. Move from demos to high-impact ROI with the trust layer built for scale.
             </p>
-            <div className="flex gap-5">
+            <div className="flex gap-4">
               {[
-                { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness", hoverClass: "hover:text-white hover:border-white/50" },
-                { Icon: Twitter, href: "https://x.com/agentv_os", hoverClass: "hover:text-[#1DA1F2] hover:border-[#1DA1F2]/50" },
-                { Icon: Linkedin, href: "https://linkedin.com/company/agentv-os", hoverClass: "hover:text-[#0077b5] hover:border-[#0077b5]/50" },
-                { Icon: DiscordIcon, href: "https://discord.gg/agentv", hoverClass: "hover:text-[#5865F2] hover:border-[#5865F2]/50" }
-              ].map(({ Icon, href, hoverClass }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  target={href !== "#" ? "_blank" : undefined}
-                  rel={href !== "#" ? "noopener noreferrer" : undefined}
-                  className={`w-11 h-11 glass flex items-center justify-center rounded-xl transition-all hover:-translate-y-1 ${hoverClass}`}
-                >
-                  <Icon className="w-5 h-5" />
+                { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness" },
+                { Icon: Twitter, href: "https://x.com/agentv_os" },
+                { Icon: Linkedin, href: "https://linkedin.com/company/agentv-os" },
+                { Icon: DiscordIcon, href: "https://discord.gg/agentv" }
+              ].map(({ Icon, href }, i) => (
+                <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-white/5 border border-white/5 text-text-muted hover:text-white hover:border-white/20 transition-all">
+                  <Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-2 md:col-span-3">
-            <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Platform</h4>
-            <ul className="space-y-5 text-sm">
+          <div className="md:col-span-4 lg:col-span-2">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white mb-8 italic">Platform</h4>
+            <ul className="space-y-4">
               {[
                 { name: 'Solution', path: '/solution' },
                 { name: 'Docs', path: '/docs' },
-                { name: 'Security', path: '/solution#governance' },
                 { name: 'Model Wars', path: '/model-wars' },
-                { name: 'Pricing', path: '/pricing' },
-                { name: 'Insights', path: '/insights' }
-              ].map((item) => (
-                <li key={item.name}>
-                  <Link
-                    to={item.path}
-                    onClick={() => {
-                      if (window.location.pathname === item.path) {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }
-                    }}
-                    className="text-text-muted hover:text-accent-indigo transition-colors flex items-center gap-2"
-                  >
-                    {item.name}
+                { name: 'Pricing', path: '/pricing' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link to={link.path} className="text-sm font-bold text-text-muted hover:text-white transition-colors">
+                    {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-2 md:col-span-3 text-left">
-            <h4 className="font-bold mb-8 text-xs uppercase tracking-[0.2em] text-white">Company</h4>
-            <ul className="space-y-5 text-sm">
+          <div className="md:col-span-4 lg:col-span-2">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white mb-8 italic">Resources</h4>
+            <ul className="space-y-4">
+              {[
+                { name: 'Insights', path: '/insights' },
+                { name: 'Webinars', path: '/webinars' },
+                { name: 'AES Spec', path: '/docs/aes-spec' },
+                { name: 'Benchmarks', path: '/model-wars' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link to={link.path} className="text-sm font-bold text-text-muted hover:text-white transition-colors">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4 lg:col-span-2">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white mb-8 italic">Company</h4>
+            <ul className="space-y-4">
               {[
                 { name: 'About Us', path: '/company' },
-                { name: 'Webinars', path: '/webinars' },
-                { name: 'Careers', path: '/company#careers' },
-                { name: 'Contact', path: '/contact' }
-              ].map((item) => (
-                <li key={item.name}>
-                  <Link
-                    to={item.path}
-                    onClick={() => {
-                      if (window.location.pathname === item.path) {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }
-                    }}
-                    className="text-text-muted hover:text-accent-indigo transition-colors"
-                  >
-                    {item.name}
+                { name: 'Contact', path: '/contact' },
+                { name: 'Careers', path: '/careers' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link to={link.path} className="text-sm font-bold text-text-muted hover:text-white transition-colors">
+                    {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-3 md:col-span-12">
+          <div className="md:col-span-12 lg:col-span-3">
             <Newsletter />
           </div>
         </div>
 
-        <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="text-sm text-text-muted font-mono">
-            &copy; 2026 AgentV, Inc. Support for EU AI Act & Audit-ready statements.
-          </div>
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2 group">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-indigo opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-indigo"></span>
-              </span>
-              <span className="text-[10px] text-text-muted uppercase font-bold tracking-widest group-hover:text-white transition-colors">Audit Integrity Verified</span>
-            </div>
-            <div className="h-4 w-px bg-white/10 hidden sm:block"></div>
-            <div className="flex gap-6 text-[10px] font-black uppercase tracking-[0.2em]">
-              <Link to="/docs" className="text-text-muted hover:text-accent-indigo transition-colors">Privacy</Link>
-              <Link to="/docs" className="text-text-muted hover:text-accent-indigo transition-colors whitespace-nowrap">EU AI Act Compliance</Link>
-            </div>
+
+        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+          <p className="text-[10px] font-black uppercase tracking-widest text-text-muted">
+            © 2026 AgentV, Inc. All rights reserved. Industrial Baseline v1.6.0
+          </p>
+          <div className="flex gap-10">
+            <Link to="/privacy" className="text-[10px] font-black uppercase tracking-widest text-text-muted hover:text-white transition-colors">Privacy</Link>
+            <Link to="/terms" className="text-[10px] font-black uppercase tracking-widest text-text-muted hover:text-white transition-colors">Terms</Link>
           </div>
         </div>
       </div>
