@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Terminal, Check, Info, AlertTriangle, Lightbulb, Copy } from 'lucide-react';
@@ -141,7 +141,7 @@ const SchemaExplorer = () => {
     <div className="my-12 rounded-2xl border border-white/10 overflow-hidden shadow-2xl bg-white/5">
       <div className="px-6 py-4 bg-white/5 border-b border-white/5 flex items-center justify-between">
         <span className="font-display font-medium text-white italic">scenario.json - Root Schema</span>
-        <span className="font-mono text-[9px] uppercase tracking-widest text-accent-cyan px-2 py-1 rounded bg-accent-cyan/10 border border-accent-cyan/20">specification v1.4</span>
+        <span className="font-mono text-[9px] uppercase tracking-widest text-accent-neon px-2 py-1 rounded bg-accent-neon/10 border border-accent-neon/20">specification v1.6.0</span>
       </div>
       <div className="grid md:grid-cols-2 divide-x divide-white/5">
         <div className="p-4 space-y-1">
@@ -312,10 +312,10 @@ export default function AesSpec() {
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                 {[
-                  { label: 'Version', val: 'v1.5.0' },
+                  { label: 'Version', val: 'v1.4' },
                   { label: 'Read Time', val: '15 min' },
                   { label: 'Format', val: 'JSON/YAML' },
-                  { label: 'Status', val: 'Core Spec' },
+                  { label: 'Status', val: 'Industrial' },
                 ].map(item => (
                   <div key={item.label} className="p-4 rounded-xl border border-white/5 bg-white/5">
                     <div className="font-mono text-[9px] uppercase tracking-widest text-text-muted mb-1">{item.label}</div>

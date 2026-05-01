@@ -2,12 +2,12 @@ import { ShieldCheck, Lock, Globe, FileText, UserCheck, Zap } from 'lucide-react
 
 const EnterpriseTrust = () => {
   const cards = [
-    { icon: ShieldCheck, title: "SOC2 Type II", desc: "Fully compliant data handling and security protocols." },
-    { icon: Lock, title: "AES Secure", desc: "Hardened sandbox for code execution and tool calls." },
-    { icon: Globe, title: "GDPR / HIPAA", desc: "Data residency and PII neutralization as standard." },
-    { icon: FileText, title: "Audit Logging", desc: "Complete deterministic history of every agent action." },
+    { icon: ShieldCheck, title: "NIST AI-100-1", desc: "Fully aligned with the US AI Safety Institute standards." },
+    { icon: Lock, title: "WORM Logging", desc: "Write-Once-Read-Many immutable audit trails for every agent action." },
+    { icon: Globe, title: "GDPR / HIPAA", desc: "PII Redaction Pods and data residency as standard." },
+    { icon: FileText, title: "AES v1.4", desc: "Hardened industrial-grade specification for high-stakes audits." },
     { icon: UserCheck, title: "SSO / RBAC", desc: "Enterprise-wide access control and team management." },
-    { icon: Zap, title: "High SLA", desc: "99.99% uptime for cloud-hosted evaluation clusters." }
+    { icon: Zap, title: "Private VPC", desc: "Dedicated, air-gapped clusters for sensitive operations." }
   ];
 
   return (
@@ -35,7 +35,7 @@ const EnterpriseTrust = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
           {cards.map((card, i) => (
             <div key={i} className="glass p-8 rounded-xl hover:bg-surface/50 transition-colors">
-              <card.icon className="w-8 h-8 text-accent-blue mb-6" />
+              <card.icon className="w-8 h-8 text-accent-purple mb-6" />
               <h3 className="font-bold mb-2">{card.title}</h3>
               <p className="text-text-muted text-xs leading-relaxed">{card.desc}</p>
             </div>

@@ -14,142 +14,128 @@ export default function Pricing() {
             animate={{ opacity: 1, scale: 1 }}
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-xs font-bold uppercase tracking-widest mb-6"
           >
-             Open Core Model
+            Open Core Model
           </motion.div>
-          <h1 className="text-5xl font-bold tracking-tighter mb-6">Built for <span className="text-gradient">Scale & Trust</span></h1>
+          <h1 className="text-5xl font-bold tracking-tighter mb-6">Built for <span className="premium-gradient-text">Scale & Trust</span></h1>
           <p className="text-xl text-text-secondary leading-relaxed">
-            This project follows an Open Core model. Our open-source capabilities provide a robust evaluation foundation, while the Enterprise Edition delivers the visibility and security required for regulated environments.
+            We offer an Open Core model. Our open-source capabilities provide a robust evaluation foundation, while the Enterprise Edition delivers the visibility and security required for regulated environments.
           </p>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-12 max-w-7xl mx-auto">
           {[
             {
               name: 'FOSS Foundation',
               price: '$0',
-              period: '',
-              desc: 'Our gift to the community. A high-fidelity evaluation foundation.',
+              period: 'Apache 2.0',
+              desc: 'Our gift to the community. A high-fidelity evaluation OS for developers.',
               features: [
                 'Core Eval Engine & Hooks',
-                'JSON Schemas & AES Framework',
-                '5,000+ Open Benchmark Scenarios',
+                '5,000+ Baseline Scenarios',
                 'Pass@k Multi-attempt Scoring',
                 'Standard JSONL Workflows',
                 'Community Support'
               ],
               icon: Zap,
-              color: 'accent-green',
-              borderClass: 'border-accent-green/30',
-              bgClass: 'bg-accent-green/[0.03]',
-              badgeBg: 'bg-accent-green',
-              shadowClass: 'shadow-[0_0_80px_rgba(0,255,148,0.05)]',
-              btn: 'Download OSS Core',
+              color: 'accent-neon',
+              btn: 'Install via Pip',
               path: "https://github.com/najeed/ai-agent-eval-harness",
               isExternal: true
             },
             {
-              name: 'SaaS Growth',
+              name: 'SaaS Scaler',
               price: 'Connect',
-              period: '',
-              desc: 'Verification-as-a-Service for scaling teams.',
+              period: 'VaaS Model',
+              desc: 'Verification-as-a-Service for scaling teams and vendors.',
               features: [
                 'Public Category Leaderboards',
-                'Proof of Performance Badges',
-                'Native Adapters (OpenAI, Gemini, Anthropic, Ollama, Grok)',
+                'Certified by AgentV Badges',
+                'Native Adapters (OpenAI, Gemini, etc.)',
                 'Token-optimized VaaS Run',
-                'Priority Support Early Access',
-                'Shadow Mode Evaluation'
+                'Proof of Performance Reports'
               ],
               icon: Globe,
               color: 'accent-blue',
-              borderClass: 'border-accent-blue/30',
-              bgClass: 'bg-accent-blue/[0.03]',
-              badgeBg: 'bg-accent-blue',
-              shadowClass: 'shadow-[0_0_80px_rgba(56,189,248,0.1)]',
               btn: 'Request Early Access',
               path: "/book-demo",
-              badge: 'Recommended for Vendors and Power Users'
+              badge: 'Recommended for Vendors'
             },
             {
               name: 'Enterprise Edition',
               price: 'Custom',
-              period: '',
-              desc: 'Hardened OS for high-stakes environments.',
+              period: 'High Assurance',
+              desc: 'Hardened OS for high-stakes environments and regulated industries.',
               features: [
                 'PII Redaction Pods',
-                'WORM Audit Logs',
-                'Air-gapped Deployment',
-                'Regulatory Audit Packs',
-                '24/7 Priority Support',
-                'Adaptive Sandbox Controls'
+                'WORM Trust Logs (SHA-256)',
+                'Air-gapped VPC Deployment',
+                'NIST AI-100-1 Alignment',
+                'ROI Accelerator Packs'
               ],
               icon: Shield,
               color: 'accent-purple',
-              borderClass: 'border-accent-purple/30',
-              bgClass: 'bg-accent-purple/[0.03]',
-              badgeBg: 'bg-accent-purple',
-              shadowClass: 'shadow-[0_0_80px_rgba(168,85,247,0.15)]',
-              btn: 'Request Enterprise Audit',
+              btn: 'Request Readiness Report',
               path: "/contact",
-              isExternal: false,
-              badge: 'Recommended for Mission Critical Ops'
+              badge: 'Mission Critical Enterprises'
             }
           ].map((plan, i) => (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={`relative p-10 rounded-[2.5rem] border transition-all hover:-translate-y-2 ${plan.badge ? `${plan.borderClass} ${plan.bgClass} ${plan.shadowClass}` : 'border-white/10 bg-white/5'} flex flex-col group`}
+              transition={{ delay: i * 0.1, duration: 0.8 }}
+              className="glass-card flex flex-col group h-full"
             >
-              <div className={`absolute -inset-px rounded-[2.5rem] border border-transparent group-hover:${plan.borderClass} transition-all blur-md`}></div>
-              <div className="relative h-full flex flex-col">
               {plan.badge && (
-                 <div className={`absolute -top-14 left-1/2 -translate-x-1/2 ${plan.badgeBg} text-white text-[10px] uppercase font-bold px-4 py-1.5 rounded-full tracking-widest shadow-lg z-20 whitespace-nowrap`}>
-                   {plan.badge}
-                 </div>
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 version-badge !text-white !bg-accent-blue/40 border-accent-blue/50 z-20 whitespace-nowrap">
+                  {plan.badge}
+                </div>
               )}
-              <div className="flex items-center gap-4 mb-8">
-                <div className={`p-4 rounded-2xl bg-white/5 text-${plan.color} group-hover:scale-110 transition-transform`}>
-                  <plan.icon className="w-8 h-8" />
+
+              <div className="flex items-center gap-6 mb-10">
+                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform duration-500">
+                  <plan.icon className={`w-8 h-8 text-${plan.color}`} />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold tracking-tight">{plan.name}</h3>
+                  <div className="text-[10px] font-black uppercase tracking-widest text-text-muted mt-1">{plan.period}</div>
                 </div>
               </div>
-              <div className="mb-10">
-                <span className="text-5xl font-extrabold tracking-tighter">{plan.price}</span>
-                {plan.period && <span className="text-text-secondary ml-2 font-medium">{plan.period}</span>}
+
+              <div className="mb-8">
+                <span className="text-6xl font-black tracking-tighter premium-gradient-text">{plan.price}</span>
               </div>
-              <p className="text-sm text-text-secondary mb-10 leading-relaxed font-medium min-h-[40px]">{plan.desc}</p>
-              <ul className="space-y-5 mb-12 flex-1 pt-8 border-t border-white/5">
+
+              <p className="text-sm text-text-secondary mb-10 leading-relaxed font-medium min-h-[48px]">{plan.desc}</p>
+
+              <ul className="space-y-5 mb-12 flex-1 pt-10 border-t border-white/5">
                 {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-wider text-text-muted group-hover:text-white transition-colors">
-                    <Check className={`w-4 h-4 shrink-0 text-${plan.color}`} />
+                  <li key={feat} className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.15em] text-text-muted group-hover:text-white transition-colors">
+                    <Check className="w-4 h-4 shrink-0 text-accent-neon" />
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
+
               {plan.isExternal ? (
-                <a 
+                <a
                   href={plan.path}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full py-4 rounded-2xl font-bold text-base text-center transition-all ${plan.badge ? `bg-${plan.color} text-white` : 'bg-white/5 hover:bg-white/10 border border-white/10'}`}
+                  className="btn btn-secondary w-full"
                 >
                   {plan.btn}
                 </a>
               ) : (
-                <Link 
+                <Link
                   to={plan.path}
-                  className={`w-full py-4 rounded-2xl font-bold text-base text-center transition-all ${plan.badge ? `${plan.badgeBg} text-white shadow-xl group-hover:scale-[1.02]` : 'bg-white/5 hover:bg-white/10 border border-white/10'}`}
+                  className="btn btn-primary w-full"
                 >
                   {plan.btn}
                 </Link>
               )}
-              </div>
             </motion.div>
           ))}
         </div>

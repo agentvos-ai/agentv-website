@@ -128,37 +128,38 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-indigo/10 border border-accent-indigo/20 text-accent-indigo text-[10px] font-bold uppercase tracking-[0.2em] mb-8 shadow-[0_0_20px_rgba(99,102,241,0.1)]">
-            <Zap className="w-3.5 h-3.5" /> The "Enterprise" Update v1.5.0
+          <div className="version-badge mb-8 animate-pulse-slow">
+            <Zap className="w-3.5 h-3.5" /> Industrial Update v1.6.0
           </div>
 
-          <h1 className="text-4xl md:text-7xl font-black mb-8 leading-[1.05] premium-gradient-text tracking-tighter">
-            {headline || "Verification as Code: Independent audits for autonomous agents"}
+          <h1 className="text-5xl md:text-7xl font-black mb-8 leading-[1.05] premium-gradient-text tracking-tighter">
+            {headline || "Verification as Code: Unlock the ROI of Trustworthy AI."}
           </h1>
 
-          <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-xl">
-            Run 500+ industry scenarios, get a behavioral trust score and an audit report in &lt; 10 mins.
+          <p className="text-xl md:text-2xl text-text-secondary mb-12 max-w-2xl leading-relaxed">
+            Move AI agents from experimental demos to high-impact production. AgentV provides the evidence-driven trust layer needed to unlock massive agentic ROI.
           </p>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-6 mb-16">
             <button
               onClick={() => {
                 onCtaClick?.('Run Demo');
                 const el = document.getElementById('demo-sandbox');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="btn btn-primary bg-accent-indigo text-white hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] px-8 py-4 text-lg"
+              className="btn btn-primary group"
             >
-              Run the Demo <ChevronRight className="w-5 h-5 ml-2" />
+              Run the Demo 
+              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
             <button
               onClick={() => {
                 onCtaClick?.('Install CLI');
                 window.open('https://github.com/najeed/ai-agent-eval-harness', '_blank');
               }}
-              className="btn btn-secondary px-8 py-4 text-lg"
+              className="btn btn-secondary"
             >
-              <Terminal className="w-5 h-5 mr-2" /> Install CLI
+              <Terminal className="w-5 h-5" /> Install CLI
             </button>
           </div>
 
@@ -184,54 +185,59 @@ const Hero = ({ headline, onCtaClick }: HeroProps) => {
           className="hidden md:block relative"
         >
           <motion.div
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="glass-card p-1 aspect-square max-w-lg mx-auto overflow-hidden relative group"
+            animate={{ y: [0, -20, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="glass-card !p-1 aspect-square max-w-lg mx-auto overflow-hidden relative group"
           >
-            <div className="absolute inset-0 bg-accent-green/5 group-hover:bg-accent-green/10 transition-colors pointer-events-none"></div>
+            <div className="absolute inset-0 bg-accent-neon/5 group-hover:bg-accent-neon/10 transition-colors pointer-events-none"></div>
             {/* Mock UI visualization */}
-            <div className="w-full h-full bg-bg-darker rounded-xl border border-glass-border p-6 flex flex-col gap-4">
-              <div className="flex items-center justify-between border-b border-glass-border pb-4">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-400/20 border border-red-500/50"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/20 border border-yellow-500/50"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-400/20 border border-green-500/50"></div>
+            <div className="w-full h-full bg-bg-darker/80 rounded-[2rem] p-8 flex flex-col gap-6">
+              <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/50"></div>
                 </div>
-                <div className="text-[10px] font-mono text-text-muted">agentv-session-v2.logs</div>
+                <div className="text-[10px] font-mono text-text-muted tracking-widest uppercase">agentv-core-v1.6.0</div>
               </div>
 
-              <div className="flex-1 space-y-4 font-mono text-xs">
-                <div className="flex gap-3">
-                  <span className="text-text-muted">[04:57:45]</span>
-                  <span className="text-accent-blue">RUN_START</span>
-                  <span className="text-text-secondary">Initializing environment...</span>
+              <div className="flex-1 space-y-6 font-mono text-xs overflow-hidden">
+                <div className="flex gap-4">
+                  <span className="text-text-muted shrink-0">[04:57:45]</span>
+                  <span className="text-accent-blue font-bold">CORE_INIT</span>
+                  <span className="text-text-secondary truncate">VFS mounted at /eval/sandbox...</span>
                 </div>
-                <div className="flex gap-3">
-                  <span className="text-text-muted">[04:57:46]</span>
-                  <span className="text-accent-purple">AGENT_REQ</span>
-                  <span className="text-text-secondary">Invoking "SearchAPI" tool</span>
+                <div className="flex gap-4">
+                  <span className="text-text-muted shrink-0">[04:57:46]</span>
+                  <span className="text-accent-purple font-bold">AGENT_INVOKE</span>
+                  <span className="text-text-secondary truncate">Calling "MilvusSearch"</span>
                 </div>
-                <div className="flex gap-3 pl-4 border-l border-accent-purple/30">
-                  <span className="text-text-muted">{">>"}</span>
-                  <span className="text-text-secondary">Query: "latest AES spec"</span>
+                <div className="flex gap-4 pl-6 border-l border-white/10">
+                  <span className="text-text-muted shrink-0">{">>"}</span>
+                  <span className="text-accent-neon">QUERY: "industrial_risk_baseline"</span>
                 </div>
-                <div className="flex gap-3">
-                  <span className="text-text-muted">[04:57:48]</span>
-                  <span className="text-accent-green">TOOL_RES</span>
-                  <span className="text-text-secondary">Success (200 OK)</span>
+                <div className="flex gap-4">
+                  <span className="text-text-muted shrink-0">[04:57:48]</span>
+                  <span className="text-accent-neon font-bold">TRUST_SCORE</span>
+                  <span className="text-text-secondary">0.98 (Verified)</span>
                 </div>
-                <div className="flex gap-3">
-                  <span className="text-text-muted">[04:57:50]</span>
-                  <span className="text-accent-orange">POLICY_CHECK</span>
-                  <span className="text-text-secondary">Neutralizing potential PII leak...</span>
+                <div className="flex gap-4">
+                  <span className="text-text-muted shrink-0">[04:57:50]</span>
+                  <span className="text-accent-orange font-bold">POLICY_SCRUB</span>
+                  <span className="text-text-secondary">Neutralizing 2 PII tokens...</span>
                 </div>
               </div>
 
-              <div className="h-24 grid grid-cols-4 gap-2">
-                {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="bg-surface-light/30 rounded-lg flex flex-col items-center justify-center gap-1">
-                    <div className="text-[10px] text-text-muted uppercase tracking-widest">Metric {i}</div>
-                    <div className="text-accent-green font-bold">{(Math.random() * 100).toFixed(1)}%</div>
+              <div className="grid grid-cols-4 gap-4 pt-6 border-t border-white/10">
+                {[
+                  { label: 'Latency', val: '142ms' },
+                  { label: 'Trust', val: '98.2%' },
+                  { label: 'Safety', val: 'PASS' },
+                  { label: 'Risk', val: 'LOW' }
+                ].map(item => (
+                  <div key={item.label} className="flex flex-col items-center gap-1">
+                    <div className="text-[8px] text-text-muted uppercase tracking-widest font-black">{item.label}</div>
+                    <div className="text-xs font-bold text-white">{item.val}</div>
                   </div>
                 ))}
               </div>

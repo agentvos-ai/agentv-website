@@ -24,7 +24,7 @@ const Pricing = () => {
       bgClass: 'bg-accent-green/[0.02]'
     },
     {
-      name: "SaaS Growth",
+      name: "SaaS Scaler",
       price: "Connect",
       description: "Verification-as-a-Service for scaling teams.",
       features: [
@@ -82,68 +82,54 @@ const Pricing = () => {
 
         <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
           {tiers.map((tier, i) => (
-            <div 
-              key={i} 
-              className={`p-10 rounded-[2.5rem] flex flex-col relative transition-all duration-500 hover:translate-y-[-8px] border ${
-                tier.badge 
-                  ? `${tier.borderClass} ${tier.bgClass} shadow-[0_0_80px_rgba(56,189,248,0.05)]` 
-                  : 'border-white/10 bg-white/[0.02]'
-              } group`}
+            <div
+              key={i}
+              className="glass-card flex flex-col group"
             >
               {tier.badge && (
-                <div className={`absolute -top-4 left-1/2 -translate-x-1/2 ${tier.badgeBg} text-white text-[10px] uppercase font-bold px-4 py-1.5 rounded-full tracking-widest shadow-lg z-20 whitespace-nowrap`}>
+                <div className={`absolute -top-4 left-1/2 -translate-x-1/2 ${tier.badgeBg} text-black text-[9px] uppercase font-bold px-4 py-1.5 rounded-full tracking-widest shadow-lg z-20 whitespace-nowrap`}>
                   {tier.badge}
                 </div>
               )}
-              <div className={`absolute -inset-px rounded-[2.5rem] bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity blur-md`}></div>
-              <div className="relative h-full flex flex-col">
-              <h3 className={`text-2xl font-bold mb-2 tracking-tight ${tier.badge ? `group-hover:text-white` : `group-hover:text-accent-green`} transition-colors`}>{tier.name}</h3>
+
+              <h3 className="text-2xl font-bold mb-2 tracking-tight text-white group-hover:text-accent-neon transition-colors">{tier.name}</h3>
               <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-5xl font-extrabold tracking-tighter">{tier.price}</span>
+                <span className="text-5xl font-extrabold tracking-tighter text-white">{tier.price}</span>
                 {tier.price.startsWith('$') && <span className="text-text-muted font-medium">/mo</span>}
               </div>
               <p className="text-text-secondary text-sm mb-10 leading-relaxed font-medium min-h-[40px]">{tier.description}</p>
-              
+
               <div className="flex-1 space-y-5 mb-12 pt-8 border-t border-white/5">
                 {tier.features.map((f, j) => (
-                  <div key={j} className="flex items-start gap-4 text-[11px] font-bold uppercase tracking-wider text-text-muted group-hover:text-white transition-colors">
-                    <Check className={`w-4 h-4 shrink-0 mt-0.5 ${tier.badge ? `text-white` : `text-accent-green`}`} />
+                  <div key={j} className="flex items-start gap-4 text-[10px] font-bold uppercase tracking-wider text-text-muted group-hover:text-white transition-colors">
+                    <Check className="w-4 h-4 shrink-0 mt-0.5 text-accent-neon" />
                     <span>{f}</span>
                   </div>
                 ))}
               </div>
-              
+
               {tier.isExternal ? (
-                <a 
+                <a
                   href={tier.path}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full py-4 rounded-2xl font-bold text-base text-center transition-all ${
-                    tier.badge 
-                      ? `${tier.badgeBg} text-white shadow-xl hover:scale-[1.02]` 
-                      : 'bg-white/5 hover:bg-white/10 border border-white/10'
-                  }`}
+                  className="btn btn-primary w-full"
                 >
                   {tier.cta}
                 </a>
               ) : (
-                <Link 
+                <Link
                   to={tier.path}
-                  className={`w-full py-4 rounded-2xl font-bold text-base text-center transition-all ${
-                    tier.badge 
-                      ? `${tier.badgeBg} text-white shadow-xl hover:scale-[1.02]` 
-                      : 'bg-white/5 hover:bg-white/10 border border-white/10'
-                  }`}
+                  className="btn btn-primary w-full"
                 >
                   {tier.cta}
                 </Link>
               )}
-              </div>
             </div>
           ))}
         </div>
       </div>
-      
+
       {/* Decorative Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent-blue/5 blur-[120px] rounded-full pointer-events-none"></div>
     </section>

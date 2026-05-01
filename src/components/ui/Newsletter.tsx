@@ -41,9 +41,9 @@ export default function Newsletter() {
 
   return (
     <div className="w-full">
-      <h4 className="font-bold mb-6 text-xs uppercase tracking-[0.2em] text-white">Newsletter</h4>
+      <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white mb-8 italic">Newsletter</h4>
       <p className="text-sm text-text-secondary mb-6 leading-relaxed">
-        Weekly deep-dives on agentic evaluation and reliability.
+        Deep-dives on agentic reliability.
       </p>
 
       <form onSubmit={handleSubmit} className="relative">

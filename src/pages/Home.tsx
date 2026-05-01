@@ -12,7 +12,7 @@ import { useState, useEffect } from 'react';
 
 const CLIQuickstart = () => {
   const [copied, setCopied] = useState(false);
-  const command = 'pip install agentv && agentv run --scenario fintech/loan-processing --agent ./my_agent.py';
+  const command = 'pip install agentv && agentv quickstart';
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(command);
@@ -21,55 +21,61 @@ const CLIQuickstart = () => {
   };
 
   return (
-    <section id="terminal" className="section-container bg-bg-dark border-t border-white/5">
-      <div className="grid lg:grid-cols-2 gap-16 items-center">
+    <section id="terminal" className="section-container">
+      <div className="container">
+        <div className="grid lg:grid-cols-2 gap-24 items-center">
         <div>
-          <h2 className="text-4xl font-bold mb-6">Developer Quickstart</h2>
-          <p className="text-text-secondary text-lg mb-8">
+          <div className="version-badge mb-8">Developer Quickstart</div>
+          <h2 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
+            Get your first <span className="text-accent-neon">Trust Score</span>.
+          </h2>
+          <p className="text-xl text-text-secondary mb-12 leading-relaxed">
             Get your first behavioral trust score in less than 60 seconds. Our zero-touch CLI integrates with your existing CI/CD pipelines.
           </p>
-          <div className="space-y-4">
-            <div className="flex items-start gap-4">
-              <div className="w-6 h-6 rounded-full bg-accent-indigo/20 flex items-center justify-center text-accent-indigo text-xs font-bold mt-1">1</div>
-              <p className="text-text-secondary">Install the open-core harness via pip.</p>
-            </div>
-            <div className="flex items-start gap-4">
-              <div className="w-6 h-6 rounded-full bg-accent-indigo/20 flex items-center justify-center text-accent-indigo text-xs font-bold mt-1">2</div>
-              <p className="text-text-secondary">Run any of our 5,000+ industry scenarios.</p>
-            </div>
-            <div className="flex items-start gap-4">
-              <div className="w-6 h-6 rounded-full bg-accent-indigo/20 flex items-center justify-center text-accent-indigo text-xs font-bold mt-1">3</div>
-              <p className="text-text-secondary">Get an immutable audit report & behavioral score.</p>
-            </div>
+          <div className="space-y-6">
+            {[
+              "Install the open-core harness via pip.",
+              "Run \"agentv quickstart\" to initialize.",
+              "Get an immutable audit report & behavioral score."
+            ].map((step, i) => (
+              <div key={i} className="flex items-start gap-6 group">
+                <div className="w-8 h-8 rounded-full bg-accent-neon/10 border border-accent-neon/20 flex items-center justify-center text-accent-neon text-xs font-black shrink-0 group-hover:scale-110 transition-transform">
+                  {i + 1}
+                </div>
+                <p className="text-text-secondary text-base font-medium group-hover:text-white transition-colors">{step}</p>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="space-y-6">
-          <div className="glass-card bg-black/40 border-white/10 p-6 font-mono text-sm relative group">
-            <button
-              onClick={copyToClipboard}
-              className="absolute top-4 right-4 p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
-            >
-              {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4 text-text-muted" />}
-            </button>
-            <div className="flex items-center gap-2 mb-4 text-text-muted border-b border-white/5 pb-4">
-              <Terminal className="w-4 h-4" />
-              <span>bash quickstart.sh</span>
-            </div>
-            <div className="space-y-2">
-              <div className="flex gap-3">
-                <span className="text-accent-indigo"># Install</span>
+        <div className="space-y-8">
+          <div className="glass-card !p-0 !rounded-3xl border-white/5 bg-black/40 overflow-hidden group">
+            <div className="flex items-center justify-between px-8 py-4 bg-white/5 border-b border-white/5">
+              <div className="flex items-center gap-3">
+                <Terminal className="w-4 h-4 text-text-muted" />
+                <span className="text-[10px] font-mono text-text-muted tracking-widest uppercase">bash — quickstart.sh</span>
               </div>
-              <div className="flex gap-3">
-                <span className="text-accent-green">$</span>
+              <button
+                onClick={copyToClipboard}
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-all active:scale-95"
+              >
+                {copied ? <Check className="w-4 h-4 text-accent-neon" /> : <Copy className="w-4 h-4 text-text-muted" />}
+              </button>
+            </div>
+            <div className="p-10 font-mono text-sm space-y-4">
+              <div className="flex gap-4">
+                <span className="text-accent-indigo opacity-60"># Install</span>
+              </div>
+              <div className="flex gap-4">
+                <span className="text-accent-neon">$</span>
                 <span className="text-white">pip install agentv</span>
               </div>
-              <div className="flex gap-3 mt-4">
-                <span className="text-accent-indigo"># Run evaluation</span>
+              <div className="flex gap-4 mt-8">
+                <span className="text-accent-indigo opacity-60"># Run quickstart</span>
               </div>
-              <div className="flex gap-3">
-                <span className="text-accent-green">$</span>
-                <span className="text-white">agentv run --scenario fintech/loan-processing --agent ./my_agent.py</span>
+              <div className="flex gap-4">
+                <span className="text-accent-neon">$</span>
+                <span className="text-white">agentv quickstart</span>
               </div>
             </div>
           </div>
@@ -77,17 +83,18 @@ const CLIQuickstart = () => {
           <ScenarioRunner />
         </div>
       </div>
-    </section>
+    </div>
+  </section>
   );
 };
 
 const Home = () => {
-  const [headline, setHeadline] = useState('Verification as Code: Independent audits for autonomous agents');
+  const [headline, setHeadline] = useState('Verification as Code: Unlock the ROI of Trustworthy AI.');
 
   useEffect(() => {
     const variant = Math.random() > 0.5 ? 'A' : 'B';
     if (variant === 'B') {
-      setHeadline('Independent Audits: Behavioral trust for autonomous agents');
+      setHeadline('Unlocking Agentic Value: Move from Vibe-Checks to Production ROI');
     }
     console.log(`[Event: A/B Test] Assigned variant ${variant} to visitor`);
   }, []);

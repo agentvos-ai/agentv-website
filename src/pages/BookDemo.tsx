@@ -29,7 +29,7 @@ export default function BookDemo() {
                 <Calendar className="w-3 h-3" /> Technical Briefing
               </div>
               <h1 className="text-5xl font-bold tracking-tighter mb-6 leading-tight">
-                Experience the <span className="text-gradient">Future</span> of AI Verification.
+                Experience the <span className="premium-gradient-text">Future</span> of AI Verification.
               </h1>
               <p className="text-lg text-text-secondary leading-relaxed mb-8">
                 Join our core engineering team for a technical deep-dive into the AgentV OS. We'll cover plugin architecture, trajectory signing, and automated compliance rubrics.
