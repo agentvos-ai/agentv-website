@@ -21,12 +21,12 @@ const CLIQuickstart = () => {
   };
 
   return (
-    <section id="terminal" className="section-container">
+    <section id="terminal" className="section-container overflow-hidden">
       <div className="container">
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-24 items-start">
-          <div className="sticky top-32">
+          <div className="lg:sticky lg:top-32">
             <div className="version-badge mb-8">Developer Quickstart</div>
-            <h2 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
+            <h2 className="text-3xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
               Get your first <span className="text-accent-neon">Trust Score</span>.
             </h2>
             <p className="text-xl text-text-secondary mb-12 leading-relaxed">
