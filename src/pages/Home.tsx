@@ -21,28 +21,32 @@ const CLIQuickstart = () => {
   };
 
   return (
-    <section id="terminal" className="section-container overflow-hidden pt-32 lg:pt-40 bg-bg-dark">
+    <section id="terminal" className="section-container pt-32 lg:pt-40 bg-bg-dark">
       <div className="container">
-        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-24 items-start">
-          <div className="lg:sticky lg:top-32 pt-12 lg:pt-0">
-            <div className="version-badge mb-8 bg-white/5 border-white/10 text-white">Developer Quickstart</div>
-            <h2 className="text-3xl md:text-6xl font-black mb-8 tracking-tighter leading-tight text-white">
+        <div className="flex flex-col lg:grid lg:grid-cols-[0.8fr_1.2fr] gap-16 lg:gap-24 items-start">
+          <div className="relative z-20 pt-12 lg:pt-0 pb-16">
+            <div className="inline-block px-4 py-2 mb-6 rounded-full text-[10px] font-black uppercase tracking-widest bg-white/10 text-white border border-white/20">
+              Developer Quickstart
+            </div>
+            <h2 className="text-3xl md:text-6xl font-black mb-6 tracking-tighter leading-tight text-white" style={{ color: '#ffffff' }}>
               Get your first <br /> <span className="text-accent-neon">Trust Score</span>.
             </h2>
-            <p className="text-xl text-white/70 mb-12 leading-relaxed">
+            <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed" style={{ color: '#d1d5db' }}>
               Get your first behavioral trust score in less than 60 seconds. Our zero-touch CLI integrates with your existing CI/CD pipelines.
             </p>
-            <div className="space-y-6">
+            <div className="flex flex-col gap-6">
               {[
                 "Install the open-core harness via pip.",
                 "Run \"agentv quickstart\" to initialize.",
                 "Get an immutable audit report & behavioral score."
               ].map((step, i) => (
-                <div key={i} className="flex items-start gap-6 group">
-                  <div className="w-8 h-8 rounded-full bg-accent-neon/10 border border-accent-neon/20 flex items-center justify-center text-accent-neon text-xs font-black shrink-0 group-hover:scale-110 transition-transform">
+                <div key={i} className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-accent-neon/20 border border-accent-neon/40 flex items-center justify-center text-accent-neon text-xs font-black shrink-0">
                     {i + 1}
                   </div>
-                  <p className="text-white/80 text-base font-medium group-hover:text-white transition-colors">{step}</p>
+                  <div className="text-gray-200 text-base font-medium pt-1" style={{ color: '#e5e7eb' }}>
+                    {step}
+                  </div>
                 </div>
               ))}
             </div>
