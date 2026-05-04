@@ -23,7 +23,7 @@ const CLIQuickstart = () => {
   return (
     <section id="terminal" className="section-container pt-32 lg:pt-40 bg-bg-dark">
       <div className="container">
-        <div className="flex flex-col lg:grid lg:grid-cols-[0.8fr_1.2fr] gap-16 lg:gap-24 items-start">
+        <div className="flex flex-col lg:grid lg:grid-cols-[0.8fr_1.2fr] gap-16 lg:gap-24 items-stretch lg:items-start">
           <div className="relative z-20 pt-12 lg:pt-0 pb-16">
             <div className="inline-block px-4 py-2 mb-6 rounded-full text-[10px] font-black uppercase tracking-widest bg-white/10 text-white border border-white/20">
               Developer Quickstart
