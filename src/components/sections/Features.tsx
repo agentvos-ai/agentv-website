@@ -57,14 +57,14 @@ const Features = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1, duration: 0.8 }}
               viewport={{ once: true }}
-              className="glass-card flex flex-col group relative"
+              className="glass-card flex flex-col group relative !overflow-visible"
             >
               <div className="mb-8 relative">
                 <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-accent-neon/40 group-hover:bg-accent-neon/5 transition-all duration-500 p-3 relative z-10">
                   <img src={card.icon} alt={card.title} className="w-full h-full object-contain filter brightness-125 contrast-125" />
                 </div>
 
-                <div className={`absolute -top-3 -right-3 text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-bg-card border border-white/10 shadow-xl ${card.accent}`}>
+                <div className={`absolute -top-3 -right-3 version-badge ${card.accent}`}>
                   Module 0{index + 1}
                 </div>
               </div>

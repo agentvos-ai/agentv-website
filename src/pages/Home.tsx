@@ -23,68 +23,68 @@ const CLIQuickstart = () => {
   return (
     <section id="terminal" className="section-container">
       <div className="container">
-        <div className="grid lg:grid-cols-2 gap-24 items-center">
-        <div>
-          <div className="version-badge mb-8">Developer Quickstart</div>
-          <h2 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
-            Get your first <span className="text-accent-neon">Trust Score</span>.
-          </h2>
-          <p className="text-xl text-text-secondary mb-12 leading-relaxed">
-            Get your first behavioral trust score in less than 60 seconds. Our zero-touch CLI integrates with your existing CI/CD pipelines.
-          </p>
-          <div className="space-y-6">
-            {[
-              "Install the open-core harness via pip.",
-              "Run \"agentv quickstart\" to initialize.",
-              "Get an immutable audit report & behavioral score."
-            ].map((step, i) => (
-              <div key={i} className="flex items-start gap-6 group">
-                <div className="w-8 h-8 rounded-full bg-accent-neon/10 border border-accent-neon/20 flex items-center justify-center text-accent-neon text-xs font-black shrink-0 group-hover:scale-110 transition-transform">
-                  {i + 1}
+        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-24 items-start">
+          <div className="sticky top-32">
+            <div className="version-badge mb-8">Developer Quickstart</div>
+            <h2 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
+              Get your first <span className="text-accent-neon">Trust Score</span>.
+            </h2>
+            <p className="text-xl text-text-secondary mb-12 leading-relaxed">
+              Get your first behavioral trust score in less than 60 seconds. Our zero-touch CLI integrates with your existing CI/CD pipelines.
+            </p>
+            <div className="space-y-6">
+              {[
+                "Install the open-core harness via pip.",
+                "Run \"agentv quickstart\" to initialize.",
+                "Get an immutable audit report & behavioral score."
+              ].map((step, i) => (
+                <div key={i} className="flex items-start gap-6 group">
+                  <div className="w-8 h-8 rounded-full bg-accent-neon/10 border border-accent-neon/20 flex items-center justify-center text-accent-neon text-xs font-black shrink-0 group-hover:scale-110 transition-transform">
+                    {i + 1}
+                  </div>
+                  <p className="text-text-secondary text-base font-medium group-hover:text-white transition-colors">{step}</p>
                 </div>
-                <p className="text-text-secondary text-base font-medium group-hover:text-white transition-colors">{step}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-8">
-          <div className="glass-card !p-0 !rounded-3xl border-white/5 bg-black/40 overflow-hidden group">
-            <div className="flex items-center justify-between px-8 py-4 bg-white/5 border-b border-white/5">
-              <div className="flex items-center gap-3">
-                <Terminal className="w-4 h-4 text-text-muted" />
-                <span className="text-[10px] font-mono text-text-muted tracking-widest uppercase">bash — quickstart.sh</span>
-              </div>
-              <button
-                onClick={copyToClipboard}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-all active:scale-95"
-              >
-                {copied ? <Check className="w-4 h-4 text-accent-neon" /> : <Copy className="w-4 h-4 text-text-muted" />}
-              </button>
-            </div>
-            <div className="p-10 font-mono text-sm space-y-4">
-              <div className="flex gap-4">
-                <span className="text-accent-indigo opacity-60"># Install</span>
-              </div>
-              <div className="flex gap-4">
-                <span className="text-accent-neon">$</span>
-                <span className="text-white">pip install agentv</span>
-              </div>
-              <div className="flex gap-4 mt-8">
-                <span className="text-accent-indigo opacity-60"># Run quickstart</span>
-              </div>
-              <div className="flex gap-4">
-                <span className="text-accent-neon">$</span>
-                <span className="text-white">agentv quickstart</span>
-              </div>
+              ))}
             </div>
           </div>
 
-          <ScenarioRunner />
+          <div className="space-y-12">
+            <div className="glass-card !p-0 !rounded-3xl bg-black/40 overflow-hidden group shadow-2xl">
+              <div className="flex items-center justify-between px-8 py-4 bg-white/5 border-b border-white/5">
+                <div className="flex items-center gap-3">
+                  <Terminal className="w-4 h-4 text-text-muted" />
+                  <span className="text-[10px] font-mono text-text-muted tracking-widest uppercase">bash — quickstart.sh</span>
+                </div>
+                <button
+                  onClick={copyToClipboard}
+                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-all active:scale-95"
+                >
+                  {copied ? <Check className="w-4 h-4 text-accent-neon" /> : <Copy className="w-4 h-4 text-text-muted" />}
+                </button>
+              </div>
+              <div className="p-10 font-mono text-sm space-y-4">
+                <div className="flex gap-4">
+                  <span className="text-accent-indigo opacity-60"># Install</span>
+                </div>
+                <div className="flex gap-4">
+                  <span className="text-accent-neon">$</span>
+                  <span className="text-white">pip install agentv</span>
+                </div>
+                <div className="flex gap-4 mt-8">
+                  <span className="text-accent-indigo opacity-60"># Run quickstart</span>
+                </div>
+                <div className="flex gap-4">
+                  <span className="text-accent-neon">$</span>
+                  <span className="text-white">agentv quickstart</span>
+                </div>
+              </div>
+            </div>
+
+            <ScenarioRunner />
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
   );
 };
 

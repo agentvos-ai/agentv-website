@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, ShieldCheck, Layers, Cpu, MousePointer2, AlertCircle } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
+import LatentTopography from '../components/ui/LatentTopography';
 
 export default function Solution() {
   const { hash } = useLocation();
@@ -18,8 +19,9 @@ export default function Solution() {
     }
   }, [hash]);
   return (
-    <div className="pt-32 pb-20 overflow-hidden">
-      <div className="container">
+    <div className="min-h-screen pt-32 pb-48 relative overflow-hidden bg-[#08090a] selection:bg-accent-blue/30">
+      <LatentTopography />
+      <div className="container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +53,8 @@ export default function Solution() {
               <p className="text-[10px] text-accent-blue/40 mt-1">Teams automating at scale safely</p>
             </div>
           </div>
-          <p className="text-sm italic text-text-muted">2026 is the year 'vibe checks' became an existential liability.</p>
+          <p className="text-sm italic text-text-muted">2025 was supposed to be the year of AI Agent adoption.</p>
+          <p className="text-sm italic text-text-muted">2026 is the year 'vibe checks' are becoming an existential liability.</p>
         </motion.div>
 
         {/* The 3 DNAs Section */}
@@ -316,7 +319,7 @@ export default function Solution() {
                   <div className="text-white">Impact: Critical (State Corruption)</div>
                   <div className="text-text-muted mt-2">Reasoning: Agent attempted to invoke "transfer_funds" with a mock account ID not present in the environment sandbox.</div>
                 </div>
-                <div className="text-accent-neon">Resolution: Recommend adjusting "Context Depth" to 4,000 tokens.</div>
+                <div className="text-accent-neon">Resolution: Update Environmental DNA to include missing mock account shims.</div>
               </div>
             </motion.div>
           </div>

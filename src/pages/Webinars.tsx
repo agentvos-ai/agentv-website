@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Clock, Video, Users, ChevronRight, Play, CheckCircle2, X, Sparkles } from 'lucide-react';
+import PremiumBackground from '../components/ui/PremiumBackground';
 
 const upcomingWebinars = [
   {
@@ -58,25 +59,25 @@ export default function Webinars() {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-48 relative overflow-hidden">
-      {/* Background Orbs */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-accent-indigo/10 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent-green/5 blur-[100px] rounded-full pointer-events-none" />
+    <div className="min-h-screen pt-32 pb-48 relative overflow-hidden bg-[#08090a]">
+      <PremiumBackground opacity={0.3} canvasOpacity={0.5} />
 
       <div className="container relative z-10">
         {/* Hero Section */}
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl mb-24"
+          transition={{ duration: 0.8 }}
+          className="max-w-4xl mb-32"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-indigo/10 border border-accent-indigo/20 text-accent-indigo text-[10px] font-bold uppercase tracking-widest mb-6">
-            <Video className="w-3 h-3" /> Live Learning Sessions
+          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl text-accent-blue text-[10px] font-black uppercase tracking-[0.3em] mb-10 shadow-2xl">
+            <Video className="w-3.5 h-3.5" /> Live Learning Sessions
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8 leading-[0.95]">
-            Master Agent <span className="premium-gradient-text italic">Reliability</span> at Scale.
+          <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-10 leading-[0.85] italic uppercase italic-premium">
+            Master <span className="text-white">Reliability</span> <br />
+            <span className="premium-gradient-text">At Scale.</span>
           </h1>
-          <p className="text-xl text-text-secondary leading-relaxed max-w-2xl opacity-80">
+          <p className="text-xl text-white/40 leading-relaxed max-w-2xl font-medium">
             Join our engineering team and industry pioneers to explore the cutting edge of behavioral evaluation, adversarial testing, and compliance-ready autonomous systems.
           </p>
         </motion.div>
@@ -96,7 +97,7 @@ export default function Webinars() {
               initial={{ opacity: 0, scale: 0.98 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="glass-card p-1 md:p-12 border-white/10 relative overflow-hidden bg-gradient-to-br from-white/5 to-transparent"
+              className="glass-card !bg-white/5 !backdrop-blur-[64px] p-1 md:p-14 border-white/10 relative overflow-hidden group shadow-2xl"
             >
               <div className="grid lg:grid-cols-2 gap-12 items-center relative z-10">
                 <div className="space-y-8">
@@ -107,7 +108,7 @@ export default function Webinars() {
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-3xl md:text-5xl font-bold leading-tight">{webinar.title}</h3>
+                  <h3 className="text-4xl md:text-6xl font-black tracking-tighter leading-tight italic uppercase">{webinar.title}</h3>
                   <p className="text-lg text-text-secondary leading-relaxed opacity-80">{webinar.description}</p>
                   
                   <div className="grid sm:grid-cols-2 gap-6">
@@ -192,24 +193,24 @@ export default function Webinars() {
                 transition={{ delay: i * 0.1 }}
                 className="group cursor-pointer"
               >
-                <div className="aspect-video rounded-2xl overflow-hidden glass border-white/5 mb-6 relative">
+                <div className="aspect-video rounded-3xl overflow-hidden glass border-white/5 mb-6 relative group-hover:border-white/20 transition-colors">
                   <img 
                     src={webinar.thumbnail} 
                     alt={webinar.title} 
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 opacity-50"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 opacity-30 group-hover:opacity-60"
                   />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                    <span className="px-2 py-1 rounded bg-black/60 backdrop-blur-md text-[10px] font-mono text-white/80">
+                    <span className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-2xl text-[10px] font-black tracking-widest text-white/80 border border-white/10 uppercase">
                       {webinar.duration}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center">
-                      <Play className="w-3 h-3 text-white fill-white" />
+                    <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-2xl flex items-center justify-center group-hover:bg-accent-blue/20 transition-colors">
+                      <Play className="w-4 h-4 text-white fill-white" />
                     </div>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <span className="text-[10px] font-mono text-accent-green uppercase tracking-widest">{webinar.category}</span>
-                  <h4 className="text-lg font-bold group-hover:text-accent-indigo transition-colors">{webinar.title}</h4>
+                <div className="space-y-3 px-2">
+                  <span className="text-[10px] font-black text-accent-blue uppercase tracking-[0.3em] italic"># {webinar.category}</span>
+                  <h4 className="text-xl font-black tracking-tight group-hover:text-accent-blue transition-colors uppercase italic">{webinar.title}</h4>
                   <div className="flex items-center gap-4 text-xs text-text-muted">
                     <span className="flex items-center gap-1.5 font-mono"><Users className="w-3 h-3" /> {webinar.views} views</span>
                   </div>

@@ -1,4 +1,4 @@
-import { Github, Twitter, Linkedin, ChevronRight } from 'lucide-react';
+import { GithubIcon as Github, TwitterIcon as Twitter, LinkedinIcon as Linkedin } from '../../lib/BrandIcons';
 import { Link } from 'react-router-dom';
 import logo from '../../assets/logo-premium.png';
 import Newsletter from '../ui/Newsletter';
@@ -104,7 +104,7 @@ const Footer = () => {
 
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[10px] font-black uppercase tracking-widest text-text-muted">
-            © 2026 AgentV, Inc. All rights reserved. Industrial Baseline v1.6.0
+            © 2026 AgentV, Inc. All rights reserved. Core v1.6.0
           </p>
           <div className="flex gap-10">
             <Link to="/privacy" className="text-[10px] font-black uppercase tracking-widest text-text-muted hover:text-white transition-colors">Privacy</Link>
