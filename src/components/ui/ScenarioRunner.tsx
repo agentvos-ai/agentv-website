@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Play, CheckCircle2, Loader2, ChevronRight } from 'lucide-react';
+import { Play, CheckCircle2, Loader2, ChevronRight, AlertCircle, AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const sectors = [
@@ -36,7 +36,6 @@ const ScenarioRunner = () => {
       'Verifying state parity...',
       'Finalizing audit report...'
     ];
-
     let step = 0;
     const interval = setInterval(() => {
       if (step < simulationSteps.length) {
@@ -44,8 +43,19 @@ const ScenarioRunner = () => {
         step++;
       } else {
         clearInterval(interval);
+        const rand = Math.random();
         setStatus('completed');
-        setScore(Math.floor(Math.random() * 15) + 85); // 85-99
+        
+        if (rand < 0.25) {
+          // 25% Failure
+          setScore(Math.floor(Math.random() * 20) + 20); // 20-40
+        } else if (rand < 0.6) {
+          // 35% Moderate Success
+          setScore(Math.floor(Math.random() * 15) + 70); // 70-85
+        } else {
+          // 40% High Success
+          setScore(Math.floor(Math.random() * 14) + 86); // 86-99
+        }
       }
     }, 800);
   };
@@ -110,6 +120,12 @@ const ScenarioRunner = () => {
 
         {/* Results Section */}
         <div className="flex flex-col justify-center items-center text-center">
+          <div className="mb-8">
+            <h4 className="text-xl font-bold mb-2">Audit Status: {selectedSector.name}</h4>
+            <p className="text-text-secondary text-sm max-w-[300px] mx-auto">
+              Evaluating agent performance against {selectedSector.scenario} industrial benchmarks.
+            </p>
+          </div>
           <AnimatePresence mode="wait">
             {status === 'idle' && (
               <motion.div
@@ -123,16 +139,15 @@ const ScenarioRunner = () => {
                   <Play className="w-8 h-8 text-accent-indigo fill-accent-indigo" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold mb-2">Ready to Verify</h4>
                   <p className="text-text-secondary text-sm max-w-[250px] mx-auto">
                     Evaluate your {selectedSector.name} agent against independent industry standards.
                   </p>
                 </div>
                 <button 
                   onClick={runSimulation}
-                  className="btn btn-primary bg-accent-indigo text-white px-8 py-3 w-full"
+                  className="btn btn-primary px-10 py-4 flex items-center gap-2 group"
                 >
-                  Simulate Runner
+                  SIMULATE RUNNER <Play className="w-4 h-4 group-hover:scale-125 transition-transform" />
                 </button>
               </motion.div>
             )}
@@ -145,14 +160,16 @@ const ScenarioRunner = () => {
                 exit={{ opacity: 0 }}
                 className="space-y-6"
               >
-                <div className="relative w-24 h-24 mx-auto">
-                  <div className="absolute inset-0 border-4 border-white/5 rounded-full"></div>
-                  <div className="absolute inset-0 border-4 border-accent-indigo rounded-full border-t-transparent animate-spin"></div>
-                  <div className="absolute inset-0 flex items-center justify-center text-accent-indigo font-bold">
-                    ...
+                <div className="space-y-4">
+                  <div className="relative w-24 h-24 mx-auto">
+                    <div className="absolute inset-0 border-4 border-white/5 rounded-full"></div>
+                    <div className="absolute inset-0 border-4 border-accent-indigo rounded-full border-t-transparent animate-spin"></div>
+                    <div className="absolute inset-0 flex items-center justify-center text-accent-indigo font-bold">
+                      ...
+                    </div>
                   </div>
+                  <h4 className="text-lg font-bold">Verifying...</h4>
                 </div>
-                <h4 className="text-lg font-bold">Verifying Agent Behavior</h4>
               </motion.div>
             )}
 
@@ -164,20 +181,46 @@ const ScenarioRunner = () => {
                 className="space-y-6"
               >
                 <div className="relative">
-                  <div className="w-32 h-32 bg-accent-indigo/10 rounded-full flex items-center justify-center mx-auto border-2 border-accent-indigo/20">
-                    <span className="text-4xl font-black text-accent-indigo">{score}</span>
+                  <div className={`w-32 h-32 rounded-full flex items-center justify-center mx-auto border-2 ${
+                    score && score < 50 
+                      ? 'bg-red-500/10 border-red-500/20' 
+                      : score && score < 85 
+                        ? 'bg-yellow-500/10 border-yellow-500/20' 
+                        : 'bg-accent-indigo/10 border-accent-indigo/20'
+                  }`}>
+                    <span className={`text-4xl font-black ${
+                      score && score < 50 
+                        ? 'text-red-500' 
+                        : score && score < 85 
+                          ? 'text-yellow-500' 
+                          : 'text-accent-indigo'
+                    }`}>{score}</span>
                   </div>
                   <motion.div 
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="absolute -bottom-2 -right-2 bg-green-500 text-white p-2 rounded-full shadow-lg"
+                    className={`absolute -bottom-2 -right-2 p-2 rounded-full shadow-lg ${
+                      score && score < 50 
+                        ? 'bg-red-500' 
+                        : score && score < 85 
+                          ? 'bg-yellow-500' 
+                          : 'bg-green-500'
+                    } text-white`}
                   >
-                    <CheckCircle2 className="w-5 h-5" />
+                    {score && score < 50 ? <AlertCircle className="w-5 h-5" /> : score && score < 85 ? <AlertTriangle className="w-5 h-5" /> : <CheckCircle2 className="w-5 h-5" />}
                   </motion.div>
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold mb-1">Audit Successful</h4>
-                  <p className="text-text-secondary text-sm">Reliability Score: Extreme Confidence</p>
+                  <h4 className="text-xl font-bold mb-1">
+                    {score && score < 50 ? 'Audit Failed' : score && score < 85 ? 'Audit Caution' : 'Audit Successful'}
+                  </h4>
+                  <p className="text-text-secondary text-sm">
+                    {score && score < 50 
+                      ? 'Reliability Gap Detected: State Drift' 
+                      : score && score < 85 
+                        ? 'Moderate Confidence: Slight Spec Variance' 
+                        : 'Extreme Confidence: High-Assurance Match'}
+                  </p>
                 </div>
                 <div className="flex gap-2">
                   <button 

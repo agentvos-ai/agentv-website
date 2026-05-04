@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { ChevronRight, Github, Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, X } from 'lucide-react';
+import { GithubIcon as Github } from '../../lib/BrandIcons';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../../assets/logo-premium.png';
 import BookDemoModal from '../ui/BookDemoModal';
@@ -50,7 +51,7 @@ const Navbar = () => {
               <span className="text-2xl font-black tracking-tighter leading-none">
                 Agent<span className="dot">V</span>
               </span>
-              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-text-muted mt-1.5">v1.6.0 Industrial Baseline</span>
+              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-text-muted mt-1.5">Core v1.6.0</span>
             </div>
           </Link>
 

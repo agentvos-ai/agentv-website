@@ -14,6 +14,7 @@ import BookDemo from './pages/BookDemo';
 import Webinars from './pages/Webinars';
 import AesSpec from './pages/AesSpec';
 import Privacy from './pages/Privacy';
+import Careers from './pages/Careers';
 import Terms from './pages/Terms';
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
           <Route path="webinars" element={<Webinars />} />
           <Route path="docs/aes-spec" element={<AesSpec />} />
           <Route path="privacy" element={<Privacy />} />
+          <Route path="careers" element={<Careers />} />
           <Route path="terms" element={<Terms />} />
         </Route>
       </Routes>

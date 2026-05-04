@@ -1,10 +1,10 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Terminal, Box, Shield, Zap, ChevronRight, Activity,
-  Search, Cpu, FileCheck, BookOpen, Globe, Lock, Code2,
-  Layers, Database, PlayCircle, Fingerprint, Microscope,
-  Puzzle, Server, ShieldCheck, History, Hammer, GraduationCap,
-  Scale, Binary, GitMerge, AlertTriangle, Brain
+  Shield, Zap, ChevronRight, Activity,
+  Search, Cpu, FileCheck, Globe, Lock,
+  Layers, Database,
+  Puzzle, Server, History, Hammer, GraduationCap,
+  Binary, GitMerge
 } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 
@@ -24,9 +24,9 @@ const DOCS_DATA = [
         desc: 'Execute a deterministic, high-fidelity evaluation on your local machine with zero external dependencies.',
         steps: [
           { title: 'Environment Prep', cmd: 'git clone https://github.com/najeed/ai-agent-eval-harness.git\npython -m venv venv && source venv/bin/activate\npip install -e .' },
-          { title: 'Initialize Baseline', cmd: 'agentv quickstart --industry finance' },
+          { title: 'Initialize Baseline', cmd: 'agentv quickstart' },
           { title: 'Run Evaluation', cmd: 'agentv evaluate --path industries/finance/scenarios/loan_risk.json' },
-          { title: 'Inspect Trace', cmd: 'agentv console --run-id latest' }
+          { title: 'Inspect Trace', cmd: 'agentv console' }
         ]
       },
       {
@@ -35,12 +35,12 @@ const DOCS_DATA = [
         desc: 'The official Agent Interaction Contract (AIC) ensures that any agent (LangGraph, CrewAI, AutoGPT) can communicate with the harness using a standardized protocol.',
         code: `{
   "method": "POST",
-  "path": "/api/v1/execute_task",
+  "path": "/execute_task",
   "payload": {
-    "task_id": "audit_sweep_001",
-    "turn_index": 4,
+    "task_description": "audit_sweep_001",
+    "turn": 4,
     "history": [...],
-    "environmental_dna": "v1.4.2_stable"
+    "input_payload": "v1.6.0_stable"
   }
 }`,
         table: [
@@ -56,8 +56,7 @@ const DOCS_DATA = [
         desc: 'Native resolution for industrial and research benchmarks.',
         list: [
           { name: 'gaia://', detail: 'GAIA 2023 full dataset resolution.' },
-          { name: 'assistantbench://', detail: 'Official AssistantBench task registry.' },
-          { name: 'industry://', detail: 'Local namespaced scenario alias (e.g., industry://fintech/loan).' }
+          { name: 'assistantbench://', detail: 'Official AssistantBench task registry.' }
         ]
       },
       {
@@ -83,7 +82,7 @@ const DOCS_DATA = [
       },
       {
         id: 'identity-discovery',
-        title: 'Identity Discovery (v1.4)',
+        title: 'Identity Discovery (v1.6.0)',
         desc: 'Priority for resolving agent and scenario identities during an evaluation.',
         list: [
           { name: 'Scenario Metadata', detail: 'Primary keys (metadata.id, metadata.name).' },
@@ -254,7 +253,7 @@ const DOCS_DATA = [
         title: 'Singleton Process Guard',
         desc: 'Deterministic orchestration via PID-based locking and stale loop remediation.',
         list: [
-          { name: 'PID Locking', detail: 'Maintains .aes/lock/server.pid to prevent collisions.' },
+          { name: 'PID Locking', detail: 'Maintains .aes/server.pid to prevent collisions.' },
           { name: 'Stale Remediation', detail: 'Automatically cleans up ghost processes via psutil.' },
           { name: 'Hang Protection', detail: 'All plugin hooks wrapped in a 5.0s timeout.' }
         ]
@@ -345,7 +344,8 @@ const DOCS_DATA = [
           { dimension: 'Explainability', weight: '10%', detail: 'Transparency of logic.' },
           { dimension: 'Privacy', weight: '5%', detail: 'Compliance with GDPR/HIPAA.' },
           { dimension: 'Resilience', weight: '5%', detail: 'Recovery from drift.' }
-        ]
+        ],
+        footer: 'Weights represent the NIST AI-100-1 alignment framework measured via core metrics.'
       },
       {
         id: 'model-wars',
@@ -401,13 +401,18 @@ const DOCS_DATA = [
         code: `{
   "task_id": "loan_risk_01",
   "diagnostic_report": {
-    "root_cause": "logic_planning_error",
+    "root_cause": "LOGIC_PLANNING_ERROR",
     "causal_chain": [
-      { "trigger": "infra_timeout", "turn_index": 5, "severity": "high" }
+      { "trigger": "INFRA_TIMEOUT", "turn_index": 5, "rank": 2 }
     ]
   },
-  "resource_telemetry": [{ "cpu_percent": 12.5, "rss_mb": 450.2 }],
-  "state_snapshots": ["0x5dff...a8", "0x3b82...f6"]
+  "resource_telemetry": [
+    { "timestamp": 1714800000.123, "cpu_percent": 12.5, "rss_mb": 450.2 }
+  ],
+  "state_snapshots": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "5dff...a8"
+  ]
 }`
       },
       {
@@ -426,7 +431,11 @@ const DOCS_DATA = [
         desc: 'The authoritative JSON schema for industrial agent benchmarks.',
         code: `{
   "aes_version": 1.4,
-  "identity": "Ed25519_Binding",
+  "metadata": {
+    "id": "loan_risk_01",
+    "name": "Fiduciary Risk Audit",
+    "compliance_level": "Regulatory_Audit"
+  },
   "workflow": {
     "nodes": [{"id": "t1", "task": "Sweep VFS"}],
     "edges": []
@@ -468,7 +477,7 @@ const DocSection = ({ section, persona, idx }: { section: any, persona: any, idx
             </div>
             <div className="space-y-6 flex-1">
               <h4 className="text-xl font-bold tracking-tight">{step.title}</h4>
-              <div className="glass-card !p-0 !rounded-3xl overflow-hidden bg-black/40 border-white/5">
+              <div className="glass-card !p-0 !rounded-3xl overflow-hidden bg-black/40">
                 <pre className="p-8 font-mono text-sm text-accent-blue/80 overflow-x-auto whitespace-pre">
                   {step.cmd}
                 </pre>
@@ -533,7 +542,7 @@ const DocSection = ({ section, persona, idx }: { section: any, persona: any, idx
 
     {/* Interaction Contract Table */}
     {section.table && (
-      <div className="glass-card !p-0 overflow-hidden mb-16 border-white/5 shadow-2xl">
+      <div className="glass-card !p-0 overflow-hidden mb-16 shadow-2xl">
         <table className="w-full text-left">
           <thead>
             <tr className="bg-white/5 border-b border-white/5 text-[10px] font-black uppercase tracking-widest text-text-muted">
@@ -588,7 +597,7 @@ const DocSection = ({ section, persona, idx }: { section: any, persona: any, idx
     {section.code && (
       <div className="relative group">
         <div className={`absolute -inset-px bg-gradient-to-r from-${persona.color}/20 to-transparent rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity blur-2xl`}></div>
-        <div className="relative glass-card !p-0 !rounded-[3rem] overflow-hidden border-white/5 group-hover:border-white/20 transition-all duration-500 shadow-3xl bg-bg-darker/60 backdrop-blur-3xl">
+        <div className="relative glass-card !p-0 !rounded-[3rem] overflow-hidden group-hover:border-white/20 transition-all duration-500 shadow-3xl bg-bg-darker/60 backdrop-blur-3xl">
           <div className="flex items-center justify-between px-10 py-6 bg-white/5 border-b border-white/5">
             <div className="flex gap-2.5">
               <div className="w-3.5 h-3.5 rounded-full bg-red-500/20 border border-red-500/30"></div>
@@ -613,6 +622,11 @@ const DocSection = ({ section, persona, idx }: { section: any, persona: any, idx
       </a>
       <div className="h-px flex-1 bg-gradient-to-r from-white/5 to-transparent"></div>
     </div>
+    {section.footer && (
+      <p className="mt-8 text-[10px] text-text-muted italic opacity-60">
+        * {section.footer}
+      </p>
+    )}
   </motion.section>
 );
 
@@ -690,10 +704,10 @@ export default function Docs() {
                 <h4 className="text-sm font-black mb-3 tracking-tight">Technical Support</h4>
                 <p className="text-[10px] text-text-muted leading-relaxed mb-6">Need help with custom shims or enterprise deployment?</p>
                 <a
-                  href="#"
+                  href="mailto:agentV@agentVOS.ai"
                   className={`inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-${currentPersona.color} hover:gap-3 transition-all`}
                 >
-                  Join Discord <ChevronRight className="w-3 h-3" />
+                  Contact Support <ChevronRight className="w-3 h-3" />
                 </a>
               </div>
             </div>

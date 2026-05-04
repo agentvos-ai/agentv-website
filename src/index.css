@@ -1,14 +1,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
+@utility container {
+  @apply max-w-7xl mx-auto px-8 lg:px-12;
+}
+
+@utility container-custom {
+  @apply max-w-7xl mx-auto px-8 lg:px-12;
+}
+
+@utility section-container {
+  @apply py-24 md:py-40 px-8 lg:px-12;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center px-6 py-4 rounded-2xl font-bold 
+         transition-all duration-300 gap-3 text-sm tracking-wider uppercase
+         active:scale-95;
+}
+
+@utility version-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  z-index: 20;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 @theme {
   /* Color Palette - AgentV Industrial Baseline */
-  --color-bg-dark: #0a0a0a;
-  --color-bg-darker: #050505;
-  --color-bg-card: #111111;
-  --color-bg-surface: #1a1a1a;
-  --color-surface: #1a1a1a;
-  --color-surface-light: #222222;
+  --color-bg-dark: hsl(215 25% 6%); /* Hybrid: Black with slate undertone */
+  --color-bg-darker: hsl(215 25% 4%);
+  --color-bg-card: hsl(215 25% 8%);
+  --color-bg-surface: hsl(215 25% 12%);
+  --color-surface: hsl(215 25% 12%);
+  --color-surface-light: hsl(215 25% 16%);
   
   --color-accent-neon: #5dffa8;
   --color-accent-blue: #3b82f6;
@@ -35,6 +68,27 @@
   :root {
     --neon: #5dffa8;
     --neon-glow: rgba(93, 255, 168, 0.35);
+    --mesh-color-1: hsla(245, 100%, 60%, 0.15);
+    --mesh-color-2: hsla(155, 100%, 50%, 0.1);
+    --mesh-color-3: hsla(285, 100%, 60%, 0.12);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: -1;
+    background-image: 
+      radial-gradient(at 0% 0%, var(--mesh-color-1) 0, transparent 50%),
+      radial-gradient(at 50% 0%, var(--mesh-color-2) 0, transparent 50%),
+      radial-gradient(at 100% 0%, var(--mesh-color-3) 0, transparent 50%);
+    filter: blur(80px);
+    opacity: 0.9;
+    animation: mesh-shift 20s ease-in-out infinite alternate;
   }
 
   body {
@@ -67,46 +121,76 @@
   }
 }
 
-@layer components {
-  .container {
-    @apply max-w-7xl mx-auto px-8 lg:px-12;
-  }
 
-  .section-container {
-    @apply py-24 md:py-40;
-  }
+
+
+
 
   .glass-card {
-    @apply relative bg-bg-card border border-white/10 rounded-[2.5rem] p-8 md:p-12 
-           transition-all duration-500 hover:border-white/20 hover:bg-bg-surface
-           shadow-[0_8px_32px_rgba(0,0,0,0.4)];
-    background-image: radial-gradient(circle at top left, rgba(255,255,255,0.03), transparent);
+    @apply relative p-10 md:p-14 
+           transition-all duration-700 
+           shadow-[0_40px_80px_rgba(0,0,0,0.7)];
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    backdrop-filter: blur(48px) saturate(280%);
+    position: relative;
+    border: none; /* Ensure no default border creates double-edges */
   }
 
   .glass-card::before {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 2.5rem;
-    padding: 1px;
-    background: linear-gradient(to bottom right, rgba(255,255,255,0.1), transparent);
+    border-radius: inherit; /* Perfect alignment with parent radius */
+    padding: 1px; /* The border width */
+    background: linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.25), 
+      transparent 30%, 
+      transparent 70%, 
+      rgba(255, 255, 255, 0.15)
+    );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
-    z-index: -1;
+    z-index: 5;
+  }
+
+  /* Glazed Ultra-Frost Overlay */
+  .glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    mix-blend-mode: color-dodge;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Inner Synapse Glow */
+  .glass-card > div {
+    position: relative;
+    z-index: 10;
   }
 
   .premium-gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/40;
+    background: linear-gradient(to bottom, #ffffff 0%, #ffffff 60%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
 
-  .btn {
-    @apply inline-flex items-center justify-center px-10 py-5 rounded-2xl font-bold 
-           transition-all duration-300 gap-3 text-sm tracking-widest uppercase
-           active:scale-95;
+  /* Allow highlighted spans inside gradient headers to retain their colors */
+  .premium-gradient-text span[class*="text-"] {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
   }
+
+
 
   .btn-primary {
     @apply bg-accent-neon text-black hover:shadow-[0_0_40px_var(--neon-glow)] 
@@ -118,10 +202,19 @@
            hover:bg-white/10 hover:border-white/20;
   }
 
-  .version-badge {
-    @apply inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 
-           text-[10px] font-black tracking-[0.2em] uppercase text-accent-neon/80 backdrop-blur-sm;
+
+
+  .version-badge-solid {
+    @apply version-badge;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
   }
+
+  .badge-blue { background-color: #2563eb !important; color: white !important; }
+  .badge-purple { background-color: #9333ea !important; color: white !important; }
+  .badge-neon { background-color: #5dffa8 !important; color: black !important; }
 
   .dot {
     @apply text-accent-neon;
@@ -130,7 +223,6 @@
   .premium-border {
     @apply border border-white/10 hover:border-white/20 transition-colors;
   }
-}
 
 /* Custom Animations */
 @keyframes ticker {
@@ -146,6 +238,13 @@
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+@keyframes mesh-shift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(5%, 5%) scale(1.1); }
+  66% { transform: translate(-5%, 10%) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
 }
 
 /* Custom Scrollbar */
@@ -166,4 +265,14 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+.italic-premium {
+  font-style: italic;
+  font-family: var(--font-display);
+  letter-spacing: -0.05em;
 }

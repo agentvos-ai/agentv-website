@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MessageSquare, Send, CheckCircle2, Globe, Linkedin, Twitter, Github, AlertCircle } from 'lucide-react';
+import { Mail, MessageSquare, Send, CheckCircle2, Globe, AlertCircle } from 'lucide-react';
+import { GithubIcon as Github, TwitterIcon as Twitter, LinkedinIcon as Linkedin } from '../lib/BrandIcons';
 import { useState } from 'react';
 import { submitContactRequest } from '../lib/actions';
 import { ContactData, ContactSchema } from '../lib/definitions';
@@ -305,6 +306,7 @@ export default function Contact() {
                       <option>General Inquiry</option>
                       <option>Enterprise Partnership</option>
                       <option>Technical Support</option>
+                      <option>Join the SaaS Beta Waitlist</option>
                       <option>Developer Program</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted">

@@ -1,10 +1,11 @@
 import { TrendingDown, Users, FileText, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const CaseStudy = () => {
   const stats = [
-    { label: 'Task Failures', value: '-40%', sub: 'Reduction in PILOT' },
-    { label: 'Audit Time', value: '< 10m', sub: 'vs 4 hours manual' },
-    { label: 'Confidence', value: 'High', sub: 'Predictive Trust' },
+    { label: 'Correlation', value: '0.98', sub: 'Human-Judge Parity' },
+    { label: 'Audit Speed', value: '12x', sub: 'Faster Verification' },
+    { label: 'Reliability', value: '99.9%', sub: 'Forensic Proof' },
   ];
 
   return (
@@ -22,13 +23,13 @@ const CaseStudy = () => {
                 <FileText className="w-7 h-7" />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent-indigo opacity-80">Fintech Case Study</span>
-                <h3 className="text-3xl font-black tracking-tight premium-gradient-text">Scaling Multi-Agent Triage</h3>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent-indigo opacity-80">Research Paper</span>
+                <h3 className="text-3xl font-black tracking-tight premium-gradient-text">Achieving Production Confidence</h3>
               </div>
             </div>
 
             <p className="text-text-secondary leading-relaxed mb-8">
-              "How a Fintech Pilot Reduced Task Failures by 40% using AgentV Scenarios." We benchmarked their complex loan-processing agents against adversarial noise and state-parity tests, identifying 12 critical logic-gap failures before they hit production.
+              "Moving from 'vibe-check' validation to evidence-driven deployment." We analyzed 5,000+ industrial scenarios to establish the definitive benchmark for agentic trust and forensic replay parity.
             </p>
 
             <div className="grid grid-cols-3 gap-6 mb-8">
@@ -41,9 +42,12 @@ const CaseStudy = () => {
               ))}
             </div>
 
-            <button className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-indigo hover:text-white transition-colors group">
+            <Link 
+              to="/insights"
+              className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-indigo hover:text-white transition-colors group"
+            >
               Read the full technical whitepaper <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
           </div>
         </div>
 

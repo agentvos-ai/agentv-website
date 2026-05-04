@@ -34,11 +34,11 @@ const Pricing = () => {
         "Token-optimized VaaS Run",
         "Priority Support Early Access"
       ],
-      cta: "Schedule a Demo",
+      cta: "Book a Demo",
       path: "/book-demo",
       isExternal: false,
       highlight: true,
-      badge: "Recommended for Vendors and Power Users",
+      badge: "Recommended for Power Users & Vendors",
       color: 'accent-blue',
       badgeBg: 'bg-accent-blue',
       borderClass: 'border-accent-blue/30',
@@ -84,10 +84,10 @@ const Pricing = () => {
           {tiers.map((tier, i) => (
             <div
               key={i}
-              className="glass-card flex flex-col group"
+              className="glass-card flex flex-col group !pt-16 relative"
             >
               {tier.badge && (
-                <div className={`absolute -top-4 left-1/2 -translate-x-1/2 ${tier.badgeBg} text-black text-[9px] uppercase font-bold px-4 py-1.5 rounded-full tracking-widest shadow-lg z-20 whitespace-nowrap`}>
+                <div className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center justify-center px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest whitespace-nowrap shadow-2xl z-30 text-white ${tier.name === 'SaaS Scaler' ? 'bg-blue-600' : 'bg-purple-600'}`}>
                   {tier.badge}
                 </div>
               )}

@@ -14,7 +14,7 @@ const Leaderboard = () => {
       title: "Troubleshooting",
       metric: "Root Cause Accuracy",
       description: "Can your agent diagnose complex technical problems in simulated infrastructure?",
-      status: "Cohort Open",
+      status: "Beta Active",
       participants: 18
     },
     {
@@ -32,14 +32,14 @@ const Leaderboard = () => {
       
       <div className="container relative z-10">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-[10px] font-black uppercase tracking-[0.2em] mb-6 shadow-[0_0_20px_rgba(37,99,235,0.1)]">
-            <Trophy className="w-3.5 h-3.5" /> The First Public Benchmark
+          <div className="version-badge text-accent-blue mb-8">
+            <Trophy className="w-3.5 h-3.5 mr-2" /> The First Public Benchmark
           </div>
           <h2 className="text-5xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
             The Leaderboard
           </h2>
           <p className="text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
-            Join the first cohort. Run your agent on the industrial benchmark across 5,000+ scenarios and get a public behavioral scorecard.
+            Join the beta launch. Run your agent on the industrial benchmark across 5,000+ scenarios and get a public behavioral scorecard.
           </p>
         </div>
 
@@ -85,7 +85,7 @@ const Leaderboard = () => {
         <div className="mt-24 glass-card flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="text-center md:text-left">
             <h4 className="text-3xl font-bold mb-3 tracking-tight">Build Behavioral Trust</h4>
-            <p className="text-text-secondary text-base max-w-md">Join 50+ model vendors in the initial evaluation cohort.</p>
+            <p className="text-text-secondary text-base max-w-md">Join 50+ model vendors in the industrial verification beta.</p>
           </div>
           <div className="flex flex-wrap gap-6 shrink-0">
             <button 

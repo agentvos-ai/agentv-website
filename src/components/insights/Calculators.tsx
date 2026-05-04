@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion, animate } from 'framer-motion';
-import { Github, BarChart3, Check } from 'lucide-react';
+import { BarChart3, Check } from 'lucide-react';
+import { GithubIcon as Github } from '../../lib/BrandIcons';
 
 const CountUp = ({ value, prefix = "", suffix = "" }: { value: number, prefix?: string, suffix?: string }) => {
   const [displayValue, setDisplayValue] = useState(0);

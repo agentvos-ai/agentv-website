@@ -57,8 +57,8 @@ export default function Pricing() {
               ],
               icon: Globe,
               color: 'accent-blue',
-              btn: 'Request Early Access',
-              path: "/book-demo",
+              btn: 'Get Early Access',
+              path: "/contact",
               badge: 'Recommended for Vendors'
             },
             {
@@ -75,7 +75,7 @@ export default function Pricing() {
               ],
               icon: Shield,
               color: 'accent-purple',
-              btn: 'Request Readiness Report',
+              btn: 'Contact Sales',
               path: "/contact",
               badge: 'Mission Critical Enterprises'
             }
@@ -86,10 +86,10 @@ export default function Pricing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.8 }}
-              className="glass-card flex flex-col group h-full"
+              className="glass-card flex flex-col group h-full !overflow-visible mt-8"
             >
               {plan.badge && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 version-badge !text-white !bg-accent-blue/40 border-accent-blue/50 z-20 whitespace-nowrap">
+                <div className={`absolute -top-5 left-1/2 -translate-x-1/2 inline-flex items-center justify-center px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest whitespace-nowrap shadow-2xl z-30 text-white ${plan.name === 'SaaS Scaler' ? 'bg-blue-600' : 'bg-purple-600'}`}>
                   {plan.badge}
                 </div>
               )}
@@ -140,20 +140,20 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Early Adopter Program */}
+        {/* Beta Launch Signup */}
         <div className="mt-24 p-12 rounded-3xl bg-accent-blue/5 border border-accent-blue/10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-accent-blue/10 blur-[100px] rounded-full"></div>
           <div className="max-w-3xl relative z-10">
-            <h2 className="text-3xl font-bold mb-6">Early Adopter Program</h2>
+            <h2 className="text-3xl font-bold mb-6">Beta Launch Signup</h2>
             <p className="text-lg text-text-secondary mb-10">
-              We are inviting 20 teams to join the first leaderboard cohort. Submit your agent, verify its performance, and influence the future of agent evaluation.
+              Join the waitlist for the AgentV SaaS platform. Be the first to access managed leaderboards and industrial-grade verification for your scaling agent fleet.
             </p>
             <div className="grid sm:grid-cols-2 gap-8 mb-10">
               {[
-                { title: 'Priority Support', desc: 'Direct access to the maintainers.' },
-                { title: 'Featured Placement', desc: 'Top-tier visibility on the public leaderboard.' },
-                { title: 'Influence Design', desc: 'Help shape the evaluation scenarios.' },
-                { title: 'Early Access', desc: 'Be the first to run new benchmark packs.' }
+                { title: 'Early Access', desc: 'Be the first to run the SaaS platform.' },
+                { title: 'Priority Support', desc: 'Direct access to the core engineering team.' },
+                { title: 'Featured Placement', desc: 'Pre-launch visibility for your agent benchmarks.' },
+                { title: 'Beta Perks', desc: 'Exclusive pricing for early platform adopters.' }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="w-10 h-10 rounded-xl bg-accent-blue/20 flex items-center justify-center shrink-0">
@@ -167,7 +167,7 @@ export default function Pricing() {
               ))}
             </div>
             <Link to="/contact" className="btn btn-primary px-10 py-4 font-bold">
-              Apply to the Cohort
+              Join the Waitlist
             </Link>
           </div>
         </div>

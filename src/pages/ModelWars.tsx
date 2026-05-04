@@ -5,9 +5,7 @@ import ModelWarsTable from '../components/ui/ModelWarsTable';
 import FailureHeatmap from '../components/ui/FailureHeatmap';
 import MethodologyPanel from '../components/ui/MethodologyPanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { Card, CardContent } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Badge } from '../components/ui/badge';
+import NetworkMesh from '../components/ui/NetworkMesh';
 
 export type RankingTab = 'global' | 'industries' | 'use-cases';
 
@@ -15,12 +13,8 @@ export default function ModelWars() {
   const [activeTab, setActiveTab] = useState<RankingTab>('global');
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-bg-dark selection:bg-accent-indigo/30 overflow-x-hidden">
-      {/* Background Decor */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-accent-indigo/10 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-accent-purple/5 blur-[120px] rounded-full"></div>
-      </div>
+    <div className="pt-32 pb-24 min-h-screen bg-bg-dark selection:bg-accent-indigo/30 overflow-x-hidden relative">
+      <NetworkMesh />
 
       {/* Hero Section */}
       <section className="container py-12 relative">

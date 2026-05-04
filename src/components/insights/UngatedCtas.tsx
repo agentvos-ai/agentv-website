@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Download, ArrowRight, Github, Lock } from 'lucide-react';
+import { Download, ArrowRight, Lock } from 'lucide-react';
+import { GithubIcon as Github } from '../../lib/BrandIcons';
 import React from 'react';
 import { Link } from 'react-router-dom';
 
