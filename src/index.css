@@ -177,9 +177,9 @@
   .premium-gradient-text {
     background: linear-gradient(to bottom, #ffffff 0%, #ffffff 60%, rgba(255, 255, 255, 0.4) 100%);
     -webkit-background-clip: text;
-    background-clip: text;
     -webkit-text-fill-color: transparent;
-    color: transparent;
+    background-clip: text;
+    color: #ffffff; /* Base fallback */
   }
 
   /* Allow highlighted spans inside gradient headers to retain their colors */

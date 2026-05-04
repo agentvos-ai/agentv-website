@@ -21,15 +21,15 @@ const CLIQuickstart = () => {
   };
 
   return (
-    <section id="terminal" className="section-container overflow-hidden">
+    <section id="terminal" className="section-container overflow-hidden pt-32 lg:pt-40 bg-bg-dark">
       <div className="container">
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-24 items-start">
-          <div className="lg:sticky lg:top-32">
-            <div className="version-badge mb-8">Developer Quickstart</div>
-            <h2 className="text-3xl md:text-6xl font-black mb-8 tracking-tighter premium-gradient-text">
-              Get your first <span className="text-accent-neon">Trust Score</span>.
+          <div className="lg:sticky lg:top-32 pt-12 lg:pt-0">
+            <div className="version-badge mb-8 bg-white/5 border-white/10 text-white">Developer Quickstart</div>
+            <h2 className="text-3xl md:text-6xl font-black mb-8 tracking-tighter leading-tight text-white">
+              Get your first <br /> <span className="text-accent-neon">Trust Score</span>.
             </h2>
-            <p className="text-xl text-text-secondary mb-12 leading-relaxed">
+            <p className="text-xl text-white/70 mb-12 leading-relaxed">
               Get your first behavioral trust score in less than 60 seconds. Our zero-touch CLI integrates with your existing CI/CD pipelines.
             </p>
             <div className="space-y-6">
@@ -42,7 +42,7 @@ const CLIQuickstart = () => {
                   <div className="w-8 h-8 rounded-full bg-accent-neon/10 border border-accent-neon/20 flex items-center justify-center text-accent-neon text-xs font-black shrink-0 group-hover:scale-110 transition-transform">
                     {i + 1}
                   </div>
-                  <p className="text-text-secondary text-base font-medium group-hover:text-white transition-colors">{step}</p>
+                  <p className="text-white/80 text-base font-medium group-hover:text-white transition-colors">{step}</p>
                 </div>
               ))}
             </div>
