@@ -62,12 +62,12 @@ const ScenarioRunner = () => {
 
   return (
     <div id="demo-sandbox" className="glass-card bg-bg-card/40 p-0 border-white/5 overflow-hidden scroll-mt-32">
-      <div className="p-8 border-b border-white/5 bg-white/2 flex items-center justify-between">
+      <div className="p-6 md:p-8 border-b border-white/5 bg-white/2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-2.5 h-2.5 rounded-full bg-accent-indigo shadow-[0_0_15px_rgba(99,102,241,0.5)] animate-pulse"></div>
           <h3 className="text-xl font-black tracking-tight premium-gradient-text">Interactive Scenario Runner</h3>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {sectors.map(sector => (
             <button
               key={sector.id}
@@ -88,9 +88,9 @@ const ScenarioRunner = () => {
       <div className="p-6 grid md:grid-cols-2 gap-8 min-h-[300px]">
         {/* Terminal Section */}
         <div className="bg-black/40 rounded-xl p-4 font-mono text-sm border border-white/5 flex flex-col">
-          <div className="mb-4 text-text-muted flex items-center justify-between">
+          <div className="mb-4 text-text-muted flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span>Terminal Trace</span>
-            <span className="text-[10px] uppercase tracking-widest">{selectedSector.id}_audit.log</span>
+            <span className="text-[10px] uppercase tracking-widest break-all">{selectedSector.id}_audit.log</span>
           </div>
           <div className="flex-1 space-y-2 overflow-y-auto max-h-[200px] scrollbar-hide">
             {logs.map((log, i) => (
