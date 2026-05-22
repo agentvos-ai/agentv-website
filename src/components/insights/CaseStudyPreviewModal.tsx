@@ -126,7 +126,7 @@ export const CaseStudyPreviewModal: React.FC<CaseStudyPreviewModalProps> = ({ is
               <div className="pt-12 border-t border-white/5 flex items-center justify-between">
                 <p className="text-sm text-text-muted italic">Ready for the full 8-chapter deep dive?</p>
                 <a 
-                  href="/public/documents/reliability-gap-case-study.pdf" 
+                  href="/documents/reliability-gap-case-study.pdf" 
                   className="btn btn-primary btn-sm py-2.5"
                 >
                   Download Full PDF (8MB)

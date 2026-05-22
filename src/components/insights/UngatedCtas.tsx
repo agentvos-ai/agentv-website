@@ -74,6 +74,51 @@ export const ResourceCard = ({
   format = "PDF",
   href = "#"
 }: { type?: string, title?: string, body?: string, readTime?: string, format?: string, href?: string }) => {
+  const isInternal = href.startsWith('/') && !href.startsWith('/documents/') && !href.includes('.');
+
+  const CardContent = () => (
+    <div className="relative z-10 flex flex-col h-full">
+      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent-neon mb-4">
+        <div className="w-1.5 h-1.5 rounded-full bg-accent-neon shrink-0 animate-pulse" />
+        {type}
+      </div>
+
+      <h3 className="text-lg font-bold text-white mb-3 leading-tight group-hover:text-accent-neon transition-colors">
+        {title}
+      </h3>
+
+      <p className="text-sm text-text-secondary leading-relaxed mb-8">
+        {body}
+      </p>
+
+      <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+        <div className="flex items-center gap-4 font-mono text-[10px] text-text-muted">
+          <span>⏱ {readTime}</span>
+          <span>📄 {format}</span>
+        </div>
+        <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent-neon transition-colors" />
+      </div>
+    </div>
+  );
+
+  const classes = "group relative flex flex-col h-full glass-card";
+
+  if (isInternal) {
+    const MotionLink = motion(Link);
+    return (
+      <MotionLink
+        to={href}
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -4 }}
+        viewport={{ once: true }}
+        className={classes}
+      >
+        <CardContent />
+      </MotionLink>
+    );
+  }
+
   return (
     <motion.a
       href={href}
@@ -81,30 +126,9 @@ export const ResourceCard = ({
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       viewport={{ once: true }}
-      className="group relative flex flex-col h-full glass-card"
+      className={classes}
     >
-      <div className="relative z-10">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent-neon mb-4">
-          <div className="w-1.5 h-1.5 rounded-full bg-accent-neon shrink-0 animate-pulse" />
-          {type}
-        </div>
-
-        <h3 className="text-lg font-bold text-white mb-3 leading-tight group-hover:text-accent-neon transition-colors">
-          {title}
-        </h3>
-
-        <p className="text-sm text-text-secondary leading-relaxed mb-8">
-          {body}
-        </p>
-
-        <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
-          <div className="flex items-center gap-4 font-mono text-[10px] text-text-muted">
-            <span>⏱ {readTime}</span>
-            <span>📄 {format}</span>
-          </div>
-          <ArrowRight className="w-4 h-4 text-text-muted group-hover:text-accent-neon transition-colors" />
-        </div>
-      </div>
+      <CardContent />
     </motion.a>
   );
 };
