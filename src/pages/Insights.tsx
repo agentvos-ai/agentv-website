@@ -7,6 +7,8 @@ import { ResourceCard, ResourceGrid, InlineStrip, AmbientPrompt, FuturePhaseCard
 import { SplitCard, SidebarCTA, GatedModal, ModalTrigger } from '../components/insights/GatedCtas';
 import { ProductionReadinessCalculator, RoiEstimator } from '../components/insights/Calculators';
 import { CaseStudyPreviewModal } from '../components/insights/CaseStudyPreviewModal';
+import { StarterPackPreviewModal } from '../components/insights/StarterPackPreviewModal';
+import { ResearchRoadmapModal } from '../components/insights/ResearchRoadmapModal';
 
 /**
  * Editorial Prose Segment - For narrative flow
@@ -41,6 +43,8 @@ const SectionDivider = ({ label }: { label: string }) => (
 export default function Insights() {
   const [modalOpen, setModalOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [starterPackPreviewOpen, setStarterPackPreviewOpen] = useState(false);
+  const [roadmapOpen, setRoadmapOpen] = useState(false);
 
   // Stagger variants for the container
   const containerVariants = {
@@ -164,7 +168,7 @@ We design 'stress scenarios' - environments where we intentionally degrade conte
 If the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-Drift', and it's the #1 reason why platform teams lose trust in automated evaluation.`}
             />
           </div>
-          <div className="lg:col-span-1 pt-12">
+          <div className="lg:col-span-1 lg:sticky lg:top-24 pt-12 h-fit">
             <SidebarCTA
               tag="Premium Guide"
               title="Luna-Judge Calibration Playbook"
@@ -194,18 +198,28 @@ If the alignment is below 0.85, your rubrics are ambiguous. We call this 'Eval-D
 True reliability is only found in the struggle.`}
             />
           </div>
-          <div className="lg:col-span-1 pt-12">
+          <div className="lg:col-span-1 lg:sticky lg:top-24 pt-12 h-fit">
             <SidebarCTA
               tag="Premium Guide"
               title="Stress-Test Pack"
               sub="Red-teaming rubrics for tool-calling agents and complex multi-turn logic."
+              perks={[
+                "Adversarial mutation scenarios (100+ tests)",
+                "Calibration scripts (Spearman's Rho)",
+                "AES-Forensic-v1.6 Failure Taxonomy"
+              ]}
+              downloadHref="/documents/adversarial-stress-test-pack.zip"
             />
           </div>
         </div>
 
         {/* [ 08 Modal trigger - contextual, near quickstart content ] */}
         <div className="my-16">
-          <ModalTrigger label="Everything a platform team needs to ship eval-gated CI pipelines: scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries." onOpen={() => setModalOpen(true)} />
+          <ModalTrigger 
+            label="Everything a platform team needs to ship eval-gated CI pipelines: scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries." 
+            onOpen={() => setModalOpen(true)} 
+            onPreview={() => setStarterPackPreviewOpen(true)} 
+          />
         </div>
 
         {/* [ 04 Ambient GitHub strip ] - last live CTA */}
@@ -235,6 +249,7 @@ True reliability is only found in the struggle.`}
           <div className="mt-16 text-center">
             <motion.button
               whileHover={{ y: -2 }}
+              onClick={() => setRoadmapOpen(true)}
               className="font-mono text-[9px] uppercase tracking-[0.4em] text-text-muted hover:text-white transition-all flex items-center gap-2 mx-auto"
             >
               View Research Roadmap <ChevronRight className="w-3 h-3" />
@@ -248,6 +263,14 @@ True reliability is only found in the struggle.`}
       <CaseStudyPreviewModal
         isOpen={isPreviewOpen}
         onClose={() => setIsPreviewOpen(false)}
+      />
+      <StarterPackPreviewModal
+        isOpen={starterPackPreviewOpen}
+        onClose={() => setStarterPackPreviewOpen(false)}
+      />
+      <ResearchRoadmapModal
+        isOpen={roadmapOpen}
+        onClose={() => setRoadmapOpen(false)}
       />
     </div>
   );

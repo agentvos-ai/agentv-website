@@ -21,11 +21,13 @@ const ProcessingState = () => (
 const SuccessState = ({ 
   title = "Access granted", 
   sub = "Resource sent to your primary workspace.",
-  downloadHref
+  downloadHref,
+  downloadLabel = "Click here to download PDF"
 }: { 
   title?: string; 
   sub?: string; 
-  downloadHref?: string 
+  downloadHref?: string;
+  downloadLabel?: string;
 }) => (
   <motion.div 
     initial={{ opacity: 0, scale: 0.9, y: 10 }}
@@ -44,9 +46,9 @@ const SuccessState = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
-        className="mt-8 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] font-mono uppercase tracking-[0.2em] text-text-muted hover:text-white hover:bg-white/10 transition-colors"
+        className="mt-8 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] font-mono uppercase tracking-[0.2em] text-accent-green hover:text-white hover:bg-white/10 transition-colors"
       >
-        Click here to download PDF
+        {downloadLabel}
       </motion.a>
     )}
     {!downloadHref && (
@@ -174,7 +176,7 @@ export const SidebarCTA = ({
   const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
 
   return (
-    <div className="sticky top-24 p-8 glass-card overflow-hidden">
+    <div className="relative p-8 glass-card overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent-amber via-accent-cyan to-accent-indigo animate-gradient-x" />
       
       <AnimatePresence mode="wait">
@@ -228,7 +230,8 @@ export const SidebarCTA = ({
 export const ModalTrigger = ({ 
   label = "AES templates, CI workflow YAML, and scenario packs for 5 industries. Everything from the open repo in one download.",
   buttonLabel = "Get the pack",
-  onOpen}: { label?: string; buttonLabel?: string; onOpen?: () => void }) => (
+  onOpen,
+  onPreview}: { label?: string; buttonLabel?: string; onOpen?: () => void; onPreview?: () => void }) => (
   <div className="flex flex-wrap items-center justify-between gap-8 p-8 md:p-12 glass-card bg-slate-900/40">
     <div className="flex-1 min-w-[280px]">
       <div className="text-sm text-text-secondary leading-relaxed">
@@ -246,7 +249,10 @@ export const ModalTrigger = ({
         <Lock className="w-4 h-4" />
         {buttonLabel}
       </motion.button>
-      <button className="text-xs font-bold text-text-muted hover:text-white transition-all">
+      <button 
+        onClick={onPreview}
+        className="text-xs font-bold text-text-muted hover:text-white transition-all"
+      >
         Preview →
       </button>
     </div>
@@ -339,7 +345,12 @@ export const GatedModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                 ) : status === 'processing' ? (
                   <div className="py-24"><ProcessingState /></div>
                 ) : (
-                  <SuccessState title="Access granted" sub="Starter Pack link sent to your workspace endpoint." />
+                  <SuccessState 
+                    title="Access granted" 
+                    sub="The Open Core Starter Pack is ready for installation." 
+                    downloadHref="/documents/open-core-starter-pack.zip"
+                    downloadLabel="Click here to download ZIP"
+                  />
                 )}
               </AnimatePresence>
             </div>
