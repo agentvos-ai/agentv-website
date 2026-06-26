@@ -704,7 +704,7 @@ export default function Docs() {
                 <h4 className="text-sm font-black mb-3 tracking-tight">Technical Support</h4>
                 <p className="text-[10px] text-text-muted leading-relaxed mb-6">Need help with custom shims or enterprise deployment?</p>
                 <a
-                  href="mailto:agentV@agentVOS.ai"
+                  href="mailto:agentVOS@agentVOS.ai"
                   className={`inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-${currentPersona.color} hover:gap-3 transition-all`}
                 >
                   Contact Support <ChevronRight className="w-3 h-3" />

@@ -104,7 +104,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-widest text-text-muted mb-1 italic">Email</div>
-                  <div className="text-lg font-bold break-all">agentV@agentVOS.ai</div>
+                  <div className="text-lg font-bold break-all">agentVOS@agentVOS.ai</div>
                 </div>
               </div>
 

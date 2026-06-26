@@ -246,7 +246,7 @@ export default function Careers() {
 
           <div className="mt-20 p-12 rounded-3xl border border-dashed border-white/10 text-center">
             <h3 className="text-xl font-bold mb-4">Don't see a role that fits?</h3>
-            <p className="text-text-secondary mb-8">We are always looking for exceptional talent. Send us a note at agentV@agentVOS.ai</p>
+            <p className="text-text-secondary mb-8">We are always looking for exceptional talent. Send us a note at agentVOS@agentVOS.ai</p>
             <Link to="/contact" className="btn btn-secondary px-8 py-3 text-sm">
               General Application
             </Link>
