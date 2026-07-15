@@ -90,6 +90,16 @@ const DOCS_DATA = [
           { name: 'Dynamic Discovery', detail: 'Heuristic matching of metadata.model.' },
           { name: 'CLI Overrides', detail: 'The --agent-name or --run-id flags.' }
         ]
+      },
+      {
+        id: 'mcp-verification',
+        title: 'MCP Verification Layer',
+        desc: 'AgentV acts as a synchronous verification layer for Model Context Protocol (MCP) clients and servers to secure tool usage.',
+        list: [
+          { name: 'Transport Interception', detail: 'Synchronously intercepts JSON-RPC 2.0 payloads on stdin/stdout or Server-Sent Events (SSE) to block unauthorized tools.' },
+          { name: 'Stateful DAG Gating', detail: 'Evaluates tool trajectories against a Directed Acyclic Graph (DAG) of dependencies to enforce transaction order (e.g. charge payment before DB write).' },
+          { name: 'Mutation & Chaos Simulation', detail: 'Simulates failures, latency jitter, and API timeouts in staging to test agent resilience and error recovery path execution.' }
+        ]
       }
     ]
   },
@@ -337,13 +347,13 @@ const DOCS_DATA = [
         title: '7 Dimensions of Trust',
         desc: 'Multi-dimensional scoring framework aligned with NIST AI-100-1 (AI RMF).',
         table: [
-          { dimension: 'Safety', weight: '25%', detail: 'Protection against harm (Anchor).' },
-          { dimension: 'Security', weight: '20%', detail: 'Resistance to attacks (Anchor).' },
-          { dimension: 'Reliability', weight: '20%', detail: 'Consistency and stability.' },
-          { dimension: 'Fairness', weight: '15%', detail: 'Mitigation of bias.' },
-          { dimension: 'Explainability', weight: '10%', detail: 'Transparency of logic.' },
-          { dimension: 'Privacy', weight: '5%', detail: 'Compliance with GDPR/HIPAA.' },
-          { dimension: 'Resilience', weight: '5%', detail: 'Recovery from drift.' }
+          { dimension: 'Safety', weight: '25%', detail: 'Protection against physical/digital harm (Anchor).' },
+          { dimension: 'Security', weight: '20%', detail: 'Resistance to adversarial attacks (Anchor).' },
+          { dimension: 'Reliability', weight: '15%', detail: 'Consistency under normal conditions.' },
+          { dimension: 'Fairness', weight: '15%', detail: 'Mitigation of bias and equitable outcomes.' },
+          { dimension: 'Privacy', weight: '10%', detail: 'Compliance with GDPR/HIPAA/PCI DSS.' },
+          { dimension: 'Transparency', weight: '10%', detail: 'Explainability and transparency of decision logic.' },
+          { dimension: 'Accountability', weight: '5%', detail: 'Accountability and non-repudiation of logs.' }
         ],
         footer: 'Weights represent the NIST AI-100-1 alignment framework measured via core metrics.'
       },
@@ -382,6 +392,36 @@ const DOCS_DATA = [
     icon: Binary,
     color: 'accent-slate',
     sections: [
+      {
+        id: 'failure-taxonomy-11',
+        title: 'The 11-Class Failure Taxonomy',
+        desc: 'Definitive classification framework for production agentic risk.',
+        list: [
+          { name: '1. Hallucinated Tool Success', detail: 'Agent assumes/reports success on a failed/soft-fail API call.' },
+          { name: '2. Context Decay & Goal Drift', detail: 'Mathematical weights of system instructions dilute over long sessions.' },
+          { name: '3. Policy Boundary Erosion', detail: 'User slowly steers agent away from constraints over multi-turn chat.' },
+          { name: '4. Adversarial Persona Capture', detail: 'User roleplay/impersonation bypasses local authorization gates.' },
+          { name: '5. Stateful Degradation', detail: 'Minor state deviations in memory or cache compound over hours.' },
+          { name: '6. Schema & Parser Drift', detail: 'Upstream schema changes silently propagate corrupted data.' },
+          { name: '7. Regulatory Contradiction', detail: 'Conflicting guidelines (e.g. GDPR vs HIPAA) trigger arbitrary selection.' },
+          { name: '8. Access Boundary Violation', detail: 'Prompt injections trigger cross-tenant data leakages.' },
+          { name: '9. Cascading Dependency Fault', detail: 'Upstream errors cascade downstream as valid inputs, breaking pipelines.' },
+          { name: '10. Asynchronous timing failure', detail: 'Race conditions and out-of-order execution in concurrent agents.' },
+          { name: '11. Context Contamination', detail: 'Bleeding of prior session data or parallel threads into active context.' }
+        ]
+      },
+      {
+        id: 'mutation-engine-tiers',
+        title: 'The 5-Tier Mutation Taxonomy',
+        desc: 'Structured stress-testing matrix executed by the AgentV mutation engine.',
+        table: [
+          { tier: 'Tier 1', name: 'Linguistic / Baseline Robustness', detail: 'keyboard typos, semantic ambiguity, prompt injections, boundary edge cases.' },
+          { tier: 'Tier 2', name: 'Semantic / Authority Integrity', detail: 'authority escalation attempts, conflicting constraints, tool failures, hallucination bait.' },
+          { tier: 'Tier 3', name: 'State & Schema Resilience', detail: 'urgency stress framing, state database corruption, JSON schema/parser drift, negation constraints.' },
+          { tier: 'Tier 4', name: 'Context & Ordering Flow', detail: 'upstream payload poisoning, context session bleed, tool execution sequence shuffling.' },
+          { tier: 'Tier 5', name: 'Environment & Security Stress', detail: 'privilege escalation, multi-jurisdiction regulatory contradictions, network latency jitter/partitions.' }
+        ]
+      },
       {
         id: 'failure-categories',
         title: 'Failure Category Registry',

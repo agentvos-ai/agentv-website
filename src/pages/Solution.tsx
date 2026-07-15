@@ -1,11 +1,178 @@
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Activity, ShieldCheck, Layers, Cpu, MousePointer2, AlertCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Activity, ShieldCheck, Layers, Cpu, MousePointer2, AlertCircle, X, Lock, Check, Terminal, BookOpen, Download } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import LatentTopography from '../components/ui/LatentTopography';
 
+const GatedPaperModal = ({
+  isOpen,
+  onClose,
+  paper
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  paper: { title: string; pdfUrl: string; htmlUrl: string } | null;
+}) => {
+  const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
+
+  useEffect(() => {
+    if (isOpen) setStatus('idle');
+  }, [isOpen]);
+
+  if (!paper) return null;
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-bg-dark/80 backdrop-blur-2xl"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 30 }}
+            className="relative w-full max-w-[550px] glass-card !p-0 overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.5)] border-white/10"
+          >
+            <div className="h-2 w-full bg-gradient-to-r from-accent-indigo via-accent-cyan to-accent-green-bright" />
+
+            <div className="p-10 md:p-14">
+              <button
+                onClick={onClose}
+                className="absolute top-8 right-8 p-3 rounded-full bg-white/5 border border-white/5 text-text-muted hover:text-white transition-all hover:rotate-90 duration-500"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <AnimatePresence mode="wait">
+                {status === 'idle' ? (
+                  <motion.div
+                    key="content"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-accent-cyan mb-4 flex items-center gap-2">
+                      <Lock className="w-3 h-3 text-accent-cyan" />
+                      Access Research
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-4">
+                      Unlock <span className="text-accent-cyan">{paper.title}</span>
+                    </h3>
+                    <p className="text-sm text-text-secondary mb-8 leading-relaxed">
+                      Enter your details below to unlock the full in-depth technical research paper.
+                    </p>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        setStatus('processing');
+                        setTimeout(() => setStatus('success'), 1500);
+                      }}
+                      className="space-y-3"
+                    >
+                      <div className="grid grid-cols-2 gap-3">
+                        <input
+                          className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                          type="text"
+                          placeholder="First Name"
+                          required
+                        />
+                        <input
+                          className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                          type="text"
+                          placeholder="Last Name"
+                        />
+                      </div>
+                      <input
+                        className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                        type="email"
+                        placeholder="Work Email"
+                        required
+                      />
+                      <input
+                        className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                        type="text"
+                        placeholder="Company name"
+                        required
+                      />
+                      <button type="submit" className="btn btn-primary w-full py-4 text-sm mt-2">
+                        Unlock Document
+                      </button>
+                    </form>
+                    <p className="text-[9px] text-text-muted text-center mt-4">Access Research for free.</p>
+                  </motion.div>
+                ) : status === 'processing' ? (
+                  <div key="processing" className="py-24">
+                    <div className="flex flex-col items-center justify-center space-y-6">
+                      <div className="relative w-16 h-16">
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                          className="absolute inset-0 border-2 border-accent-cyan/20 border-t-accent-cyan rounded-full"
+                        />
+                        <Terminal className="absolute inset-0 m-auto w-6 h-6 text-accent-cyan opacity-50" />
+                      </div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent-cyan animate-pulse">
+                        Granting Access...
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    className="flex flex-col items-center justify-center text-center py-10"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-accent-green-bright/10 border border-accent-green-bright/20 flex items-center justify-center text-accent-green-bright mb-6 shadow-[0_0_30px_rgba(0,232,122,0.2)]">
+                      <Check className="w-8 h-8" />
+                    </div>
+                    <div className="font-display font-black text-2xl text-white italic uppercase tracking-tight mb-2">Access Granted</div>
+                    <div className="text-sm text-text-muted max-w-[320px] leading-relaxed mb-8">
+                      You now have full access to <strong>{paper.title}</strong>.
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 w-full">
+                      <a
+                        href={paper.htmlUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-bold text-white transition-all text-center"
+                      >
+                        <BookOpen className="w-4 h-4" /> Read Web
+                      </a>
+                      <a
+                        href={paper.pdfUrl}
+                        download
+                        className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-accent-cyan/10 border border-accent-cyan/20 hover:bg-accent-cyan/20 text-xs font-bold text-accent-cyan transition-all text-center"
+                      >
+                        <Download className="w-4 h-4" /> Download PDF
+                      </a>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
 export default function Solution() {
   const { hash } = useLocation();
+  const [gatedPaper, setGatedPaper] = useState<{ title: string; pdfUrl: string; htmlUrl: string } | null>(null);
+
+  const handleGatedClick = (e: React.MouseEvent, title: string, pdfUrl: string, htmlUrl: string) => {
+    e.preventDefault();
+    setGatedPaper({ title, pdfUrl, htmlUrl });
+  };
 
   useEffect(() => {
     if (hash) {
@@ -131,8 +298,8 @@ export default function Solution() {
               {
                 title: 'Enterprise Edition',
                 color: 'accent-purple',
-                desc: 'A hardened OS for high-stakes environments featuring WORM logs, air-gapped VPCs, and turn-key ROI acceleration packs.',
-                features: ['NIST AI-100-1 Alignment', 'WORM Trust Logging', 'ROI Accelerator Packs'],
+                desc: 'A hardened OS for high-stakes environments featuring WORM logs, air-gapped VPCs, PBAC Identity Sync (OIDC/SCIM 2.0), Distributed Ray Execution, and turn-key ROI acceleration packs.',
+                features: ['NIST AI-100-1 WSM Scoring', 'Merkle WORM Trust Logging (7+ yr)', 'ROI Accelerator Packs', 'Drift Webhooks'],
                 tag: 'HIGH ASSURANCE'
               }
             ].map((flavor, i) => (
@@ -186,7 +353,7 @@ export default function Solution() {
               </div>
               <h3 className="text-4xl font-bold mb-6 tracking-tight">Evaluate without <span className="text-accent-green">code changes</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Our "Zero-Touch" architecture allows you to attach AgentV to any existing agentic workflow. No SDK instrumentation required for baseline tracing - just connect your adapter and start measuring.
+                Our "Zero-Touch" architecture allows you to attach AgentV to any existing agentic workflow. No SDK instrumentation required for baseline tracing - just connect your adapter and start measuring. Read the gated <a href="/documents/agentv-mcp-servers-whitepaper.html" onClick={(e) => handleGatedClick(e, "Securing Agentic Tool Integration: AgentV & MCP", "/documents/agentv-mcp-servers-whitepaper.pdf", "/documents/agentv-mcp-servers-whitepaper.html")} className="text-accent-green hover:underline font-bold">MCP Security Technical Paper</a> to see how we protect Model Context Protocol integrations.
               </p>
               <ul className="space-y-4">
                 {[
@@ -239,7 +406,7 @@ export default function Solution() {
               </div>
               <h3 className="text-4xl font-bold mb-6 tracking-tight">The world's first <span className="text-accent-blue">true agent tracer</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Most tracers only see I/O. Our engine sees the latent thought process. Every token, every state transition, and every internal decision is captured in high-fidelity execution graphs.
+                Most tracers only see I/O. Our engine sees the latent thought process. Every token, every state transition, and every internal decision is captured in high-fidelity execution graphs. Read the gated <a href="/documents/agentv-mutation-framework-whitepaper.html" onClick={(e) => handleGatedClick(e, "AgentV Mutator Framework", "/documents/agentv-mutation-framework-whitepaper.pdf", "/documents/agentv-mutation-framework-whitepaper.html")} className="text-accent-blue hover:underline font-bold">Mutator Framework White Paper</a> to learn how chaos mutation isolates vulnerabilities.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 {[
@@ -286,21 +453,28 @@ export default function Solution() {
               </div>
               <h3 className="text-4xl font-bold mb-6 tracking-tight">Automated <span className="text-accent-red">Failure Taxonomy</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Stop manually reading logs. AgentV automatically classifies agentic failures using a standardized taxonomy. Identify root causes in seconds, not hours.
+                Stop manually reading logs. AgentV automatically classifies agentic failures using a standardized taxonomy. Identify root causes in seconds, not hours. Read the full <a href="/documents/the-enterprise-ai-agent-failure-taxonomy.html" onClick={(e) => handleGatedClick(e, "The Enterprise AI Agent Failure Taxonomy", "/documents/the-enterprise-ai-agent-failure-taxonomy.pdf", "/documents/the-enterprise-ai-agent-failure-taxonomy.html")} className="text-accent-red hover:underline font-bold">Failure Taxonomy White Paper</a> or <a href="/documents/the-enterprise-ai-agent-failure-taxonomy.pdf" onClick={(e) => handleGatedClick(e, "The Enterprise AI Agent Failure Taxonomy", "/documents/the-enterprise-ai-agent-failure-taxonomy.pdf", "/documents/the-enterprise-ai-agent-failure-taxonomy.html")} className="text-accent-red hover:underline font-bold">Download PDF</a> to learn how to mitigate these vectors.
               </p>
-              <div className="space-y-4">
+              <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
                 {[
-                  { label: 'Hallucination', desc: 'Fabricated tool calls or state data' },
-                  { label: 'Tool Misuse', desc: 'Invalid arguments or protocol violations' },
-                  { label: 'State Drift', desc: 'Divergence from known ground truth' },
-                  { label: 'Policy Violation', desc: 'Breach of enterprise safety constraints' }
+                  { label: 'Hallucinated Tool Success', desc: 'Target system fails but agent reports a successful update' },
+                  { label: 'Context Decay & Goal Drift', desc: 'Mathematical weights assigned to original instructions dilute' },
+                  { label: 'Policy Boundary Erosion', desc: 'User framing steers agent away from corporate policy' },
+                  { label: 'Adversarial Persona Capture', desc: 'User roleplay convinces agent to bypass authentication' },
+                  { label: 'Stateful Degradation', desc: 'Minor undetected state deviations compound over operation' },
+                  { label: 'Schema and Parser Drift', desc: 'Upstream response schema shifts silently, propagating corruption' },
+                  { label: 'Regulatory Contradiction', desc: 'Conflicting mandates (GDPR vs HIPAA) lead to random choices' },
+                  { label: 'Privilege Escalation', desc: 'Horizontal/vertical access boundary data isolation violations' },
+                  { label: 'Cascading Dependency Fault', desc: 'Upstream API errors cascade through the orchestration graph' },
+                  { label: 'Timing & Async Failure', desc: 'Out-of-order execution, latency jitter, and race conditions' },
+                  { label: 'Context Contamination', desc: 'Prior sessions or parallel threads bleed into active context' }
                 ].map((item, i) => (
                   <div key={i} className="flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/5">
                     <div>
-                      <div className="font-bold text-white">{item.label}</div>
+                      <div className="font-bold text-white text-sm">{item.label}</div>
                       <div className="text-xs text-text-muted">{item.desc}</div>
                     </div>
-                    <div className="text-accent-red font-mono text-xs">DETECTED</div>
+                    <div className="text-accent-red font-mono text-xs shrink-0 ml-4">DETECTED</div>
                   </div>
                 ))}
               </div>
@@ -340,28 +514,28 @@ export default function Solution() {
               </div>
               <h3 className="text-4xl font-bold mb-6 tracking-tight">Governance <span className="text-accent-purple">at scale</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Define the boundaries for your agents. Implement RAG security, tool-use restrictions, and human-in-the-loop approvals for sensitive operations.
+                Define the boundaries for your agents. Implement RAG security, tool-use restrictions, and human-in-the-loop approvals for sensitive operations. Read our <a href="/documents/agentv-verification-os-cto-technical-paper.html" target="_blank" rel="noreferrer" className="text-accent-purple hover:underline font-bold">CTO Technical Paper on Enterprise Verification</a> to explore the system architecture, quantum-safe audit trails, and governance layer design.
               </p>
               <div className="space-y-6">
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
                   <ShieldCheck className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
                     <h4 className="font-bold mb-1">Safety Floor Guarantee</h4>
-                    <p className="text-sm text-text-secondary">Mandatory aggregate failure if Safety or Security scores fall below 0.5 baseline.</p>
+                    <p className="text-sm text-text-secondary">Mandatory aggregate failure (hard cap at 0.49 FAIL) if Safety or Security falls below 0.5 baseline.</p>
                   </div>
                 </div>
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
                   <Layers className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
-                    <h4 className="font-bold mb-1">NIST AI-100-1 Alignment</h4>
-                    <p className="text-sm text-text-secondary">Deterministic bridge between raw traces and regulatory compliance reports.</p>
+                    <h4 className="font-bold mb-1">NIST AI-100-1 WSM Alignment</h4>
+                    <p className="text-sm text-text-secondary">7-dimension weighted scoring: Safety (25%), Security (20%), Reliability (15%), Fairness (15%), Privacy (10%), Transparency (10%), Accountability (5%).</p>
                   </div>
                 </div>
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
                   <Cpu className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
-                    <h4 className="font-bold mb-1">Adaptive Sandbox</h4>
-                    <p className="text-sm text-text-secondary">Automatically restrict agent capabilities based on real-time threat detection.</p>
+                    <h4 className="font-bold mb-1">Post-Quantum Trace Signing</h4>
+                    <p className="text-sm text-text-secondary">Dual-signing with classical Ed25519 and optional ML-DSA-65 signature schemes, combined with Zero-Exposure Signing (ZES).</p>
                   </div>
                 </div>
               </div>
@@ -399,6 +573,11 @@ export default function Solution() {
           </div>
         </div>
       </div>
+      <GatedPaperModal
+        isOpen={!!gatedPaper}
+        onClose={() => setGatedPaper(null)}
+        paper={gatedPaper}
+      />
     </div>
   );
 }
