@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Check, Zap, Lock, ShieldAlert, Award } from 'lucide-react';
+import { X, Check, Zap, Lock, Award } from 'lucide-react';
 
 interface ResearchRoadmapModalProps {
   isOpen: boolean;
@@ -26,32 +26,33 @@ export const ResearchRoadmapModal: React.FC<ResearchRoadmapModalProps> = ({ isOp
     },
     {
       number: "PHASE II",
-      status: "Active",
+      status: "Completed",
       date: "Q2 2026",
-      title: "Judge Alignment & Calibration Math",
-      desc: "Measuring and optimizing the agreement between automated LLM judges and human domain experts.",
-      icon: <Zap className="w-4 h-4 text-accent-amber animate-pulse" />,
-      colorClass: "border-accent-amber bg-accent-amber/5 text-accent-amber",
-      glowClass: "bg-accent-amber/10",
+      title: "Verification Core & Methodology Papers",
+      desc: "Standardizing the agent evaluation layers and publishing foundational findings on failure classes, tool-calling security boundaries, and chaos engineering.",
+      icon: <Check className="w-4 h-4 text-accent-green" />,
+      colorClass: "border-accent-green bg-accent-green/5 text-accent-green",
+      glowClass: "bg-accent-green/10",
       bullets: [
-        { label: "Publication", val: "Luna-Judge Calibration Playbook: mapping Spearman's Rho correlation across Finance, Healthcare, and Legal" },
-        { label: "IRR Research", val: "Inter-Rater Reliability metrics in triple-judge consensus councils using the IJA Protocol" },
-        { label: "Release", val: "Open Core Starter Pack scenario validation suite and CI/CD gate automation templates" }
+        { label: "Taxonomy", val: "The Enterprise AI Agent Failure Taxonomy: identifying and cataloging the 11 classes of silent production failures." },
+        { label: "Chaos Eng", val: "AgentV Mutator Framework: mechanics of adversarial prompt mutations and taxonomy to stress-test workflows." },
+        { label: "MCP Security", val: "Securing Agentic Tool Integration: reference architecture and responsibility boundaries for Model Context Protocol agents." },
+        { label: "CTO Primer", val: "AgentV: Verification Infrastructure for Enterprise AI: blueprint for quantum-safe logging, OIDC identities, and distributed execution." }
       ]
     },
     {
       number: "PHASE III",
-      status: "Upcoming",
+      status: "Active",
       date: "Q3 2026",
-      title: "Adversarial Threat Vectors & Red-Teaming",
-      desc: "Analyzing agent security boundaries and system parameter vulnerability under adversarial pressure.",
-      icon: <ShieldAlert className="w-4 h-4 text-accent-cyan" />,
-      colorClass: "border-accent-cyan bg-accent-cyan/5 text-accent-cyan",
-      glowClass: "bg-accent-cyan/10",
+      title: "Adversarial Threat Vectors & Real-Time Evals",
+      desc: "Analyzing agent safety margins under real-time adversarial drift and automating mitigation loops.",
+      icon: <Zap className="w-4 h-4 text-accent-amber animate-pulse" />,
+      colorClass: "border-accent-amber bg-accent-amber/5 text-accent-amber",
+      glowClass: "bg-accent-amber/10",
       bullets: [
-        { label: "Threat Report", val: "The Invisible Failures Your Agents Are Making Right Now (adversarial prompt mutations and PII leakage)" },
-        { label: "Benchmark Suite", val: "100 Ethical Guardrails benchmark library (evaluation of 50 models against insider trading and jailbreaks)" },
-        { label: "Registry", val: "Adversarial Prompt Mutation Taxonomy cataloging context manipulation vulnerabilities" }
+        { label: "Telemetry", val: "Silent State Divergence: quantifying context drift and compounding errors in long-running agent loops." },
+        { label: "Benchmark", val: "Adversarial Persona capture evaluations comparing 50+ models against jailbreaks and prompt injections." },
+        { label: "Shielding", val: "Zero-Exposure Signing (ZES) for cryptographically validating agent telemetry chains at runtime." }
       ]
     },
     {
@@ -64,9 +65,9 @@ export const ResearchRoadmapModal: React.FC<ResearchRoadmapModalProps> = ({ isOp
       colorClass: "border-white/10 bg-white/5 text-text-muted",
       glowClass: "bg-white/5",
       bullets: [
-        { label: "Report", val: "Model Wars 2026 Benchmark Report: 50,000+ runs across standard industry task suites" },
-        { label: "Theory Paper", val: "The Safety Floor Theory: scientific framework validating the 0.50 threshold cap on regulatory audits" },
-        { label: "VC Protocol", val: "Cryptographic Verification Certificates (VC v3.0) verification and signed proof studies" }
+        { label: "Report", val: "Model Wars 2026 Benchmark Report: 50,000+ runs across standard industry task suites." },
+        { label: "Theory Paper", val: "The Safety Floor Theory: scientific framework validating the 0.50 threshold cap on regulatory audits." },
+        { label: "VC Protocol", val: "Cryptographic Verification Certificates verification and signed proof studies." }
       ]
     }
   ];
@@ -76,14 +77,14 @@ export const ResearchRoadmapModal: React.FC<ResearchRoadmapModalProps> = ({ isOp
       {isOpen && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
           {/* Backdrop blur */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
             className="absolute inset-0 bg-bg-dark/85 backdrop-blur-2xl"
           />
-          
+
           {/* Modal Container */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 30 }}
@@ -102,7 +103,7 @@ export const ResearchRoadmapModal: React.FC<ResearchRoadmapModalProps> = ({ isOp
                   <p className="font-mono text-[9px] uppercase tracking-widest text-text-muted mt-0.5">AgentV Core Lab • Temporal Baseline 2026</p>
                 </div>
               </div>
-              <button 
+              <button
                 onClick={onClose}
                 className="p-3 rounded-full hover:bg-white/5 text-text-muted hover:text-white transition-all hover:rotate-90 duration-500"
               >
@@ -137,9 +138,8 @@ export const ResearchRoadmapModal: React.FC<ResearchRoadmapModalProps> = ({ isOp
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="font-mono text-[9px] uppercase tracking-widest font-black text-accent-indigo">{phase.number}</span>
                         <span className="w-1 h-1 rounded-full bg-white/20" />
-                        <span className={`font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded border border-white/5 bg-white/5 ${
-                          phase.status === 'Completed' ? 'text-accent-green' : phase.status === 'Active' ? 'text-accent-amber' : 'text-text-muted'
-                        }`}>
+                        <span className={`font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded border border-white/5 bg-white/5 ${phase.status === 'Completed' ? 'text-accent-green' : phase.status === 'Active' ? 'text-accent-amber' : 'text-text-muted'
+                          }`}>
                           {phase.status}
                         </span>
                         <span className="w-1 h-1 rounded-full bg-white/20" />
@@ -150,7 +150,7 @@ export const ResearchRoadmapModal: React.FC<ResearchRoadmapModalProps> = ({ isOp
                       <h4 className="text-xl md:text-2xl font-bold text-white group-hover:text-accent-indigo transition-colors duration-300">
                         {phase.title}
                       </h4>
-                      
+
                       <p className="text-sm text-text-muted leading-relaxed max-w-2xl">
                         {phase.desc}
                       </p>
