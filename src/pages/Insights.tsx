@@ -395,7 +395,7 @@ export default function Insights() {
         </div>
 
         {/* [ 02 Resource cards - full width, 2-up grid ] */}
-        <SectionDivider label="Technical Briefs & Guides" />
+        <SectionDivider label="Business Assessments & Technical Briefs" />
         <ResourceGrid>
           <ResourceCard
             type="Case Study"
