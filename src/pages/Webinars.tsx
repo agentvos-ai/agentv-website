@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Clock, Video, Users, ChevronRight, Play, CheckCircle2, X, Sparkles } from 'lucide-react';
 import PremiumBackground from '../components/ui/PremiumBackground';
 
-const upcomingWebinars = [
+const latestWebinars = [
   {
     id: 1,
     title: "Scaling Agent Reliability for Enterprise",
@@ -64,7 +64,7 @@ export default function Webinars() {
 
       <div className="container relative z-10">
         {/* Hero Section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -82,17 +82,17 @@ export default function Webinars() {
           </p>
         </motion.div>
 
-        {/* Featured Upcoming Webinar */}
+        {/* Featured Latest Webinar */}
         <section className="mb-32">
           <div className="flex items-center justify-between mb-12">
             <h2 className="text-2xl font-bold tracking-tight flex items-center gap-3">
               <Calendar className="w-6 h-6 text-accent-indigo" />
-              Upcoming Webinar
+              Latest Webinar
             </h2>
           </div>
 
-          {upcomingWebinars.map(webinar => (
-            <motion.div 
+          {latestWebinars.map(webinar => (
+            <motion.div
               key={webinar.id}
               initial={{ opacity: 0, scale: 0.98 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -110,7 +110,7 @@ export default function Webinars() {
                   </div>
                   <h3 className="text-4xl md:text-6xl font-black tracking-tighter leading-tight italic uppercase">{webinar.title}</h3>
                   <p className="text-lg text-text-secondary leading-relaxed opacity-80">{webinar.description}</p>
-                  
+
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-xl bg-accent-indigo/10 flex items-center justify-center">
@@ -141,7 +141,7 @@ export default function Webinars() {
                     </div>
                   </div>
 
-                  <button 
+                  <button
                     onClick={() => setIsRegistering(true)}
                     className="btn btn-primary w-full sm:w-auto mt-4"
                   >
@@ -151,15 +151,15 @@ export default function Webinars() {
 
                 <div className="relative group cursor-pointer hidden lg:block">
                   <div className="aspect-video rounded-3xl overflow-hidden glass border-white/10 relative">
-                    <img 
-                      src="https://images.unsplash.com/photo-1591115711422-2438f4659ee7?auto=format&fit=crop&q=80&w=2832" 
-                      alt="Webinar Preview" 
+                    <img
+                      src="https://images.unsplash.com/photo-1591115711422-2438f4659ee7?auto=format&fit=crop&q=80&w=2832"
+                      alt="Webinar Preview"
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-40 group-hover:opacity-60"
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
-                       <div className="w-20 h-20 rounded-full bg-accent-indigo/20 backdrop-blur-xl border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                         <Play className="w-8 h-8 text-white fill-white" />
-                       </div>
+                      <div className="w-20 h-20 rounded-full bg-accent-indigo/20 backdrop-blur-xl border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                        <Play className="w-8 h-8 text-white fill-white" />
+                      </div>
                     </div>
                   </div>
                   {/* Decorative Elements */}
@@ -171,12 +171,12 @@ export default function Webinars() {
           ))}
         </section>
 
-        {/* On-Demand Library */}
+        {/* Past Webinars */}
         <section>
           <div className="flex items-center justify-between mb-12">
             <h2 className="text-2xl font-bold tracking-tight flex items-center gap-3">
               <Video className="w-6 h-6 text-accent-green" />
-              On-Demand Library
+              Past Webinars
             </h2>
             <button className="text-sm font-mono text-text-muted hover:text-white transition-colors flex items-center gap-2">
               View All <ChevronRight className="w-4 h-4" />
@@ -185,7 +185,7 @@ export default function Webinars() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {pastWebinars.map((webinar, i) => (
-              <motion.div 
+              <motion.div
                 key={webinar.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -194,9 +194,9 @@ export default function Webinars() {
                 className="group cursor-pointer"
               >
                 <div className="aspect-video rounded-3xl overflow-hidden glass border-white/5 mb-6 relative group-hover:border-white/20 transition-colors">
-                  <img 
-                    src={webinar.thumbnail} 
-                    alt={webinar.title} 
+                  <img
+                    src={webinar.thumbnail}
+                    alt={webinar.title}
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 opacity-30 group-hover:opacity-60"
                   />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
@@ -225,20 +225,20 @@ export default function Webinars() {
       <AnimatePresence>
         {isRegistering && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center px-4">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsRegistering(false)}
               className="absolute inset-0 bg-bg-dark/80 backdrop-blur-md"
             />
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               className="relative w-full max-w-lg glass-card p-10 border-white/10 bg-slate-900"
             >
-              <button 
+              <button
                 onClick={() => setIsRegistering(false)}
                 className="absolute top-6 right-6 text-text-muted hover:text-white transition-colors"
               >
@@ -258,9 +258,9 @@ export default function Webinars() {
                   <form onSubmit={handleRegister} className="space-y-6">
                     <div className="space-y-2">
                       <label className="text-xs uppercase tracking-[0.2em] font-bold text-white/60 ml-1">Work Email</label>
-                      <input 
+                      <input
                         required
-                        type="email" 
+                        type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="n.khan@enterprise.ai"
@@ -271,7 +271,7 @@ export default function Webinars() {
                       Register Now
                     </button>
                     <p className="text-[10px] text-center text-text-muted leading-relaxed">
-                      By registering, you agree to receive technical updates from AgentV. <br />You can unsubscribe at any time.
+                      By registering, you agree to receive updates from AgentV. <br />You can unsubscribe at any time.
                     </p>
                   </form>
                 </>
