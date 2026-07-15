@@ -198,7 +198,7 @@ const GatedPaperModal = ({
                         Unlock Document
                       </button>
                     </form>
-                    <p className="text-[9px] text-text-muted text-center mt-4">Access Research for free.</p>
+                    <p className="text-[9px] text-text-muted text-center mt-4">By unlocking, you agree to receive updates from AgentV. You can unsubscribe at any time.</p>
                   </motion.div>
                 ) : status === 'processing' ? (
                   <div key="processing" className="py-24">
@@ -367,7 +367,7 @@ export default function Insights() {
         >
           <div className="inline-flex items-center gap-3 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl mb-6">
             <Sparkles className="w-4 h-4 text-accent-amber animate-pulse" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/80">Intelligence Hub v2.0</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/80">Intelligence Hub</span>
           </div>
           <h1 className="font-display font-black text-5xl md:text-7xl text-white italic tracking-tighter leading-[0.95] mb-8">
             Scaling <span className="premium-gradient-text">Reliability</span> <br />

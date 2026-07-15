@@ -105,7 +105,7 @@ const GatedPaperModal = ({
                         Unlock Document
                       </button>
                     </form>
-                    <p className="text-[9px] text-text-muted text-center mt-4">Access Research for free.</p>
+                    <p className="text-[9px] text-text-muted text-center mt-4">By unlocking, you agree to receive updates from AgentV. You can unsubscribe at any time.</p>
                   </motion.div>
                 ) : status === 'processing' ? (
                   <div key="processing" className="py-24">
