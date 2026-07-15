@@ -126,11 +126,10 @@ const SchemaExplorer = () => {
                 {field.key}
               </span>
               <div className="flex items-center gap-3">
-                <span className={`font-mono text-[8px] uppercase px-2 py-0.5 rounded-full border ${
-                  field.type === 'obj' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
+                <span className={`font-mono text-[8px] uppercase px-2 py-0.5 rounded-full border ${field.type === 'obj' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
                   field.type === 'arr' ? 'bg-violet-500/10 text-violet-400 border-violet-500/20' :
-                  'bg-sky-500/10 text-sky-400 border-sky-500/20'
-                }`}>
+                    'bg-sky-500/10 text-sky-400 border-sky-500/20'
+                  }`}>
                   {field.type}
                 </span>
                 {field.req && <div className="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]" />}
@@ -767,7 +766,7 @@ workflow:
           <div className="text-center hidden md:block">
             <div className="font-mono text-[9px] uppercase tracking-[0.5em] text-text-muted mb-4 italic">AgentV Industrial Baseline</div>
             <div className="flex gap-4">
-              {['v1.6.0', 'AES v1.4.0', 'MAY 2026'].map(tag => (
+              {['v1.6.0', 'AES v1.4.0', 'July 2026'].map(tag => (
                 <span key={tag} className="px-3 py-1 rounded-full border border-white/5 bg-white/5 font-mono text-[9px] text-text-muted">{tag}</span>
               ))}
             </div>

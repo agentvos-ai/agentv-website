@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Sparkles, ChevronRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, ChevronRight, BookOpen, Download, X, Lock, Check, Terminal } from 'lucide-react';
 
 // Components
 import { ResourceCard, ResourceGrid, InlineStrip, AmbientPrompt, FuturePhaseCard } from '../components/insights/UngatedCtas';
@@ -40,11 +40,308 @@ const SectionDivider = ({ label }: { label: string }) => (
   </div>
 );
 
+const researchPapers = [
+  {
+    category: "Core Strategic White Paper",
+    title: "The Verification Crisis Blocking Enterprise-Scale AI Adoption",
+    body: "An analysis of the sandbox illusion, the limitations of traditional vibe-check evaluations, and the regulatory and business frameworks driving board-level AI verification demands.",
+    readTime: "20 min",
+    pdfUrl: "/documents/the-verification-crisis-blocking-enterprise-scale-ai-adoption.pdf",
+    htmlUrl: "/documents/the-verification-crisis-blocking-enterprise-scale-ai-adoption.html",
+    gated: false
+  },
+  {
+    category: "Architectural Taxonomy",
+    title: "The Enterprise AI Agent Failure Taxonomy",
+    body: "A technical breakdown of the 11 classes of silent failure modes in production agents, including context decay, goal drift, stateful degradation, and adversarial persona capture.",
+    readTime: "15 min",
+    pdfUrl: "/documents/the-enterprise-ai-agent-failure-taxonomy.pdf",
+    htmlUrl: "/documents/the-enterprise-ai-agent-failure-taxonomy.html",
+    gated: true
+  },
+  {
+    category: "Technical White Paper",
+    title: "Silent State Divergence in AI Agents",
+    body: "An engineering deep dive into the mechanics of Silent State Divergence (SSD) where minor, compounding context deviations lead to catastrophic, undetected operational failures.",
+    readTime: "8 min",
+    pdfUrl: "/documents/silent-state-divergence-whitepaper.pdf",
+    htmlUrl: "/documents/silent-state-divergence-whitepaper.html",
+    gated: false
+  },
+  {
+    category: "Stress-Test Engineering",
+    title: "AgentV Mutator Framework",
+    body: "A deep dive into the mechanics of the AgentV Mutator framework, detailing the mutation tier taxonomy and how chaos mutation isolates vulnerabilities in agent orchestration graphs.",
+    readTime: "12 min",
+    pdfUrl: "/documents/agentv-mutation-framework-whitepaper.pdf",
+    htmlUrl: "/documents/agentv-mutation-framework-whitepaper.html",
+    gated: true
+  },
+  {
+    category: "Integration Architecture",
+    title: "Securing Agentic Tool Integration: AgentV & MCP",
+    body: "Reference architecture and deployment boundaries for securing Model Context Protocol (MCP) integrations, neutralizing risks like privilege escalation and tool hallucination.",
+    readTime: "16 min",
+    pdfUrl: "/documents/agentv-mcp-servers-whitepaper.pdf",
+    htmlUrl: "/documents/agentv-mcp-servers-whitepaper.html",
+    gated: true
+  },
+  {
+    category: "CTO Primer",
+    title: "AgentV: Verification Infrastructure for Enterprise AI",
+    body: "The definitive CTO guide to AgentV OS core architecture, featuring quantum-safe audit trails, scenario corpus design, cryptographic provenance, and governance layers.",
+    readTime: "12 min",
+    pdfUrl: "/documents/agentv-verification-os-cto-technical-paper.pdf",
+    htmlUrl: "/documents/agentv-verification-os-cto-technical-paper.html",
+    gated: false
+  }
+];
+
+const GatedPaperModal = ({
+  isOpen,
+  onClose,
+  paper
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  paper: { title: string; pdfUrl: string; htmlUrl: string } | null;
+}) => {
+  const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
+
+  useEffect(() => {
+    if (isOpen) setStatus('idle');
+  }, [isOpen]);
+
+  if (!paper) return null;
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-bg-dark/80 backdrop-blur-2xl"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 30 }}
+            className="relative w-full max-w-[550px] glass-card !p-0 overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.5)] border-white/10"
+          >
+            <div className="h-2 w-full bg-gradient-to-r from-accent-indigo via-accent-cyan to-accent-green-bright" />
+
+            <div className="p-10 md:p-14">
+              <button
+                onClick={onClose}
+                className="absolute top-8 right-8 p-3 rounded-full bg-white/5 border border-white/5 text-text-muted hover:text-white transition-all hover:rotate-90 duration-500"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <AnimatePresence mode="wait">
+                {status === 'idle' ? (
+                  <motion.div
+                    key="content"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <div className="font-mono text-[10px] uppercase tracking-widest text-accent-cyan mb-4 flex items-center gap-2">
+                      <Lock className="w-3 h-3 text-accent-cyan" />
+                      Exclusive Research
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-4">
+                      Unlock <span className="text-accent-cyan">{paper.title}</span>
+                    </h3>
+                    <p className="text-sm text-text-secondary mb-8 leading-relaxed">
+                      Enter your corporate details below to unlock the full in-depth technical research paper.
+                    </p>
+
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        setStatus('processing');
+                        setTimeout(() => setStatus('success'), 1500);
+                      }}
+                      className="space-y-3"
+                    >
+                      <div className="grid grid-cols-2 gap-3">
+                        <input
+                          className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                          type="text"
+                          placeholder="First Name"
+                          required
+                        />
+                        <input
+                          className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                          type="text"
+                          placeholder="Last Name"
+                        />
+                      </div>
+                      <input
+                        className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                        type="email"
+                        placeholder="Work Email"
+                        required
+                      />
+                      <input
+                        className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                        type="text"
+                        placeholder="Company name"
+                        required
+                      />
+                      <button type="submit" className="btn btn-primary w-full py-4 text-sm mt-2">
+                        Unlock Document
+                      </button>
+                    </form>
+                    <p className="text-[9px] text-text-muted text-center mt-4">Access Research for free.</p>
+                  </motion.div>
+                ) : status === 'processing' ? (
+                  <div key="processing" className="py-24">
+                    <div className="flex flex-col items-center justify-center space-y-6">
+                      <div className="relative w-16 h-16">
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                          className="absolute inset-0 border-2 border-accent-cyan/20 border-t-accent-cyan rounded-full"
+                        />
+                        <Terminal className="absolute inset-0 m-auto w-6 h-6 text-accent-cyan opacity-50" />
+                      </div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent-cyan animate-pulse">
+                        Granting Access...
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    className="flex flex-col items-center justify-center text-center py-10"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-accent-green-bright/10 border border-accent-green-bright/20 flex items-center justify-center text-accent-green-bright mb-6 shadow-[0_0_30px_rgba(0,232,122,0.2)]">
+                      <Check className="w-8 h-8" />
+                    </div>
+                    <div className="font-display font-black text-2xl text-white italic uppercase tracking-tight mb-2">Access Granted</div>
+                    <div className="text-sm text-text-muted max-w-[320px] leading-relaxed mb-8">
+                      You now have full access to <strong>{paper.title}</strong>.
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 w-full">
+                      <a
+                        href={paper.htmlUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-bold text-white transition-all text-center"
+                      >
+                        <BookOpen className="w-4 h-4" /> Read Web
+                      </a>
+                      <a
+                        href={paper.pdfUrl}
+                        download
+                        className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-accent-cyan/10 border border-accent-cyan/20 hover:bg-accent-cyan/20 text-xs font-bold text-accent-cyan transition-all text-center"
+                      >
+                        <Download className="w-4 h-4" /> Download PDF
+                      </a>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+const ResearchPaperCard = ({
+  category,
+  title,
+  body,
+  readTime,
+  pdfUrl,
+  htmlUrl,
+  gated,
+  onGateTrigger
+}: {
+  category: string;
+  title: string;
+  body: string;
+  readTime: string;
+  pdfUrl: string;
+  htmlUrl: string;
+  gated?: boolean;
+  onGateTrigger?: (paper: { title: string; pdfUrl: string; htmlUrl: string }) => void;
+}) => {
+  const handleAction = (e: React.MouseEvent) => {
+    if (gated && onGateTrigger) {
+      e.preventDefault();
+      onGateTrigger({ title, pdfUrl, htmlUrl });
+    }
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
+      viewport={{ once: true }}
+      className="group relative flex flex-col h-full glass-card hover:border-accent-cyan/30 transition-all duration-300"
+    >
+      <div className="relative z-10 flex flex-col h-full">
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent-cyan mb-4">
+          <div className="w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0 animate-pulse" />
+          {category}
+        </div>
+
+        <h3 className="text-xl font-bold text-white mb-3 leading-tight group-hover:text-accent-cyan transition-colors">
+          {title}
+        </h3>
+
+        <p className="text-sm text-text-secondary leading-relaxed mb-8 flex-grow">
+          {body}
+        </p>
+
+        <div className="mt-auto pt-6 border-t border-white/5 flex flex-col gap-3">
+          <div className="flex items-center justify-between font-mono text-[10px] text-text-muted mb-1">
+            <span>⏱ {readTime}</span>
+            <span>📄 {gated ? "🔒 Access" : "🔑 View"} Research</span>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <a
+              href={htmlUrl}
+              onClick={handleAction}
+              target={gated ? undefined : "_blank"}
+              rel="noreferrer"
+              className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-bold text-white transition-all text-center"
+            >
+              <BookOpen className="w-3.5 h-3.5" /> View Web
+            </a>
+            <a
+              href={pdfUrl}
+              onClick={handleAction}
+              download={gated ? undefined : true}
+              className="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20 hover:bg-accent-cyan/20 text-xs font-bold text-accent-cyan transition-all text-center"
+            >
+              <Download className="w-3.5 h-3.5" /> Get PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 export default function Insights() {
   const [modalOpen, setModalOpen] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [starterPackPreviewOpen, setStarterPackPreviewOpen] = useState(false);
   const [roadmapOpen, setRoadmapOpen] = useState(false);
+  const [gatedPaper, setGatedPaper] = useState<{ title: string; pdfUrl: string; htmlUrl: string } | null>(null);
 
   // Stagger variants for the container
   const containerVariants = {
@@ -89,8 +386,16 @@ export default function Insights() {
         animate="visible"
         className="container-custom"
       >
+        {/* Enterprise Research & White Papers Section */}
+        <SectionDivider label="Enterprise Research & White Papers" />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {researchPapers.map((paper, index) => (
+            <ResearchPaperCard key={index} {...paper} onGateTrigger={setGatedPaper} />
+          ))}
+        </div>
+
         {/* [ 02 Resource cards - full width, 2-up grid ] */}
-        <SectionDivider label="Technical Briefs" />
+        <SectionDivider label="Technical Briefs & Guides" />
         <ResourceGrid>
           <ResourceCard
             type="Case Study"
@@ -215,10 +520,10 @@ True reliability is only found in the struggle.`}
 
         {/* [ 08 Modal trigger - contextual, near quickstart content ] */}
         <div className="my-16">
-          <ModalTrigger 
-            label="Everything a platform team needs to ship eval-gated CI pipelines: scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries." 
-            onOpen={() => setModalOpen(true)} 
-            onPreview={() => setStarterPackPreviewOpen(true)} 
+          <ModalTrigger
+            label="Everything a platform team needs to ship eval-gated CI pipelines: scenario templates, Luna-Judge rubrics, and GitHub Actions integration for 5 industries."
+            onOpen={() => setModalOpen(true)}
+            onPreview={() => setStarterPackPreviewOpen(true)}
           />
         </div>
 
@@ -271,6 +576,11 @@ True reliability is only found in the struggle.`}
       <ResearchRoadmapModal
         isOpen={roadmapOpen}
         onClose={() => setRoadmapOpen(false)}
+      />
+      <GatedPaperModal
+        isOpen={!!gatedPaper}
+        onClose={() => setGatedPaper(null)}
+        paper={gatedPaper}
       />
     </div>
   );

@@ -19,20 +19,20 @@ const WhyThisMatters = () => {
               Start <span className="text-accent-blue">Verifying</span>.
             </h2>
             <p className="text-xl text-text-secondary mb-12 leading-relaxed">
-              Watchdogs are reactive and legacy guardrails are fragile. AgentV is a <strong>proactive verification OS</strong> that identifies architectural failures before they reach production.
+              Watchdogs are reactive and legacy guardrails are fragile. AgentV is a <strong>proactive verification OS</strong> that identifies and intercepts architectural failures before they reach production.
             </p>
 
             <div className="space-y-8">
               {[
                 {
-                  title: "Reactive Guardrails",
-                  desc: "Standard filters that only catch errors after they happen, missing deep logical flaws.",
+                  title: "Reactive Watchdogs (Asynchronous Observability)",
+                  desc: "Downstream, passive monitors that report state corruption or security issues after they have already occurred.",
                   icon: AlertCircle,
                   color: "text-red-400"
                 },
                 {
-                  title: "Proactive Verification",
-                  desc: "Industrial-grade testing that ensures behavioral trust from Day 1.",
+                  title: "Proactive Guardrails (Synchronous Verification OS)",
+                  desc: "Active transaction circuit-breakers that asynchronously intercept tool calls at O(1) cost, validating state transitions before actions are committed.",
                   icon: CheckCircle,
                   color: "text-accent-neon"
                 }
@@ -40,7 +40,7 @@ const WhyThisMatters = () => {
                 <div key={i} className="flex gap-6 p-8 rounded-3xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
                   <item.icon className={`w-8 h-8 shrink-0 ${item.color}`} />
                   <div>
-                    <h4 className="text-xl font-bold mb-2">{item.title}</h4>
+                    <h4 className="text-xl font-bold mb-2 text-white">{item.title}</h4>
                     <p className="text-text-muted text-base leading-relaxed">{item.desc}</p>
                   </div>
                 </div>

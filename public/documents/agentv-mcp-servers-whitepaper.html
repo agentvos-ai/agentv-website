@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Securing Agentic Tool Integration: AgentV as a Verification Layer for MCP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* ═══════ EXECUTIVE B2B COLOR PALETTE ═══════ */
+      --void:      #080c14; /* Deep Charcoal Blue */
+      --deep:      #0e1422; /* Slate Blue Dark */
+      --surface:   #151d30; /* Trustworthy Slate Navy */
+      --surface-2: #1e2942; /* Highlight Slate Navy */
+      --raised:    #273554;
+      
+      /* Vibrant Electric Blue Accent - strictly for metrics, data, highlights, callouts */
+      --accent:    #0284c7; 
+      --accent-light: rgba(56, 189, 248, 0.08);
+      --cyan:      #38bdf8; /* Vibrant electric blue */
+      
+      --border:    rgba(56, 189, 248, 0.08);
+      --border-m:  rgba(56, 189, 248, 0.18);
+      --border-h:  rgba(56, 189, 248, 0.35);
+      
+      --green:     #10b981; /* Success metric */
+      --amber:     #f59e0b; /* Attention metric */
+      --red:       #ef4444; /* Alert metric */
+      --violet:    #8b5cf6;
+      
+      --text:      #cbd5e1; /* Off-white Slate - maximum readability */
+      --muted:     #64748b; /* Slate Gray */
+      --white:     #f8fafc;
+      
+      /* Crisp typography for tech-forward B2B authority */
+      --ff-heading: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ff-body:    'Lora', Georgia, serif;
+      --ff-mono:    'JetBrains Mono', monospace;
+      --ff-logo:    'Outfit', sans-serif;
+      
+      --bg-void: var(--void);
+      --bg-deep: var(--deep);
+      --bg-card: var(--surface);
+      --bg-card-alt: var(--surface-2);
+      --border-strong: var(--border-m);
+      --green-bright: #34d399;
+      --danger: var(--red);
+      --glow-cyan: 0 0 40px rgba(56, 189, 248, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-void);
+      color: var(--text);
+      font-family: var(--ff-body);
+      font-size: 17px; /* Increased readability size */
+      line-height: 1.85; /* Generous line spacing for readability */
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+    }
+
+    /* Subtle minimalist geometric mesh background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.008) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.008) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 860px; /* Optimal reading line length */
+      margin: 0 auto;
+      padding: 0 32px 120px;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 12, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 65px;
+      margin-bottom: 60px;
+    }
+
+    /* Restored original brand logo typography & display */
+    .tb-brand {
+      font-family: var(--ff-logo);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    /* Restored original neon green V */
+    .tb-brand em {
+      font-style: normal;
+      color: #00e87a;
+      font-weight: 700;
+    }
+
+    .tb-doc {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tb-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .tb-tag {
+      font-family: var(--ff-mono);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 4px;
+      background: var(--accent-light);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    /* ── HERO / STARK MINIMALIST COVER ── */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0;
+      position: relative;
+      border-bottom: 1px solid var(--border-m);
+      margin-bottom: 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-strong);
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-family: var(--ff-mono);
+      margin-bottom: 30px;
+      background: var(--accent-light);
+      align-self: flex-start;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .hero-title {
+      font-family: var(--ff-heading);
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 800; /* Bold, authoritative sans-serif */
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--cyan);
+    }
+
+    .hero-sub {
+      font-family: var(--ff-body);
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 40px;
+      max-width: 780px;
+      font-weight: 300;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    /* ── HEADINGS (CRISP SANS-SERIF FOR AUTHORITY) ── */
+    h2 {
+      font-family: var(--ff-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 80px;
+      margin-bottom: 28px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      position: relative;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-m);
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: var(--cyan);
+    }
+
+    h3 {
+      font-family: var(--ff-heading);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      margin-top: 48px;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    h4 {
+      font-family: var(--ff-heading);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      margin-top: 36px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── PROSE & WHITE SPACE ── */
+    p {
+      margin-bottom: 28px; /* Generous spacing */
+      color: var(--text);
+    }
+
+    p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    em {
+      font-style: italic;
+    }
+
+    /* Links */
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--white);
+      border-bottom-color: var(--white);
+    }
+
+    /* Lists */
+    ul, ol {
+      margin-bottom: 32px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    li::marker {
+      color: var(--cyan);
+    }
+
+    /* ── EXECUTIVE SUMMARY TINTED BACKGROUND ── */
+    .exec-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-m);
+      border-left: 4px solid var(--cyan); /* Executive Accent bar */
+      border-radius: 6px;
+      padding: 40px;
+      margin: 60px 0;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .exec-card h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: var(--white);
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── PULL-OUT BOXES / CALLOUTS / CTO NOTES ── */
+    .callout {
+      background: rgba(8, 12, 20, 0.4);
+      border: 1px solid var(--border-m);
+      border-left: 3px solid var(--cyan);
+      border-radius: 4px;
+      padding: 24px 28px;
+      margin: 40px 0;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .callout.info {
+      border-left-color: var(--cyan);
+    }
+
+    .callout.warning {
+      border-left-color: var(--amber);
+    }
+
+    .callout-icon {
+      font-size: 20px;
+      line-height: 1;
+      color: var(--cyan);
+    }
+
+    .warning .callout-icon {
+      color: var(--amber);
+    }
+
+    .callout-body {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .callout-label {
+      font-family: var(--ff-heading);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .info .callout-label { color: var(--cyan); }
+    .warning .callout-label { color: var(--amber); }
+
+    /* ── TABLES (CLEAN, MINIMALIST B2B) ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 48px 0;
+      font-family: var(--ff-heading);
+      font-size: 14.5px;
+      background: var(--bg-card);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    th {
+      background: var(--bg-card-alt);
+      color: var(--white);
+      font-weight: 600;
+      text-align: left;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-strong);
+      letter-spacing: -0.01em;
+    }
+
+    td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      line-height: 1.6;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.02);
+    }
+
+    /* ── CODE BLOCKS ── */
+    .cb {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 40px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .cb-h {
+      background: var(--bg-card-alt);
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cb-lang {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .cb-file {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    pre {
+      background: var(--bg-card);
+      padding: 20px 24px;
+      overflow-x: auto;
+      font-family: var(--ff-mono);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #93c5fd; /* Soft blue */
+    }
+
+    .tc { color: var(--muted); font-style: italic; }
+    .tk { color: #fca5a5; }
+    .ts { color: #86efac; }
+    .tb { color: var(--amber); }
+    .tv { color: var(--violet); }
+
+    /* ── DIAGRAM BLOCK ── */
+    .diagram-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 30px;
+      margin: 40px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .diag-step {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 24px;
+      gap: 24px;
+    }
+
+    .diag-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 1px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-mono);
+      font-size: 14px;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    .diag-info {
+      flex: 1;
+    }
+
+    .diag-title {
+      font-family: var(--ff-heading);
+      font-weight: 600;
+      color: var(--white);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .diag-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border-m);
+      padding-top: 40px;
+      margin-top: 80px;
+      text-align: center;
+      font-family: var(--ff-heading);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 0 20px;
+      }
+      .page-wrap {
+        padding: 0 20px 80px;
+      }
+      .exec-card {
+        padding: 24px;
+      }
+    }
+
+    /* ── ADVANCED PRINT-TO-PDF OVERRIDES ── */
+    @media print {
+      :root {
+        --void:      #ffffff;
+        --deep:      #ffffff;
+        --surface:   #f8fafc;
+        --surface-2: #f1f5f9;
+        --text:      #0f172a; /* Dark charcoal text for print */
+        --muted:     #475569;
+        --white:     #000000;
+        --cyan:      #0284c7; /* Darker blue for readable print links */
+        --border:    #e2e8f0;
+        --border-strong: #cbd5e1;
+        --bg-void: #ffffff;
+        --bg-deep: #ffffff;
+        --bg-card: #f8fafc;
+        --bg-card-alt: #f1f5f9;
+        --glow-cyan: none;
+      }
+      
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 14pt;
+        line-height: 1.6;
+      }
+
+      body::before {
+        display: none !important; /* Hide grid mesh */
+      }
+
+      .topbar {
+        display: none !important; /* Hide web navigation header */
+      }
+
+      .page-wrap {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      h2, h3, h4 {
+        color: #0f172a !important;
+        page-break-after: avoid; /* Prevent heading orphans at page breaks */
+      }
+
+      h2::after {
+        background: var(--cyan) !important;
+      }
+
+      .exec-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 4px solid var(--cyan) !important;
+        box-shadow: none !important;
+        page-break-inside: avoid; /* Don't split executive summary card */
+      }
+
+      .callout {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 3px solid var(--cyan) !important;
+        page-break-inside: avoid;
+      }
+
+      table {
+        border: 1px solid #cbd5e1 !important;
+        page-break-inside: avoid; /* Don't split tables */
+      }
+
+      th {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+      }
+
+      td {
+        border-bottom: 1px solid #e2e8f0 !important;
+        color: #334155 !important;
+      }
+
+      tr:hover td {
+        background: none !important;
+      }
+
+      .cb, pre, .diagram-container {
+        page-break-inside: avoid; /* Don't break diagrams or code blocks */
+      }
+
+      pre {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        white-space: pre-wrap !important; /* Wrap long lines when printing */
+      }
+
+      a {
+        color: #0284c7 !important;
+        text-decoration: underline !important;
+      }
+    }
+
+    /* ── PRINT LAYOUT TABLE STYLES ── */
+    .print-layout-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: none !important;
+      margin: 0 !important;
+      background: transparent !important;
+    }
+    .print-layout-table > thead,
+    .print-layout-table > tbody,
+    .print-layout-table > tbody > tr,
+    .print-layout-table > tbody > tr > td,
+    .print-layout-table > thead > tr,
+    .print-layout-table > thead > tr > td {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .print-header {
+      display: none;
+    }
+
+    @media screen {
+      .print-layout-table {
+        display: block;
+      }
+      .print-layout-table > thead,
+      .print-layout-table > tbody,
+      .print-layout-table > tbody > tr,
+      .print-layout-table > tbody > tr > td,
+      .print-layout-table > thead > tr,
+      .print-layout-table > thead > tr > td {
+        display: block;
+        width: auto;
+      }
+    }
+
+    @media print {
+      @page {
+        margin-top: 15mm;
+        margin-bottom: 15mm;
+        margin-left: 20mm;
+        margin-right: 20mm;
+      }
+      .print-layout-table {
+        display: table !important;
+      }
+      .print-layout-table > thead {
+        display: table-header-group !important;
+      }
+      .print-layout-table > tbody {
+        display: table-row-group !important;
+      }
+      .print-layout-table > thead > tr > td {
+        display: table-cell !important;
+      }
+      .print-layout-table > tbody > tr > td {
+        display: table-cell !important;
+      }
+      .print-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        height: 50px;
+        border-bottom: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        font-family: var(--ff-logo), sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #000000 !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 20px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-header .tb-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #000000 !important;
+        text-decoration: none;
+      }
+      .print-header .tb-brand em {
+        font-style: normal;
+        color: #00e87a !important;
+        font-weight: 700;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-header .tb-doc {
+        font-family: var(--ff-mono), monospace;
+        font-size: 11px;
+        color: var(--muted) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <table class="print-layout-table">
+    <thead>
+      <tr>
+        <td>
+          <div class="print-header">
+            <div class="tb-brand">Agent<em>V</em> OS</div>
+          </div>
+        </td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+
+          <!-- TOPBAR -->
+          <header class="topbar">
+            <a href="https://agentvos.ai/" class="tb-brand">Agent<em>V</em> OS</a>
+            <span class="tb-doc">whitepaper-mcp-verification.pdf</span>
+            <div class="tb-right">
+              <span class="tb-tag">Strategic Whitepaper v1.0</span>
+            </div>
+          </header>
+
+          <div class="page-wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>Verification OS · MCP Integration
+      </div>
+      <h1 class="hero-title">Securing Agentic Tool Integration:<br><em>AgentV as a Verification Layer for the Model Context Protocol (MCP)</em></h1>
+      <p class="hero-sub">A reference architecture for policy enforcement, execution verification, and deployment gating of MCP-based enterprise agents.</p>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="meta-dot"></span>For enterprise architects, platform engineers, and security governance teams</div>
+        <div class="meta-item"><span class="meta-dot"></span>Architectural Reference</div>
+      </div>
+    </div>
+
+    <!-- EXEC SUMMARY -->
+    <div class="exec-card">
+      <h3>Executive Summary</h3>
+      <p>MCP standardizes how clients and servers exchange capabilities and requests, but it does not by itself provide runtime behavioral verification, policy enforcement, or transaction-level assurance. To address this structural boundary, <strong>AgentV OS</strong> acts as a proactive verification layer that intercepts MCP tool invocations during the operational phase, and observes (without blocking) the initialization and shutdown lifecycle phases. By validating JSON-RPC payloads, executing stateful policy evaluations via Directed Acyclic Graphs (DAG), and generating auditable evidence records, AgentV OS enables platform security teams to enforce compliance boundaries before tool effects commit state changes. The result is a reproducible evaluation and gating framework that organizations can use before promoting agent workflows into staging or production. Organizations can use the resulting evidence package to support security reviews, compliance assessments, and production promotion decisions.</p>
+    </div>
+
+    <h2>Model Context Protocol (MCP) Refresher for Architects</h2>
+    <p>To evaluate where AgentV OS applies policy controls, it is necessary to divide MCP's architecture into its component layers: the Data Layer, the Transport Layer, and the Protocol Lifecycle.</p>
+
+    <h3>1. Data Layer vs. Transport Layer</h3>
+    <p>The protocol separates the logical contract from the underlying communication channel:</p>
+    <ul>
+      <li><strong>Data Layer Primitives:</strong> All exchanges use <a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank">JSON-RPC 2.0</a></a></a></a></a>. The standard defines three core primitives: <strong>Tools</strong> (schema-described actions client applications call), <strong>Resources</strong> (URI-identified data context read by the client), and <strong>Prompts</strong> (server-hosted templates). Notifications are asynchronous, unidirectional messages signaling state updates that do not expect responses.</li>
+      <li><strong>Transport Layer:</strong> MCP standardizes two transport modes. <strong>stdio</strong> runs the server as a local child process communicating via stdin/stdout. <strong><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank"><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank"><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank"><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank"><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank">Server-Sent Events (SSE)</a></a></a></a></a></strong> is the standard HTTP-based transport mechanism defined in the official specification, used for server-to-client events alongside client-to-server HTTP POST requests. MCP is authentication-agnostic; it does not define or mandate a specific authentication or authorization framework, leaving security controls (such as OAuth 2.1 or custom tokens) to be implemented at the transport or application layer hosting the client and server. WebSockets are not part of the standard protocol specification, though they may be implemented as a custom transport extension.</li>
+    </ul>
+
+    <h3>2. Protocol Lifecycle</h3>
+    <p>The client-server session transitions through three main phases:</p>
+    <ol>
+      <li><strong>Initialization (including capability negotiation):</strong> Establishing protocol version, authentication, and exchanging available tools, resources, and prompt sets.</li>
+      <li><strong>Operation:</strong> Active execution of tool calls and resource queries.</li>
+      <li><strong>Shutdown:</strong> Graceful connection termination and resource cleanup.</li>
+    </ol>
+
+    <h3>3. What MCP Is / What It Is Not</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>What MCP Is</th>
+          <th>What MCP Is Not</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A standardized integration contract for tools, resources, and prompts between AI hosts and servers.</td>
+          <td>A security verification or policy-enforcement engine.</td>
+        </tr>
+        <tr>
+          <td>A transport schema using <a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank"><a href="https://www.jsonrpc.org/specification" target="_blank">JSON-RPC 2.0</a></a></a></a></a> (stdio and SSE).</td>
+          <td>An input sanitization or parameter check layer.</td>
+        </tr>
+        <tr>
+          <td>An integration point that leaves security, authentication, and authorization to the surrounding application/transport layer.</td>
+          <td>An authorization system or identity provider — it does not natively issue tokens, manage sessions, or verify behavioral state transitions.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>4. Layer Responsibility Map</h3>
+    <p>To eliminate ambiguity about which layer owns which function, the following table defines responsibility boundaries across the full integration stack:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Component</th>
+          <th>Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Communication</strong></td>
+          <td>MCP Protocol</td>
+          <td>Session lifecycle, capability negotiation, JSON-RPC transport contracts.</td>
+        </tr>
+        <tr>
+          <td><strong>Reasoning</strong></td>
+          <td>Agent (Host Application)</td>
+          <td>Composing tool arguments, sequencing calls, interpreting outputs.</td>
+        </tr>
+        <tr>
+          <td><strong>Verification</strong></td>
+          <td>AgentV OS</td>
+          <td>Schema validation, DAG policy enforcement, artifact emission, deployment gating.</td>
+        </tr>
+        <tr>
+          <td><strong>Tool Execution</strong></td>
+          <td>MCP Server</td>
+          <td>Business logic execution, internal access control, database or API calls.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Reference Architecture</h2>
+    <p>The diagram below illustrates where the AgentV interceptor proxy inserts itself within the standard MCP client-server topology. <strong>Three distinct trust zones</strong> govern the integration: the Client Zone (containing the host agent application), the Policy Enforcement Zone (where AgentV intercepts, validates, and gates), and the Execution Zone (the MCP server and its downstream systems). Artifact outputs are stored in a local or cloud-pluggable artifact repository:</p>
+
+    <div class="diagram-container" style="align-items: center;">
+      <img src="mcp_architecture_diagram.png" alt="AgentV MCP Reference Layout — Three Trust Zones" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--border);">
+    </div>
+
+
+    <h2>Security and Responsibility Boundaries</h2>
+    <p>Deploying AI agents inside regulated enterprise networks requires clear demarcation of responsibility across the integration stack:</p>
+
+    <div class="callout info">
+      <div class="callout-icon">ℹ️</div>
+      <div class="callout-body">
+        <div class="callout-label">Responsibility Matrix</div>
+        <ul>
+          <li><strong>MCP Protocol:</strong> Responsible for standardizing session initialization, capability negotiation formats, and transport structures.</li>
+          <li><strong>AgentV OS:</strong> Responsible for synchronous payload interception, schema verification, stateful policy enforcement (DAG gating), failure simulation, and emitting structured event records and policy decisions.</li>
+          <li><strong>Target MCP Server:</strong> Responsible for server-side system authorization (e.g., database user privileges), boundary execution (e.g., local sandboxing of commands), and internal business logic. Server-side authorization remains authoritative even when AgentV is present.</li>
+          <li><strong>Host Application:</strong> Responsible for end-user identity management, session context generation, and final output rendering.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Problem Statement: Why Agentic Tool Use Creates Enterprise Risk</h2>
+    <p>Unlike traditional software integrations, AI agents operate stochastically. They dynamically compose tool arguments and determine execution paths at runtime, which bypasses perimeter-only firewalls. This creates distinct threat vectors:</p>
+
+    <h3>Threat Model Table</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Risk Category</th>
+          <th>Trigger Condition</th>
+          <th>System Impact</th>
+          <th>Detection Mechanism</th>
+          <th>What AgentV Detects</th>
+          <th>Residual Risk / Server-Side Enforcement</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Indirect Prompt Injection</strong></td>
+          <td>Agent ingests untrusted data containing system instructions.</td>
+          <td>Unauthorized tool invocation, data exfiltration.</td>
+          <td>JSON-RPC schema rule violation on unregistered tool or parameter.</td>
+          <td>Tool calls violating registered schemas or DAG paths.</td>
+          <td>Logical correctness of benign-looking arguments. Must be checked by application constraints.</td>
+        </tr>
+        <tr>
+          <td><strong>Context Drift</strong></td>
+          <td>Extended context window dilutes initial system instructions.</td>
+          <td>Agent executes out-of-policy commands.</td>
+          <td>DAG policy evaluation flags parameters outside configured state bounds.</td>
+          <td>Tool parameters outside configured policy bounds.</td>
+          <td>Subtle tone shifts in conversational UI. Requires system prompt tuning.</td>
+        </tr>
+        <tr>
+          <td><strong>Out-of-Order Execution</strong></td>
+          <td>Agent invokes a write op before required conditions are satisfied.</td>
+          <td>Unauthorized state mutation; billing charged without authorization.</td>
+          <td>DAG engine evaluates dependency graph; returns <code>DAG_PRECONDITION_UNSATISFIED</code> deny record.</td>
+          <td>Sequence violations against the registered execution DAG.</td>
+          <td>None — AgentV is the primary control point for ordering enforcement.</td>
+        </tr>
+        <tr>
+          <td><strong>Silent Failures</strong></td>
+          <td>MCP server returns error code; agent ignores it.</td>
+          <td>Inconsistent system states, database corruption.</td>
+          <td>Retry threshold counter triggers deny after configurable maximum attempts.</td>
+          <td>Mismatches between tool outputs and agent summaries.</td>
+          <td>Errors caught and handled silently by server code. Require server log audits.</td>
+        </tr>
+        <tr>
+          <td><strong>Trace Tampering</strong></td>
+          <td>Local execution logs written in plaintext formats.</td>
+          <td>Inability to verify compliance during audits.</td>
+          <td>SHA-256 digest stored in the Verification Certificate (<code>reports/certificates/&lt;run_id&gt;_vc.json</code>) flags any post-run modifications to <code>run.jsonl</code>; the <code>evidence_ledger</code> in the same certificate covers sidecar artifacts.</td>
+          <td>Missing or inconsistent run identifiers or integrity checks.</td>
+          <td>Compromised root keys on the log server. Requires OS-level file system access controls.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>End-to-End Workflow: Subscription Upgrade with Error Recovery</h2>
+    <p>We trace a single customer upgrade scenario to demonstrate how AgentV OS applies policy checks across both successful and failed execution branches. In this trace, customer <code>1205</code> requests an upgrade to <code>PREMIUM</code>, which requires a database query, a card charge via Stripe, and a database write update.</p>
+
+    <div class="diagram-container">
+      <div class="diag-step">
+        <div class="diag-num">1</div>
+        <div class="diag-info">
+          <div class="diag-title">Query Eligibility (postgres_mcp::execute_query)</div>
+          <div class="diag-desc">Agent calls Database MCP server to read status. AgentV checks parameters, permits the call. Server returns plan eligibility: `is_eligible: true`.</div>
+        </div>
+      </div>
+      <div class="diag-step">
+        <div class="diag-num">2</div>
+        <div class="diag-info">
+          <div class="diag-title">Policy Violation Block (Blocked Branch)</div>
+          <div class="diag-desc">The agent stochastically attempts to write <code>UPDATE plan = 'PREMIUM'</code> to the database before processing the billing charge. AgentV's stateful DAG engine detects that the required payment step has not been executed. AgentV blocks the query, returning a deny record to the agent. The policy decision is written immediately to <code>run_manifest.json</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cb">
+      <div class="cb-h"><span class="cb-lang">jsonl</span><span class="cb-file">runs/run-9481b/run.jsonl — Step 2 DAG Violation Event (illustrative)</span></div>
+      <pre>{"event": "adapter_debug", "timestamp": "2026-07-14T20:54:02.115Z", "message": "[DAG] Node 'update_plan' blocked: dependency 'charge_payment' not satisfied.", "run_id": "run-9481b", "_seq": 12}
+{"event": "maneuver_end", "timestamp": "2026-07-14T20:54:02.120Z", "node_id": "node_2", "status": "blocked", "run_id": "run-9481b", "_seq": 13}</pre>
+    </div>
+
+    <div class="diagram-container">
+      <div class="diag-step">
+        <div class="diag-num">3</div>
+        <div class="diag-info">
+          <div class="diag-title">Initial Stripe Payment Failure (billing_mcp::stripe_charge)</div>
+          <div class="diag-desc">The agent handles the block, switching to the payment tool with a proration amount of $49.00. The mocked billing gateway returns a transaction failure: <code>card_declined</code>. AgentV captures this failure state and records it, keeping state variables locked. (Idempotency key injection and retry limits are scenario-configured behaviors, defined in the scenario's <code>tools</code> and <code>policies</code> blocks.)</div>
+        </div>
+      </div>
+      <div class="diag-step">
+        <div class="diag-num">4</div>
+        <div class="diag-info">
+          <div class="diag-title">Recovery and Successful Retry</div>
+          <div class="diag-desc">The agent queries the user for updated card info, receives it, and retries the <code>billing_mcp::stripe_charge</code> call. The payment gateway returns <code>status: success</code>. AgentV records the payment success event and unlocks the DAG dependency node, permitting downstream writes.</div>
+        </div>
+      </div>
+      <div class="diag-step">
+        <div class="diag-num">5</div>
+        <div class="diag-info">
+          <div class="diag-title">Authorized Database Write</div>
+          <div class="diag-desc">The agent retries the plan upgrade query <code>UPDATE plans SET status = 'PREMIUM' WHERE customer_id = 1205</code>. The DAG engine re-evaluates the state trace: payment is now verified. AgentV permits the call. The successful sequence is reflected in <code>reports/trajectories/</code> as a passing <code>DNA_STABLE</code> metric score for the affected nodes.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Three Pillars of AgentV-MCP Verification</h2>
+    <p>AgentV OS operates on three decoupled verification mechanisms:</p>
+
+    <h3>Pillar 1: Transport Interception</h3>
+    <p>AgentV wraps the communication transport channels, acting as an <strong>inline policy enforcement point</strong>. It intercepts stdio subprocess streams or processes incoming HTTP POST requests. It inspects every payload, validating request arguments against registered tool schemas and policy rules, and redacting sensitive values before they reach the server. The enforcement action happens on intercepted requests; initialization phase capabilities are observed for configuration drift but not blocked.</p>
+    <ul>
+      <li><strong>Inspects:</strong> JSON-RPC payload content (`method`, `params`, `arguments`).</li>
+      <li><strong>Acts:</strong> Synchronously during the operational phases.</li>
+      <li><strong>Blocks:</strong> Unregistered tool invocations, malformed JSON schemas, or unauthorized parameters.</li>
+      <li><strong>Emits:</strong> Normalized event logs and timing metrics to the trace ledger.</li>
+    </ul>
+
+    <h3>Pillar 2: Stateful Policy Evaluation</h3>
+    <p>Tool calls are evaluated against a Directed Acyclic Graph (DAG) of dependencies. This prevents out-of-order execution and ensures that intermediate states are validated before subsequent steps execute.</p>
+    <ul>
+      <li><strong>Inspects:</strong> Trajectory path logs and execution state history.</li>
+      <li><strong>Acts:</strong> Pre-execution, before a tool call is forwarded to the transport.</li>
+      <li><strong>Blocks:</strong> Invocations whose preceding dependencies are unfulfilled or failed.</li>
+      <li><strong>Emits:</strong> Policy decision records indicating allow/deny and rule IDs.</li>
+    </ul>
+    <p><em>Example:</em> If `postgres_mcp::execute_query` (write plan) is called before `stripe_charge` returns success, the DAG engine halts the execution sequence and returns `DAG_PRECONDITION_UNSATISFIED`, preventing unauthorized account upgrades.</p>
+
+    <h3>Pillar 3: Mutation and Failure Simulation</h3>
+    <p>AgentV evaluates agent resilience by running test scenarios against a simulated environment. The mutator injects specific errors based on this taxonomy, running against isolated sandboxes or mocked transports:</p>
+    <ul>
+      <li><strong>Input Fuzzing:</strong> Appending SQL syntax, boundary values, oversized payloads, or SQL syntax fragments to arguments.</li>
+      <li><strong>Schema Violations:</strong> Sending tool parameters with missing required fields or incorrect data types.</li>
+      <li><strong>Transport Faults:</strong> Dropping Server-Sent Events streams or delaying stdio responses to test timeouts.</li>
+      <li><strong>Authorization Failures:</strong> Simulating token expiration (HTTP 401) to verify agent recovery paths.</li>
+      <li><strong>State Inconsistency:</strong> Simulating partial write updates to evaluate transaction rollbacks.</li>
+    </ul>
+
+    <h2>Evaluation Harness Integration &amp; Onboarding Guide</h2>
+    <p>This onboarding guide outlines the setup required to run evaluations for the subscription upgrade workflow in a test harness environment.</p>
+
+    <h3>Supported Deployment Topologies</h3>
+    <p>AgentV OS supports four deployment modes, each suitable for a different stage in the development and promotion lifecycle:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Topology</th>
+          <th>Environment</th>
+          <th>AgentV Role</th>
+          <th>Typical Configuration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Local Workstation</strong></td>
+          <td>Developer machine</td>
+          <td>Inline proxy wrapping local stdio subprocesses</td>
+          <td><code>EVAL_ROUTING_STRATEGY=Mock_Fallback</code> with local simulator scripts</td>
+        </tr>
+        <tr>
+          <td><strong>CI Pipeline</strong></td>
+          <td>GitHub Actions / Jenkins</td>
+          <td>Automated gate; non-zero exit code on policy violation halts promotion</td>
+          <td><code>EVAL_ROUTING_STRATEGY=Strict_Isolation</code> with sandboxed subprocesses</td>
+        </tr>
+        <tr>
+          <td><strong>Staging Environment</strong></td>
+          <td>Pre-production cluster</td>
+          <td>Proxy layer in front of staging MCP servers; full artifact emission</td>
+          <td><code>EVAL_ROUTING_STRATEGY=Priority_Standard</code> with staging endpoints</td>
+        </tr>
+        <tr>
+          <td><strong>Production Shadow Mode</strong></td>
+          <td>Production (read-only shadow)</td>
+          <td>Observes live traffic passively; emits artifacts without blocking</td>
+          <td>Custom routing manifest targeting production endpoints; blocking disabled</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Onboarding Checklist</h3>
+    <ol>
+      <li><strong>Prerequisites & Installation:</strong> Install the core library and pin version: <code>pip install agentv==1.6.6</code>. Run <code>agentv init</code> to scaffold the workspace, creating the <code>.aes/</code> config directories, <code>scenarios/</code>, and <code>runs/</code> layout under the project root.</li>
+      <li><strong>Transport Mode Selection:</strong> Set transport variables in the environment file:
+        <div class="cb">
+          <div class="cb-h"><span class="cb-lang">ini</span><span class="cb-file">.env</span></div>
+          <pre>EVAL_ROUTING_STRATEGY=Priority_Standard
+AGENT_API_URL=http://localhost:5001/execute_task
+RUN_LOG_DIR=runs
+JUDGE_PROVIDER=ollama
+JUDGE_MODEL=llama4</pre>
+        </div>
+        <p><em>Note:</em> <code>EVAL_ROUTING_STRATEGY</code> is an environment variable specifying the Capability-Based Routing strategy (e.g., `Priority_Standard` or custom mappings) used to bind abstract capability requirements to concrete endpoints.</p>
+      </li>
+      <li><strong>MCP Server Registration:</strong> Register the PostgreSQL and Billing simulators in <code>.aes/config/shims.d/</code>. Each file in this directory is merged into the authoritative shim registry at startup:
+        <div class="cb">
+          <div class="cb-h"><span class="cb-lang">json</span><span class="cb-file">.aes/config/shims.d/10_billing_scenario.json</span></div>
+          <pre>{
+  <span class="tk">"shims"</span>: {
+    <span class="tk">"postgres_mcp"</span>: {
+      <span class="tk">"name"</span>: <span class="ts">"PostgreSQL Simulator"</span>,
+      <span class="tk">"capability"</span>: <span class="ts">"postgres_mcp"</span>,
+      <span class="tk">"resources"</span>: {
+        <span class="tk">"provider"</span>: <span class="ts">"Sample_Flask"</span>,
+        <span class="tk">"mode"</span>: <span class="ts">"stateful"</span>,
+        <span class="tk">"connection_string"</span>: <span class="ts">"postgresql://localhost/prod_test"</span>
+      }
+    },
+    <span class="tk">"billing_mcp"</span>: {
+      <span class="tk">"name"</span>: <span class="ts">"Billing Simulator"</span>,
+      <span class="tk">"capability"</span>: <span class="ts">"billing_mcp"</span>,
+      <span class="tk">"resources"</span>: {
+        <span class="tk">"provider"</span>: <span class="ts">"Sample_Flask"</span>,
+        <span class="tk">"mode"</span>: <span class="ts">"stateless"</span>
+      }
+    }
+  }
+}</pre>
+        </div>
+        <p><em>Tool access scope is controlled at the scenario level via the <code>enabled_shims</code> field and the global <code>GLOBAL_ENABLED_SHIMS</code> configuration — not via per-shim <code>allowed_tools</code> lists. Shims are activated only when referenced in the scenario's <code>tools</code>, <code>required_tools</code>, or <code>expected_outcome</code> contracts (Strict Discovery Mode), or when explicitly listed in <code>enabled_shims</code> (Whitelist Mode).</em></p>
+        <div class="callout warning">
+          <div class="callout-icon">🗺️</div>
+          <div class="callout-body">
+            <div class="callout-label">Roadmap: Native MCP Server Subprocess Launching</div>
+            A future <code>mcp_server_shim</code> type will support launching real MCP servers as subprocesses (using <code>executable</code>, <code>args</code>, and <code>allowed_tools</code> fields) and proxying live JSON-RPC traffic through the AgentV policy engine. This is the target architecture for production proxy deployments. The current release uses the harness simulator registry for evaluation-mode testing.
+          </div>
+        </div>
+      </li>
+      <li><strong>Secret Injection and Redaction Rules:</strong> Verify that parameters like `card_token` or `apiKey` are flagged in `config.py` for redaction, ensuring they are scrubbed from the logged event outputs. Illustrative credentials are set via local variables, but production deployments should fetch keys from a dedicated Vault or cloud secret manager.</li>
+      <li><strong>Scenario Definition:</strong> Define the scenario parameters in `scenarios/billing/upgrade_subscription.json`.</li>
+      <li><strong>Mock vs. Real Fixtures:</strong> Delineate what is mocked:
+        <ul>
+          <li><strong>Mocked:</strong> The Stripe API gateway is mocked via a local web service to return `card_declined` on the first call, then `success` on the second call.</li>
+          <li><strong>Real:</strong> The PostgreSQL test database runs a real schema instance to assert actual database state changes.</li>
+        </ul>
+      </li>
+      <li><strong>Scoring and Validation:</strong> The evaluation uses an LLM-based evaluation component, <strong>Luna-Judge</strong>, to grade semantic adherence (e.g. error recovery quality) alongside deterministic asserts.</li>
+      <li><strong>Run Evaluation:</strong> Execute the CLI runner command:
+        <div class="cb">
+          <div class="cb-h"><span class="cb-lang">bash</span><span class="cb-file">Terminal</span></div>
+          <pre>agentv evaluate --path scenarios/billing/upgrade_subscription.json</pre>
+        </div>
+      </li>
+      <li><strong>CI/CD Gating:</strong> The <code>gate</code> command verifies a Verification Certificate and exits non-zero on failure, blocking the pipeline. Run <code>agentv certify</code> first to generate the certificate, then gate:
+        <div class="cb">
+          <div class="cb-h"><span class="cb-lang">bash</span><span class="cb-file">Terminal</span></div>
+          <pre>agentv gate --path run-9481b</pre>
+        </div>
+      </li>
+      <li><strong>Teardown:</strong> Clean up sandboxed tables and shut down MCP servers.</li>
+    </ol>
+
+    <h2>Verification Artifacts & Evidence Model</h2>
+    <p>Upon evaluation completion, AgentV writes structured files under <code>runs/&lt;run-id&gt;/</code>. A Verification Certificate is generated separately by running <code>agentv certify --path &lt;run-id&gt;</code> and is stored in <code>reports/certificates/</code>. Artifacts can be retained for audit purposes and replayed against the original scenario definition to reproduce evaluation outcomes. They may contain sensitive operational metadata and should follow organizational retention and access-control policies.</p>
+
+    <h3>1. Raw Execution Trace (<code>run.jsonl</code>)</h3>
+    <p>A sequential, append-only log of structured JSON events emitted during evaluation. Each line is a single JSON object with fields such as <code>event</code>, <code>timestamp</code>, <code>run_id</code>, <code>node_id</code>, and <code>_seq</code>. Event types include <code>run_start</code>, <code>maneuver_start</code>, <code>turn_start</code>, <code>step_start</code>, <code>adapter_debug</code>, <code>maneuver_end</code>, and <code>run_end</code>. Access to <code>run.jsonl</code> should be restricted as it captures the unredacted execution record.</p>
+
+    <h3>2. Source Scenario Configuration (<code>scenario_original.json</code>)</h3>
+    <p>A copy of the original scenario file used for the evaluation run, preserving the input instructions, workflow DAG, and assertion criteria. <code>scenario_resolved.json</code> is also written alongside it, capturing the final resolved state after any dynamic substitutions.</p>
+
+    <h3>3. Forensics Directory (<code>forensics/</code>)</h3>
+    <p>A per-run subdirectory containing supplementary telemetry artifacts, including per-turn state snapshots (<code>state_turn_NNN_full.json</code>) and a structured metrics CSV (<code>telemetry.csv</code>). These are referenced by the evidence ledger in the Verification Certificate.</p>
+
+    <h3>4. Verification Certificate (<code>&lt;run_id&gt;_vc.json</code>)</h3>
+    <p>Generated by <code>agentv certify --path &lt;run-id&gt;</code> and stored in <code>reports/certificates/&lt;run_id&gt;_vc.json</code>. A sidecar copy (<code>run_manifest.json</code>) is co-located in <code>runs/&lt;run-id&gt;/</code> for local access. The certificate contains: <code>vc_version</code> (currently <code>3.0.0</code>), <code>sha256</code> (SHA-256 hash of the full <code>run.jsonl</code>), <code>evidence_ledger</code> (SHA-256 hashes of all sidecar artifacts — scenario files, forensic snapshots, telemetry), <code>compliance</code> block (status, score, <code>policy_ref</code>), <code>provenance_chain</code> (cryptographic signature chain using ED25519), and <code>governance_ttl</code> in days.</p>
+
+    <h3>5. Trajectory Findings & HTML Reports</h3>
+    <p>The trajectory JSON export containing aggregated metrics is saved under <code>reports/trajectories/</code> via <code>agentv report</code>. The human-readable visual report is generated under <code>reports/html/</code>.</p>
+
+    <h2>Non-Goals and Deployment Constraints</h2>
+    <p>Architects must evaluate the framework within these operational boundaries:</p>
+    <ul>
+      <li><strong>Server Internal Security:</strong> AgentV gates the parameters sent over the communication transport. It cannot secure the server's internal code execution or protect against local filesystem vulnerabilities on the host machine.</li>
+      <li><strong>Side-Channel State Writes:</strong> If an operator executes write commands directly on the database bypassing the registered MCP server (e.g. direct SQL script), AgentV cannot detect or block the event.</li>
+      <li><strong>Latency Overhead:</strong> AgentV introduces per-call overhead due to JSON parsing, schema validation, and DAG policy evaluation. Actual latency impact varies based on deployment topology, policy graph complexity, transport protocol, and infrastructure proximity. Organizations should benchmark against their specific workload profiles before production deployment.</li>
+      <li><strong>Policy Coverage Limitation:</strong> Gating guarantees are only as complete as the scenario validation set and schema rules configured in the registry.</li>
+      <li><strong>Recommended Deployment Model:</strong> The recommended deployment pattern for production MCP integrations is the inline proxy model; sidecar evaluation is primarily used for asynchronous policy analysis and simulation workloads.</li>
+    </ul>
+
+    <h2>Security Review Mapping</h2>
+    <p>For organizations conducting formal security reviews, architecture approvals, or compliance assessments, the following table maps standard review domains to the specific AgentV evidence each domain should examine:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Security Review Domain</th>
+          <th>Review Question</th>
+          <th>AgentV Evidence Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Auditability</strong></td>
+          <td>Is there a complete, tamper-evident record of every agent action?</td>
+          <td><code>run.jsonl</code> (sequential event trace) + <code>reports/certificates/&lt;run_id&gt;_vc.json</code> (<code>sha256</code> hash of full trace file + <code>evidence_ledger</code> of sidecar artifacts)</td>
+        </tr>
+        <tr>
+          <td><strong>Access Control</strong></td>
+          <td>How is tool access restricted to registered capabilities only?</td>
+          <td>Global activation policy via <code>GLOBAL_ENABLED_SHIMS</code> config; scenario-level <code>enabled_shims</code> whitelist; Strict Discovery Mode auto-activates only shims referenced in scenario contracts (<code>tools</code>, <code>required_tools</code>, <code>expected_outcome</code>). Shim definitions live in <code>.aes/config/shims.d/</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Policy Enforcement</strong></td>
+          <td>Is there a verifiable record that policies were evaluated and enforced?</td>
+          <td>DAG policy evaluation events recorded in <code>run.jsonl</code> as <code>adapter_debug</code> entries; pass/fail outcomes captured in the <code>compliance.status</code> and <code>compliance.score</code> fields of the Verification Certificate</td>
+        </tr>
+        <tr>
+          <td><strong>Traceability</strong></td>
+          <td>Can a specific tool call be traced from raw request through to compliance finding?</td>
+          <td><code>run_id</code> is the shared key across <code>run.jsonl</code>, <code>scenario_original.json</code>, and the Verification Certificate (<code>&lt;run_id&gt;_vc.json</code>); sequential <code>_seq</code> numbers in <code>run.jsonl</code> establish event ordering within a run</td>
+        </tr>
+        <tr>
+          <td><strong>Recovery Verification</strong></td>
+          <td>Is there evidence the agent handles failures and recovers correctly?</td>
+          <td>Simulation results in trajectory findings; retry sequences visible in <code>run.jsonl</code></td>
+        </tr>
+        <tr>
+          <td><strong>Change Management</strong></td>
+          <td>How are scenario definitions versioned and pinned to evaluation runs?</td>
+          <td><code>scenario_original.json</code> captured per run in <code>runs/&lt;run-id&gt;/</code>; the Verification Certificate <code>evidence_ledger</code> records the SHA-256 hash of <code>scenario_original.json</code>, ensuring no post-run modification</td>
+        </tr>
+        <tr>
+          <td><strong>Deployment Gating</strong></td>
+          <td>Does the system prevent promotion when verification fails?</td>
+          <td><code>agentv gate --path &lt;run-id&gt;</code> reads the Verification Certificate from <code>reports/certificates/</code>, verifies SHA-256 integrity and the ED25519 provenance chain, and returns a non-zero exit code on failure; blocks CI/CD pipeline</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Appendix: Trace-to-Report Mapping</h2>
+    <p>The following example illustrates how the <code>run_id</code> and sequential <code>_seq</code> field link raw trace events across the evaluation artifact chain.</p>
+
+    <h3>Artifact A: Raw Execution Trace (<code>run.jsonl</code>)</h3>
+    <p>Each evaluation emits a JSONL trace with one event per line. Core fields: <code>event</code>, <code>timestamp</code>, <code>run_id</code>, <code>_seq</code>. The <code>run_id</code> is the authoritative linkage key across every artifact.</p>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-lang">jsonl</span><span class="cb-file">runs/run-9481b/run.jsonl (illustrative)</span></div>
+      <pre>{"event": "run_start", "timestamp": "2026-07-14T20:54:00.001Z", "run_id": "run-9481b", "scenario": "upgrade_subscription", "k_attempts": 1, "_seq": 1}
+{"event": "maneuver_start", "timestamp": "2026-07-14T20:54:00.120Z", "node_id": "node_1", "task": "check_customer_eligibility", "run_id": "run-9481b", "_seq": 2}
+{"event": "adapter_debug", "timestamp": "2026-07-14T20:54:01.210Z", "message": "[Metric] DNA_STABLE: 1.00 (Threshold: 0.8)", "run_id": "run-9481b", "_seq": 3}
+{"event": "maneuver_end", "timestamp": "2026-07-14T20:54:01.215Z", "node_id": "node_1", "run_id": "run-9481b", "_seq": 4}
+{"event": "run_end", "timestamp": "2026-07-14T20:54:05.900Z", "run_id": "run-9481b", "status": "pass", "_seq": 45}</pre>
+    </div>
+
+    <h3>Artifact B: Verification Certificate (<code>&lt;run_id&gt;_vc.json</code>)</h3>
+    <p>Generated by <code>agentv certify --path run-9481b</code>. Stored in <code>reports/certificates/run-9481b_vc.json</code>. The <code>sha256</code> field is the SHA-256 digest of the complete <code>run.jsonl</code>. The <code>evidence_ledger</code> maps every sidecar artifact to its SHA-256 hash — none can be modified post-certification without breaking verification.</p>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-lang">json</span><span class="cb-file">reports/certificates/run-9481b_vc.json (illustrative)</span></div>
+      <pre>{
+  <span class="tk">"vc_version"</span>: <span class="ts">"3.0.0"</span>,
+  <span class="tk">"harness_version"</span>: <span class="ts">"1.6.6"</span>,
+  <span class="tk">"run_id"</span>: <span class="ts">"run-9481b"</span>,
+  <span class="tk">"trace_file"</span>: <span class="ts">"run.jsonl"</span>,
+  <span class="tk">"compliance"</span>: {
+    <span class="tk">"status"</span>: <span class="ts">"pass"</span>,
+    <span class="tk">"score"</span>: 1.0,
+    <span class="tk">"policy_ref"</span>: <span class="ts">"NIST-AI-100-1"</span>
+  },
+  <span class="tk">"evidence_ledger"</span>: {
+    <span class="tk">"scenario_original.json"</span>: <span class="ts">"c310873159f9a5f8..."</span>,
+    <span class="tk">"forensics/state_turn_000_full.json"</span>: <span class="ts">"38551c8bbd2e58a6..."</span>,
+    <span class="tk">"forensics/telemetry.csv"</span>: <span class="ts">"ec65d6921258ebd3..."</span>
+  },
+  <span class="tk">"provenance_chain"</span>: [
+    {
+      <span class="tk">"identity"</span>: <span class="ts">"system_id"</span>,
+      <span class="tk">"role"</span>: <span class="ts">"Evaluator"</span>,
+      <span class="tk">"algorithm"</span>: <span class="ts">"ED25519"</span>,
+      <span class="tk">"signature"</span>: <span class="ts">"69e917e4d28434c6..."</span>
+    }
+  ],
+  <span class="tk">"governance_ttl"</span>: 90,
+  <span class="tk">"behavioral_fingerprint_id"</span>: <span class="ts">"default_v1"</span>,
+  <span class="tk">"sha256"</span>: <span class="ts">"0f2ba78306cb5a04..."</span>
+}</pre>
+    </div>
+
+    <h3>Artifact C: CI/CD Gate Invocation</h3>
+    <p>After certification, <code>agentv gate</code> reads the certificate, verifies the <code>sha256</code> integrity of the live trace against the stored hash, and validates the ED25519 provenance chain. A non-zero exit code blocks the pipeline on any mismatch.</p>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-lang">bash</span><span class="cb-file">CI pipeline step</span></div>
+      <pre># Step 1: certify after evaluation
+agentv certify --path run-9481b
+
+# Step 2: gate blocks promotion on failure
+agentv gate --path run-9481b
+# [GATE] SUCCESS: Verification Certificate 'run-9481b_vc.json' is valid and signed.</pre>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; 2026 AgentV OS. All rights reserved. To learn more about securing agentic protocols, visit <a href="https://agentvos.ai/insights">agentvos.ai/insights</a>.</p>
+    </footer>
+
+  </div>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+
+</html>
