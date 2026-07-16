@@ -806,7 +806,7 @@
     <div class="exec-card">
       <h3>Executive Summary</h3>
       <p>Enterprise AI adoption has officially entered a challenging phase: the transition from passive, conversational copilots to fully autonomous, multi-step agents. While this transition promises high efficiency, it introduces unprecedented risk. Empirical industry data shows that approximately 88% of enterprise AI agents fail to reach production. Crucially, these failures are not because the underlying LLM generated a grammatical error or an incorrect answer, but because the agent's actions deviated from corporate policy, corrupted databases, or failed to modify state properly.</p>
-      <p>Traditional 'vibe testing' (manual review of text outputs) is fundamentally insufficient for verifying autonomous systems that act across backend databases, third-party APIs, and local directories. The action itself represents the risk. Compliance and security frameworks (HIPAA, FINRA, GDPR, NIST AI-100-1, and the EU AI Act) demand clear, verifiable evidence of behavior rather than subjective model evaluations.</p>
+      <p>Traditional 'vibe testing' (manual review of text outputs) is fundamentally insufficient for verifying autonomous systems that act across backend databases, third-party APIs, and local directories. The action itself represents the risk. Compliance and security frameworks (e.g. HIPAA, FINRA, GDPR, NIST AI-100-1, and the EU AI Act) demand clear, verifiable evidence of behavior rather than subjective model evaluations.</p>
     </div>
     <h2>1. INTRODUCTION & THE VERIFICATION GAP</h2>
 <table>
@@ -823,21 +823,21 @@
 <tr><td><strong>Audit Absence</strong></td><td>An operational or security incident occurs, but there is no immutable, non-repudiable flight recorder logging what the agent did and why it chose that trajectory.</td></tr>
 </tbody></table>
 <h2>2. THE AGENTV OS CORE ARCHITECTURE</h2>
-<p>AgentV is an open-core Verification OS designed to sit inside the agent's execution loop. It intercepts and monitors tool calls, provides isolated environments for execution, and outputs cryptographically signed forensic evidence of compliance. It operates independently of the agent framework, supporting any stack (LangGraph, AG2, CrewAI, or direct API/subprocess channels).</p>
+<p>AgentV is an open-core Verification OS designed to sit inside the agent's execution loop. It intercepts and monitors tool calls, provides isolated environments for execution, and outputs cryptographically signed forensic evidence of compliance. It operates independently of the agent framework, supporting any stack (e.g. LangGraph, AG2, CrewAI, or direct API/subprocess channels).</p>
 <h3>2.1 The Three DNA Concepts</h3>
 <p>To fulfill regulatory and auditing obligations, AgentV establishes three distinct telemetry 'DNA' schemas:</p>
 <ul>
-<li><strong>Environmental DNA:</strong> Immutable simulation contexts that guarantee results are reproducible, reducing costly trial-and-error in production.</li>
-<li><strong>Behavioral DNA:</strong> Granular telemetry that identifies high-value reasoning patterns, allowing teams to optimize for performance and ROI.</li>
-<li><strong>Forensic DNA:</strong> Evidence-driven attestation that builds the stakeholder trust necessary to deploy and scale autonomous operations.</li>
+<li><strong>Environmental DNA:</strong> Immutable run time state snapshots and simulation contexts that guarantee results are reproducible, reducing costly trial-and-error in production.</li>
+<li><strong>Behavioral DNA:</strong> Structured, 4-level telemetry (Phase → Subtask → Action → Step) that maps every decision node in the agent's execution graph, allowing teams to optimize for performance and ROI.</li>
+<li><strong>Forensic DNA:</strong> A SHA-256 + Ed25519 or optional post-quantum ML-DSA-65 signature over the entire execution trace, producing an immutable, non-repudiable audit ledger, that builds the stakeholder trust necessary to deploy and scale autonomous operations.</li>
 </ul>
 <h3>2.2 The Evaluation & Verification Loop</h3>
 <ol>
 <li><strong>Scenario Loading:</strong> An Agent Eval Specification (AES v1.4) scenario defines the task workflow, initial state, and success criteria.</li>
-<li><strong>Environment Provisioning:</strong> AgentV provisions up to 20+ isolated environment simulators (Git, SQL Database, CRM, IoT, APIs) and seeds them with initial state.</li>
+<li><strong>Environment Provisioning:</strong> AgentV provisions 20+ out-of-the-box environment simulators (Git, SQL Database, CRM, IoT, APIs) and seeds them with initial state. Additional custom simulators can be defined and registered with the harness engine. The Enterprise Edition provides high-fidelity simulators of common Enterprise tools.</li>
 <li><strong>Interception:</strong> The agent executes, sending tool calls that are intercepted asynchronously at O(1) cost, logging state deltas.</li>
 <li><strong>Policy Adjudication:</strong> Judges score the trace across 7 dimensions. If Safety/Security falls below 0.5, the run is hard-gated at FAIL.</li>
-<li><strong>Certification & Gating:</strong> A signed Verification Certificate (VC v3.0.0) is issued, allowing CI/CD pipelines to block or promote the deployment.</li>
+<li><strong>Certification & Gating:</strong> A signed Verification Certificate is issued, allowing CI/CD pipelines to block or promote the deployment.</li>
 </ol>
 <h2>3. TRUST, SECURITY, AND CRYPTOGRAPHY</h2>
 <p>For high-security environments, AgentV implements a zero-exposure signing model and a hybrid post-quantum cryptographic stack.</p>
@@ -864,21 +864,21 @@
 <h2>4. THE ENTERPRISE GOVERNANCE LAYER</h2>
 <p>The Enterprise Edition is implemented as a separate package that wraps the OSS core without modifying its source code. It extends the harness via python entry points and an internal ServiceBus.</p>
 <h3>4.1 Policy-Based Access Control (PBAC) & OIDC/SCIM 2.0</h3>
-<p>Enterprise shifts from coarse RBAC to fine-grained Policy-Based Access Control (PBAC), mapping corporate directory groups to permission nodes (e.g., agentv:evaluate:run, agentv:certify:issue, agentv:gate:promote). It integrates with Okta, Azure AD, and Auth0 via OIDC (JWKS validation) and SCIM 2.0 provisioning (RFC 7643/44) to automate user syncing, group mapping, and soft-deletes.</p>
+<p>The Enterprise Edition implements fine-grained Policy-Based Access Control (PBAC), mapping corporate directory groups to permission nodes (e.g., agentv:evaluate:run, agentv:certify:issue, agentv:gate:promote). It integrates with Okta, Azure AD, and Auth0 via OIDC (JWKS validation) and SCIM 2.0 provisioning (RFC 7643/44) to automate user syncing, group mapping, and soft-deletes.</p>
 <h3>4.2 Behavioral Fingerprint v2.0 & Drift Detection</h3>
 <p>While the OSS core models linear tool lists, Enterprise uses a Markov transition matrix, schema validation hashes, and latency SLA profiles to build a statistical model of agent behavior. Drift detection flags unexpected nodes, transition anomalies, type schema changes, or p99 latency spikes.</p>
 <h3>4.3 Closed-Loop Production-to-Regression Converter</h3>
-<p>When runtime drift is detected, the Ingram Cloud or production sidecar sends a JWS-authenticated webhook to AgentV's Drift Ingest API. The Regression Converter automatically translates the anomalous trace into an AES v1.4 scenario, adding it to the CI suite. This creates an automated feedback loop where agents are tested against their own production failures.</p>
+<p>When runtime drift is detected by the production system, an integration adapter can send a JWS-authenticated webhook to AgentV's Drift Ingest API. The Regression Converter automatically translates the anomalous trace into an AES v1.4 scenario, adding it to the CI suite. This creates an automated feedback loop where agents are tested against their own production failures.</p>
 <h3>4.4 High-Fidelity Regulated Labs & Merkle Ledger</h3>
 <ul>
 <li><strong>Bank API Lab:</strong> SWIFT-compatible core banking transactions and ledger operations.</li>
 <li><strong>Healthcare HL7 Lab:</strong> EHR clinical record exchanges and HL7 v2/FHIR R4 protocols.</li>
 <li><strong>E-Commerce CRM Lab:</strong> Refund lifecycles, order workflows, and customer profiles.</li>
-<li><strong>Merkle Ledger:</strong> Merkle tree integrity chaining (merkle_service.py) guarantees WORM compliance for a 7-year audit retention horizon.</li>
+<li><strong>Merkle Ledger:</strong> Merkle tree integrity chaining can ensure WORM compliance for a 7-year audit retention horizon.</li>
 </ul>
 <h2>5. SCENARIO CORPUS & BENCHMARKS</h2>
-<p>AgentV ships with a corpus of 5,000+ out-of-the-box, AES v1.4-compliant scenarios across 50+ industry verticals. These scenarios represent complex workflow DAGs rather than simple task checklists.</p>
-<p>The harness natively loads external academic benchmarks like GAIA (via HF loaders) and AssistantBench, and features the Dataproc Engine, which extracts gold-standard schemas across 7 sectors (Finance, Healthcare, Energy, Telecom, E-Commerce, Agriculture, and Transportation) for realistic evaluations.</p>
+<p>AgentV ships with a corpus of 5,000+ out-of-the-box, AES v1.4-compliant scenario templates across 50+ industry verticals. These scenarios represent complex workflow DAGs rather than simple task checklists.</p>
+<p>The harness can natively load external academic benchmarks like GAIA (via HF loaders) and AssistantBench, and features the Dataproc Engine, which can extract gold-standard schemas across 7 sectors (Finance, Healthcare, Energy, Telecom, E-Commerce, Agriculture, and Transportation) for realistic evaluations.</p>
 <h2>6. COMMERCIAL MODEL & PRODUCT MATRIX</h2>
 <table>
       <thead>
@@ -890,7 +890,7 @@
       </thead>
       <tbody>
 <tr><td><strong>Core Evaluation Engine (AES v1.4)</strong></td><td>Yes (Apache 2.0)</td><td>Yes</td></tr>
-<tr><td><strong>5,000+ Starter Scenarios & Visual CLI</strong></td><td>Yes</td><td>Yes (Prioritized Updates)</td></tr>
+<tr><td><strong>5,000+ Starter Scenarios & Visual CLI</strong></td><td>Yes (As Provided)</td><td>Yes (Customizable)</td></tr>
 <tr><td><strong>Ed25519 + optional ML-DSA-65 signing</strong></td><td>Yes</td><td>Yes</td></tr>
 <tr><td><strong>Behavioral DNA Fingerprint</strong></td><td>v1.2.1 (Linear)</td><td>v2.0 (Markov transition matrix + latency SLA)</td></tr>
 <tr><td><strong>Identity Sync (OIDC / SCIM 2.0)</strong></td><td>No</td><td>Yes (Okta, Azure AD, OAuth2, PBAC)</td></tr>
@@ -911,7 +911,7 @@
 <p style="margin-top:24px;font-weight:bold;color:var(--cyan);">Q: Where is the private verification key stored in Enterprise?</p>
 <p>By default, the IdentityService handles keys in a local vault. For enterprise compliance, the system delegates signing to external HSMs or cloud KMS solutions using the TraceVerificationInterceptor. Zero-Exposure Signing ensures raw telemetry never leaves the secure execution context.</p>
 <p style="margin-top:24px;font-weight:bold;color:var(--cyan);">Q: How do auditors verify that a certificate has not been tampered with?</p>
-<p>Auditors use the CLI command 'agentv verify --path <run_id>'. This checks if the JSONL trace matches its signed hash, confirms that all sidecar artifacts in the ledger match their test-time hashes, and validates that the signature was generated by the authority's public key registered in the VC v3.0.0.</p>
+<p>Auditors use the CLI command 'agentv verify --path <run_id>'. This checks if the JSONL trace matches its signed hash, confirms that all sidecar artifacts in the ledger match their test-time hashes, and validates that the signature was generated by the authority's public key registered in the Verification Certificate.</p>
 
     <footer>
       <p>&copy; 2026 AgentV OS. All rights reserved. To learn more, visit <a href="https://agentvos.ai/insights">agentvos.ai/insights</a>.</p>

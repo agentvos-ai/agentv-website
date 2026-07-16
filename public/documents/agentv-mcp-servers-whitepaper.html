@@ -949,7 +949,7 @@
           <td><strong>Out-of-Order Execution</strong></td>
           <td>Agent invokes a write op before required conditions are satisfied.</td>
           <td>Unauthorized state mutation; billing charged without authorization.</td>
-          <td>DAG engine evaluates dependency graph; returns <code>DAG_PRECONDITION_UNSATISFIED</code> deny record.</td>
+          <td>DAG engine evaluates dependency graph; returns a policy block status (e.g. <code>status: "blocked"</code>) recorded in the run trace.</td>
           <td>Sequence violations against the registered execution DAG.</td>
           <td>None — AgentV is the primary control point for ordering enforcement.</td>
         </tr>
@@ -1042,7 +1042,7 @@
       <li><strong>Blocks:</strong> Invocations whose preceding dependencies are unfulfilled or failed.</li>
       <li><strong>Emits:</strong> Policy decision records indicating allow/deny and rule IDs.</li>
     </ul>
-    <p><em>Example:</em> If `postgres_mcp::execute_query` (write plan) is called before `stripe_charge` returns success, the DAG engine halts the execution sequence and returns `DAG_PRECONDITION_UNSATISFIED`, preventing unauthorized account upgrades.</p>
+    <p><em>Example:</em> If `postgres_mcp::execute_query` (write plan) is called before `stripe_charge` returns success, the DAG engine halts the execution sequence and emits a policy denial block (e.g., <code>status: "blocked"</code> for that execution node), preventing unauthorized account upgrades.</p>
 
     <h3>Pillar 3: Mutation and Failure Simulation</h3>
     <p>AgentV evaluates agent resilience by running test scenarios against a simulated environment. The mutator injects specific errors based on this taxonomy, running against isolated sandboxes or mocked transports:</p>
@@ -1108,9 +1108,9 @@ RUN_LOG_DIR=runs
 JUDGE_PROVIDER=ollama
 JUDGE_MODEL=llama4</pre>
         </div>
-        <p><em>Note:</em> <code>EVAL_ROUTING_STRATEGY</code> is an environment variable specifying the Capability-Based Routing strategy (e.g., `Priority_Standard` or custom mappings) used to bind abstract capability requirements to concrete endpoints.</p>
+        <p><em>Note:</em> <code>EVAL_ROUTING_STRATEGY</code> is an environment variable specifying the Capability-Based Routing strategy (e.g., `Priority_Standard` or custom mappings) used to bind abstract capability requirements to concrete endpoints. While EVAL_ROUTING_STRATEGY acts as the environment switch, the routing behaviors themselves are defined in-registry (within <code>.aes/config/routing/manifest.json</code> and <code>.aes/config/routing.d/</code>). The runner loads these JSON mappings to dynamically bind capabilities based on the active strategy's priority constraints.</p>
       </li>
-      <li><strong>MCP Server Registration:</strong> Register the PostgreSQL and Billing simulators in <code>.aes/config/shims.d/</code>. Each file in this directory is merged into the authoritative shim registry at startup:
+      <li><strong>MCP Server Registration:</strong> Register the PostgreSQL and Billing simulators in <code>.aes/config/shims.d/</code>. Each file in this directory is merged into the shim registry at startup:
         <div class="cb">
           <div class="cb-h"><span class="cb-lang">json</span><span class="cb-file">.aes/config/shims.d/10_billing_scenario.json</span></div>
           <pre>{
