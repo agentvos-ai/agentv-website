@@ -816,7 +816,7 @@
     <p>Testing agents solely under pristine testing suites creates a dangerous sandbox illusion. In production, agents face dirty API responses, network latency spikes, concurrent state writes, and creative prompt injections. Chaos mutation (or "agentic fuzzing") actively simulates these chaotic constraints mid-run, uncovering critical security, compliance, and reliability vulnerabilities before the agent can commit destructive changes to production databases.</p>
 
     <h2>Mechanics of the Mutator Framework</h2>
-    <p>AgentV implements chaos mutation non-invasively through the <code>eval_runner/mutator.py</code> module. A centralized <code>MutationService</code> manages thread-isolated middleware interceptors. Rather than mutating scenario code on disk or modifying the agent's internal logic, the engine intercepts the active evaluation run in memory on the fly.</p>
+    <p>AgentV implements chaos mutation non-invasively through the extensible <code>eval_runner/mutator.py</code> module. A centralized <code>MutationService</code> manages thread-isolated middleware interceptors. Rather than mutating scenario code on disk or modifying the agent's internal logic, the engine intercepts the active evaluation run in memory on the fly.</p>
     <p>As the agent executes, registered <code>ScenarioMutator</code> instances hook into the loop: dynamically swapping user prompt tokens, introducing network timeouts, corrupting database rows, or altering the execution order of APIs. This allows AgentV to evaluate agent behavior under synthetic friction and identify failure recovery paths in real time.</p>
 
     <h2>The Mutation Tier Taxonomy</h2>
@@ -905,7 +905,7 @@
     <p>The mutation engine's tiered architecture allows enterprise teams to progressively harden agents from baseline linguistic robustness through to full adversarial security stress, calibrating test intensity to the agent's autonomy level, system access scope, and the regulatory environment in which it operates. Each mutation variant generates a structured evaluation signal that feeds directly into the AgentV OS Standards Registry, enabling pass/fail thresholds to be set per failure class and verified cryptographically at deployment gate.</p>
 
     <h2>Impact & Enterprise Risk Mitigation</h2>
-    <p>By executing these mutations automatically in staging, AgentV OS helps security and engineering teams find critical flaws before they reach production. Evaluating agents against a rich, multi-tiered mutation matrix is the only way to build trust in probabilistic systems, ensuring compliance and operational stability.</p>
+    <p>By executing these mutations automatically in staging, AgentV OS helps security and engineering teams find critical flaws <i>before they reach production</i>. Evaluating agents against a rich, multi-tiered mutation matrix is the only way to build trust in probabilistic systems, ensuring compliance and operational stability.</p>
     
 
     <footer>
