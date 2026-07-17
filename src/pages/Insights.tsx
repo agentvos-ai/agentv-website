@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, ChevronRight, BookOpen, Download, X, Lock, Check, Terminal } from 'lucide-react';
+import { captureLead } from '../lib/actions';
 
 // Components
 import { ResourceCard, ResourceGrid, InlineStrip, AmbientPrompt, FuturePhaseCard } from '../components/insights/UngatedCtas';
@@ -107,9 +108,23 @@ const GatedPaperModal = ({
   paper: { title: string; pdfUrl: string; htmlUrl: string } | null;
 }) => {
   const [status, setStatus] = useState<'idle' | 'processing' | 'success'>('idle');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
+  const [role, setRole] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    if (isOpen) setStatus('idle');
+    if (isOpen) {
+      setStatus('idle');
+      setFirstName('');
+      setLastName('');
+      setEmail('');
+      setCompany('');
+      setRole('');
+      setErrorMessage('');
+    }
   }, [isOpen]);
 
   if (!paper) return null;
@@ -161,11 +176,35 @@ const GatedPaperModal = ({
                       Enter your corporate details below to unlock the full in-depth technical research paper.
                     </p>
 
+                    {errorMessage && (
+                      <p className="text-xs text-red-500 text-center mb-4">{errorMessage}</p>
+                    )}
+
                     <form
-                      onSubmit={(e) => {
+                      onSubmit={async (e) => {
                         e.preventDefault();
                         setStatus('processing');
-                        setTimeout(() => setStatus('success'), 1500);
+                        setErrorMessage('');
+                        try {
+                          const fullName = `${firstName} ${lastName}`.trim();
+                          const result = await captureLead({
+                            name: fullName,
+                            email,
+                            company,
+                            role: role || 'Professional',
+                            assetTitle: paper.title,
+                            assetType: 'Whitepaper'
+                          });
+                          if (result.success || (result.error && result.error.includes('not configured'))) {
+                            setStatus('success');
+                          } else {
+                            setErrorMessage(result.error || 'Failed to submit.');
+                            setStatus('idle');
+                          }
+                        } catch (err: any) {
+                          setErrorMessage(err.message || 'Submission error');
+                          setStatus('idle');
+                        }
                       }}
                       className="space-y-3"
                     >
@@ -174,24 +213,40 @@ const GatedPaperModal = ({
                           className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
                           type="text"
                           placeholder="First Name"
+                          value={firstName}
+                          onChange={(e) => setFirstName(e.target.value)}
                           required
                         />
                         <input
                           className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
                           type="text"
                           placeholder="Last Name"
+                          value={lastName}
+                          onChange={(e) => setLastName(e.target.value)}
                         />
                       </div>
                       <input
                         className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
                         type="email"
                         placeholder="Work Email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         required
                       />
                       <input
                         className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
                         type="text"
                         placeholder="Company name"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        required
+                      />
+                      <input
+                        className="w-full bg-bg-dark border border-white/10 rounded-xl p-3 text-sm text-white focus:border-accent-cyan outline-none transition-all placeholder:text-text-muted/50"
+                        type="text"
+                        placeholder="Job Title / Role"
+                        value={role}
+                        onChange={(e) => setRole(e.target.value)}
                         required
                       />
                       <button type="submit" className="btn btn-primary w-full py-4 text-sm mt-2">
