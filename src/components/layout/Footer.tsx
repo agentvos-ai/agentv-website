@@ -68,7 +68,7 @@ const Footer = () => {
                 { name: 'Insights', path: '/insights' },
                 { name: 'Webinars', path: '/webinars' },
                 { name: 'AES Spec', path: '/docs/aes-spec' },
-                { name: 'Benchmarks', path: '/model-wars' }
+                { name: 'Book Demo', path: '/book-demo' }
               ].map((link) => (
                 <li key={link.name}>
                   <Link to={link.path} className="text-sm font-bold text-text-muted hover:text-white transition-colors">
