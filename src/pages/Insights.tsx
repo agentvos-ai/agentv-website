@@ -54,46 +54,46 @@ const researchPapers = [
     category: "Architectural Taxonomy",
     title: "The Enterprise AI Agent Failure Taxonomy",
     body: "A technical breakdown of the 11 classes of silent failure modes in production agents, including context decay, goal drift, stateful degradation, and adversarial persona capture.",
-    readTime: "15 min",
+    readTime: "7 min",
     pdfUrl: "/documents/the-enterprise-ai-agent-failure-taxonomy.pdf",
     htmlUrl: "/documents/the-enterprise-ai-agent-failure-taxonomy.html",
     gated: true
   },
   {
     category: "Technical White Paper",
-    title: "Silent State Divergence in AI Agents",
+    title: "Silent State Divergence: The Hidden Failure Mode Behind Enterprise AI Incidents",
     body: "An engineering deep dive into the mechanics of Silent State Divergence (SSD) where minor, compounding context deviations lead to catastrophic, undetected operational failures.",
-    readTime: "8 min",
+    readTime: "10 min",
     pdfUrl: "/documents/silent-state-divergence-whitepaper.pdf",
     htmlUrl: "/documents/silent-state-divergence-whitepaper.html",
     gated: false
   },
   {
-    category: "Stress-Test Engineering",
-    title: "AgentV Mutator Framework",
-    body: "A deep dive into the mechanics of the AgentV Mutator framework, detailing the mutation tier taxonomy and how chaos mutation isolates vulnerabilities in agent orchestration graphs.",
-    readTime: "12 min",
-    pdfUrl: "/documents/agentv-mutation-framework-whitepaper.pdf",
-    htmlUrl: "/documents/agentv-mutation-framework-whitepaper.html",
-    gated: true
+    category: "CTO Primer",
+    title: "AgentV: Verification Infrastructure for Enterprise AI",
+    body: "The definitive CTO guide to AgentV OS core architecture, featuring quantum-safe audit trails, scenario corpus design, cryptographic provenance, and governance layers.",
+    readTime: "10 min",
+    pdfUrl: "/documents/agentv-verification-os-cto-technical-paper.pdf",
+    htmlUrl: "/documents/agentv-verification-os-cto-technical-paper.html",
+    gated: false
   },
   {
     category: "Integration Architecture",
     title: "Securing Agentic Tool Integration: AgentV & MCP",
     body: "Reference architecture and deployment boundaries for securing Model Context Protocol (MCP) integrations, neutralizing risks like privilege escalation and tool hallucination.",
-    readTime: "16 min",
+    readTime: "15 min",
     pdfUrl: "/documents/agentv-mcp-servers-whitepaper.pdf",
     htmlUrl: "/documents/agentv-mcp-servers-whitepaper.html",
     gated: true
   },
   {
-    category: "CTO Primer",
-    title: "AgentV: Verification Infrastructure for Enterprise AI",
-    body: "The definitive CTO guide to AgentV OS core architecture, featuring quantum-safe audit trails, scenario corpus design, cryptographic provenance, and governance layers.",
-    readTime: "12 min",
-    pdfUrl: "/documents/agentv-verification-os-cto-technical-paper.pdf",
-    htmlUrl: "/documents/agentv-verification-os-cto-technical-paper.html",
-    gated: false
+    category: "Stress-Test Engineering",
+    title: "AgentV Mutator Framework",
+    body: "A deep dive into the mechanics of the AgentV Mutator framework, detailing the mutation tier taxonomy and how chaos mutation isolates vulnerabilities in agent orchestration graphs.",
+    readTime: "8 min",
+    pdfUrl: "/documents/agentv-mutation-framework-whitepaper.pdf",
+    htmlUrl: "/documents/agentv-mutation-framework-whitepaper.html",
+    gated: true
   }
 ];
 

@@ -140,7 +140,7 @@ export default function Contact() {
               {[
                 { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness", color: "hover:text-white" },
                 { Icon: Twitter, href: "https://x.com/agentv_os", color: "hover:text-[#1DA1F2]" },
-                { Icon: Linkedin, href: "https://linkedin.com/company/agentv-os", color: "hover:text-[#0077b5]" },
+                { Icon: Linkedin, href: "https://linkedin.com/company/agentv", color: "hover:text-[#0077b5]" },
                 { Icon: DiscordIcon, href: "https://discord.gg/agentv", color: "hover:text-[#5865F2]" }
               ].map((item, i) => (
                 <a
