@@ -6,7 +6,7 @@ import { useEffect } from "react";
 export default function BookDemo() {
   useEffect(() => {
     (async function () {
-      const cal = await getCalApi({"namespace":"30min"});
+      const cal = await getCalApi({ "namespace": "30min" });
       cal("ui", {
         "theme": "dark",
         "hideEventTypeDetails": false,
@@ -55,7 +55,7 @@ export default function BookDemo() {
 
               <div className="p-6 rounded-2xl bg-accent-green/5 border border-accent-green/10">
                 <p className="text-sm text-accent-green leading-relaxed italic">
-                  "AgentV OS is the first tool that actually gives us cryptographic proof of agent reliability." 
+                  "AgentV OS is the first system that actually gives us cryptographic proof of agent reliability."
                   <span className="block not-italic font-bold mt-2">- Lead AI Engineer, Fortune 500</span>
                 </p>
               </div>

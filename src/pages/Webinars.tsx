@@ -30,7 +30,7 @@ const pastWebinars = [
     title: "Luna-Judge vs. Human Evaluators",
     duration: "52 min",
     views: "850",
-    thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc462824100?auto=format&fit=crop&q=80&w=2832&ixlib=rb-4.0.3",
+    thumbnail: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2832",
     category: "Benchmarks"
   },
   {
@@ -152,9 +152,9 @@ export default function Webinars() {
                 <div className="relative group cursor-pointer hidden lg:block">
                   <div className="aspect-video rounded-3xl overflow-hidden glass border-white/10 relative">
                     <img
-                      src="https://images.unsplash.com/photo-1591115711422-2438f4659ee7?auto=format&fit=crop&q=80&w=2832"
+                      src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=2832"
                       alt="Webinar Preview"
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-40 group-hover:opacity-60"
+                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-50 group-hover:opacity-75"
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="w-20 h-20 rounded-full bg-accent-indigo/20 backdrop-blur-xl border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
@@ -197,7 +197,7 @@ export default function Webinars() {
                   <img
                     src={webinar.thumbnail}
                     alt={webinar.title}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 opacity-30 group-hover:opacity-60"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 opacity-50 group-hover:opacity-75"
                   />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                     <span className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-2xl text-[10px] font-black tracking-widest text-white/80 border border-white/10 uppercase">

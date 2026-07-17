@@ -33,7 +33,7 @@ const Footer = () => {
               {[
                 { Icon: Github, href: "https://github.com/najeed/ai-agent-eval-harness" },
                 { Icon: Twitter, href: "https://x.com/agentv_os" },
-                { Icon: Linkedin, href: "https://linkedin.com/company/agentv-os" },
+                { Icon: Linkedin, href: "https://linkedin.com/company/agentv" },
                 { Icon: DiscordIcon, href: "https://discord.gg/agentv" }
               ].map(({ Icon, href }, i) => (
                 <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="p-3 rounded-xl bg-white/5 border border-white/5 text-text-muted hover:text-white hover:border-white/20 transition-all">
