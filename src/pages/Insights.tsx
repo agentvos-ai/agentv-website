@@ -44,8 +44,8 @@ const SectionDivider = ({ label }: { label: string }) => (
 const featuredPaper = {
   category: "Featured Board Briefing",
   title: "Who's Liable When Your AI Agent Is Wrong?",
-  body: "A board-level briefing outlining the legal, operational, and regulatory liability frameworks for autonomous AI agents. This document provides critical guidance for board members, general counsels, and AI engineering leaders on risk mitigation and accountability structures.",
-  readTime: "5 min",
+  body: "A board-level briefing outlining the legal, operational, and regulatory liability frameworks for autonomous AI agents. This briefing provides critical guidance for board members, chief financial officers, general counsels, and AI transformation leaders on risk mitigation and accountability structures.",
+  readTime: "7 min",
   pdfUrl: "/documents/board-briefing-whos-liable.pdf",
   gated: false
 };
