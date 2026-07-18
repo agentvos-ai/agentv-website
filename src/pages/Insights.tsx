@@ -41,6 +41,15 @@ const SectionDivider = ({ label }: { label: string }) => (
   </div>
 );
 
+const featuredPaper = {
+  category: "Featured Board Briefing",
+  title: "Who's Liable When Your AI Agent Is Wrong?",
+  body: "A board-level briefing outlining the legal, operational, and regulatory liability frameworks for autonomous AI agents. This document provides critical guidance for board members, general counsels, and AI engineering leaders on risk mitigation and accountability structures.",
+  readTime: "5 min",
+  pdfUrl: "/documents/board-briefing-whos-liable.pdf",
+  gated: false
+};
+
 const researchPapers = [
   {
     category: "Core Strategic White Paper",
@@ -443,6 +452,48 @@ export default function Insights() {
       >
         {/* Enterprise Research & White Papers Section */}
         <SectionDivider label="Enterprise Research & White Papers" />
+
+        {/* Featured Paper Card */}
+        <div className="mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative overflow-hidden rounded-2xl border border-accent-cyan/30 bg-bg-dark/60 backdrop-blur-xl p-8 md:p-12 shadow-[0_0_50px_rgba(0,186,255,0.15)] group hover:border-accent-cyan/50 transition-all duration-500"
+          >
+            {/* Ambient background glow inside the card */}
+            <div className="absolute -right-24 -top-24 w-96 h-96 bg-accent-cyan/10 blur-[100px] rounded-full pointer-events-none group-hover:bg-accent-cyan/15 transition-all duration-500" />
+
+            <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start md:items-center justify-between">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-cyan/10 border border-accent-cyan/20 font-mono text-[9px] uppercase tracking-[0.2em] text-accent-cyan mb-6">
+                  <Sparkles className="w-3.5 h-3.5 text-accent-cyan animate-pulse" />
+                  Featured Board Briefing
+                </div>
+                <h2 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight tracking-tight group-hover:text-accent-cyan transition-colors duration-300">
+                  {featuredPaper.title}
+                </h2>
+                <p className="text-text-secondary text-base md:text-lg leading-relaxed mb-6 opacity-90">
+                  {featuredPaper.body}
+                </p>
+                <div className="flex items-center gap-6 font-mono text-xs text-text-muted">
+                  <span className="flex items-center gap-1.5">⏱ {featuredPaper.readTime}</span>
+                  <span className="flex items-center gap-1.5">📄 Board Level Insights</span>
+                </div>
+              </div>
+              <div className="w-full md:w-auto shrink-0">
+                <a
+                  href={featuredPaper.pdfUrl}
+                  download
+                  className="flex items-center justify-center gap-3 py-4 px-8 rounded-xl bg-accent-cyan text-bg-dark hover:bg-white hover:text-bg-dark font-bold text-sm transition-all duration-300 shadow-[0_4px_20px_rgba(0,186,255,0.3)] hover:shadow-[0_4px_30px_rgba(255,255,255,0.3)] text-center w-full md:w-auto font-mono uppercase tracking-wider"
+                >
+                  <Download className="w-4 h-4" /> Download Briefing
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {researchPapers.map((paper, index) => (
             <ResearchPaperCard key={index} {...paper} onGateTrigger={setGatedPaper} />
