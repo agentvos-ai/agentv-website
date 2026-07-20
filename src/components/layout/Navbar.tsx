@@ -26,10 +26,11 @@ const Navbar = () => {
 
   const navItems = [
     { name: 'Simulate Run', path: '/#demo-sandbox' },
-    { name: 'Intelligence Hub', path: '/insights' },
+    { name: 'Solution', path: '/solution' },
     //  { name: 'Webinars', path: '/webinars' },
-    { name: 'Docs', path: '/docs' },
-    { name: 'Pricing', path: '/pricing' },
+    //  { name: 'Docs', path: '/docs' },
+    //  { name: 'Pricing', path: '/pricing' },
+    { name: 'Intelligence Hub', path: '/insights' },
     { name: 'Contact', path: '/contact' },
     { name: 'Book Demo', path: '/book-demo' },
   ];
