@@ -512,9 +512,9 @@ export default function Insights() {
             href="/documents/production-confidence-case-study.pdf"
           />
           <ResourceCard
-            type="Sample Report"
-            title="Agent Verification Report: Generic Enterprise Suite"
-            body="A complete, industrial-grade verification certificate (VC v3.0) for a deterministic evaluation run across 5 industries."
+            type="Special Report"
+            title="The Verification Imperative: Why Agent Trust Infra Can No Longer Wait"
+            body="An analysis of why enterprises need to invest in agent verification infrastructure to ensure the safety and ROI of their AI agents."
             readTime="5 min"
             format="PDF"
             href="/documents/agent-verification-report-generic.pdf"
@@ -522,7 +522,7 @@ export default function Insights() {
           <ResourceCard
             type="Guide"
             title="AES Specification: The Definitive Author's Guide"
-            body="Schema reference, validation rules, and 12 worked examples for writing production-quality evaluation scenarios."
+            body="Schema reference, validation rules, and examples for writing production-quality evaluation scenarios."
             readTime="15 min"
             format="Docs"
             href="/docs/aes-spec"
