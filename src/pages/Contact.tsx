@@ -193,7 +193,7 @@ export default function Contact() {
                         name="firstName"
                         value={formData.firstName}
                         onChange={handleChange}
-                        placeholder="Najeed"
+                        placeholder="Susan"
                         className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.firstName ? 'border-red-500/50' : 'border-white/10'}`}
                       />
                       {errors.firstName && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
@@ -208,7 +208,7 @@ export default function Contact() {
                         name="lastName"
                         value={formData.lastName}
                         onChange={handleChange}
-                        placeholder="Khan"
+                        placeholder="Sharma"
                         className={`w-full bg-white/5 border rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors ${errors.lastName ? 'border-red-500/50' : 'border-white/10'}`}
                       />
                       {errors.lastName && <AlertCircle className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-red-500" />}
@@ -235,7 +235,7 @@ export default function Contact() {
 
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Phone (Optional)</label>
+                    <label className="text-xs uppercase tracking-widest text-text-muted">Phone (Optional)</label>
                     <input
                       type="tel"
                       name="phone"
@@ -246,13 +246,13 @@ export default function Contact() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Company (Optional)</label>
+                    <label className="text-xs uppercase tracking-widest text-text-muted">Company (Optional)</label>
                     <input
                       type="text"
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      placeholder="ACME Corp"
+                      placeholder="Cyberdyne Systems"
                       className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors"
                     />
                   </div>
@@ -260,18 +260,18 @@ export default function Contact() {
 
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Job Title (Optional)</label>
+                    <label className="text-xs uppercase tracking-widest text-text-muted">Job Title (Optional)</label>
                     <input
                       type="text"
                       name="title"
                       value={formData.title}
                       onChange={handleChange}
-                      placeholder="AI Architect"
+                      placeholder="AI Maven"
                       className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 focus:border-accent-blue outline-none transition-colors"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-text-muted">Industry (Optional)</label>
+                    <label className="text-xs uppercase tracking-widest text-text-muted">Industry (Optional)</label>
                     <div className="relative">
                       <select
                         name="industry"
