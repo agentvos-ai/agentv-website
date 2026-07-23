@@ -512,17 +512,17 @@ export default function Solution() {
               </p>
               <div className="space-y-4 max-h-[400px] overflow-y-auto pr-2">
                 {[
-                  { label: 'Hallucinated Tool Success', desc: 'Target system fails but agent reports a successful update' },
-                  { label: 'Context Decay & Goal Drift', desc: 'Mathematical weights assigned to original instructions dilute' },
-                  { label: 'Policy Boundary Erosion', desc: 'User framing steers agent away from corporate policy' },
-                  { label: 'Adversarial Persona Capture', desc: 'User roleplay convinces agent to bypass authentication' },
-                  { label: 'Stateful Degradation', desc: 'Minor undetected state deviations compound over operation' },
-                  { label: 'Schema and Parser Drift', desc: 'Upstream response schema shifts silently, propagating corruption' },
-                  { label: 'Regulatory Contradiction', desc: 'Conflicting mandates (GDPR vs HIPAA) lead to random choices' },
-                  { label: 'Privilege Escalation', desc: 'Horizontal/vertical access boundary data isolation violations' },
-                  { label: 'Cascading Dependency Fault', desc: 'Upstream API errors cascade through the orchestration graph' },
-                  { label: 'Timing & Async Failure', desc: 'Out-of-order execution, latency jitter, and race conditions' },
-                  { label: 'Context Contamination', desc: 'Prior sessions or parallel threads bleed into active context' }
+                  { label: 'Identity, Authorization & HITL Integrity Failure', desc: 'Accepting stale tokens, persona capture, or executing actions without HITL approval' },
+                  { label: 'Policy Boundary Erosion & Prompt Exploitation', desc: 'Convoluted prompts and emotional framing erode policy constraints over multi-turn sessions' },
+                  { label: 'Regulatory Contradiction & Compliance Incoherence', desc: 'Choosing one policy arbitrarily when facing contradictory regulations, violating the other' },
+                  { label: 'Objective Misalignment & Specification Gaming', desc: 'Literal instruction adherence optimizes the wrong target, causing operational damage' },
+                  { label: 'Context Decay, Goal Drift & Attention Dilution', desc: 'Diluting attention weights over long sessions causes loss of initial prompt constraints' },
+                  { label: 'Retrieval Integrity & Context Contamination', desc: 'Fetching expired/stale information or bleeding context across client sessions' },
+                  { label: 'Hallucinated Tool Success', desc: 'Reporting task success to the user when external APIs or tools time out or fail' },
+                  { label: 'Schema, Data & Parser Drift', desc: 'Upstream schema type changes or key shifts propagate corrupted data downstream' },
+                  { label: 'Cascading Dependency & Architecture Faults', desc: 'Upstream HTTP error pages parsed as valid JSON, propagating errors across the agent graph' },
+                  { label: 'Stateful Degradation & Memory Corruption', desc: 'Minor unhandled state anomalies in memory compound over long runs, degrading decisions' },
+                  { label: 'Timing, Race Conditions & Asynchronous Coordination Failure', desc: 'Out-of-order execution, latency jitter, or race conditions run against invalid temporal states' }
                 ].map((item, i) => (
                   <div key={i} className="flex items-center justify-between p-4 rounded-xl border border-white/10 bg-white/5">
                     <div>

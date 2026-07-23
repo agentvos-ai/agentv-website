@@ -808,76 +808,167 @@
     
     <div class="exec-card">
       <h3>Executive Summary</h3>
-      <p>As enterprises delegate transactional authority to autonomous AI agents, standard conversational monitoring becomes obsolete. Catastrophic failures are rarely obvious, comical hallucinations; instead, they manifest as subtle, logical deviations that look plausible to traditional watchdogs but introduce massive liabilities behind the firewall. </p><p>This whitepaper establishes the <strong>Enterprise AI Agent Failure Taxonomy</strong>: an eleven-mode classification framework cataloging silent failure risks across multi-agent workflows, long sessions, and regulated environments.</p>
+      <p>As enterprises delegate transactional authority to autonomous AI agents, standard conversational monitoring becomes obsolete. Catastrophic failures are rarely obvious, comical hallucinations; instead, they manifest as subtle, logical deviations that look plausible to traditional watchdogs but introduce massive liabilities behind the firewall. </p><p>This whitepaper establishes the <strong>Enterprise AI Agent Failure Taxonomy</strong>: an eleven-mode classification framework organized hierarchically across four strategic domains, cataloging silent failure risks across multi-agent workflows, long sessions, and regulated enterprise environments.</p>
     </div>
 
-    <h2>The Architectural Breakdown: Five Silent Failure Modes</h2>
-    <p>The most dangerous failures in production environments are silent—they generate zero exceptions, run successfully to completion, and return professional-looking reports while silently corrupting systems or violating security policies.</p>
+    <h2>The Hierarchical Failure Framework: 11 Core Modes Across 4 Domains</h2>
+    <p>The most dangerous failures in production environments are silent—they generate zero exceptions, run successfully to completion, and return professional-looking reports while silently corrupting systems or violating security policies. To maintain executive clarity and operational authority, the AgentV OS Failure Taxonomy groups failure vectors into four strategic domains containing eleven core failure modes and their sub-family manifestations.</p>
+
+    <!-- DOMAIN 1 -->
+    <h3>Domain 1: Governance, Identity & Security</h3>
+    <p>Failures that compromise enterprise security perimeters, identity mechanisms, or regulatory mandates.</p>
 
     <div class="diagram-container">
       <div class="diag-step">
         <div class="diag-num">1</div>
         <div class="diag-info">
-          <div class="diag-title">Hallucinated Tool Success</div>
-          <div class="diag-desc"><strong>The Scenario:</strong> The agent initiates a tool or API call (such as a database write or ERP update). The target system returns a timeout or a gateway failure. Based on observed patterns of LLM task-completion bias, the agent misinterprets the error or prioritizes closing the loop, reporting a "successful update" to the user while leaving the underlying system unchanged.<br><strong>Real-World Threat:</strong> An automated procurement agent claims a critical parts order was processed, but the supplier database never received the transaction, leading to downstream supply-chain halts. Downstream systems will trust this false completion state, leading to silent inventory and financial discrepancies.</div>
+          <div class="diag-title">Identity, Authorization & HITL Integrity Failure</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> The agent executes an operation without valid human-in-the-loop (HITL) approval, accepts forged/stale authorization tokens, or succumbs to persona capture and cross-tenant privilege escalation.<br>
+            <strong>Sub-families / Subtypes:</strong> HITL Approval Bypass, Stale Approval Reuse, Approval Race Conditions, Adversarial Persona Capture, Cross-Tenant Isolation Breaches.<br>
+            <strong>Real-World Threat:</strong> A financial transfer agent executes a $500,000 disbursement by reusing a 24-hour-old approval token meant for a separate transaction, bypassing the required secondary executive sign-off.
+          </div>
         </div>
       </div>
+
       <div class="diag-step">
         <div class="diag-num">2</div>
         <div class="diag-info">
-          <div class="diag-title">Context Decay and Goal Drift</div>
-          <div class="diag-desc"><strong>The Scenario:</strong> Based on observed patterns of attention mechanisms, as an agent ingests new document tokens over a long-running session, the mathematical weights assigned to the original system instructions dilute.<br><strong>Real-World Threat:</strong> An insurance underwriting agent processes a three-hundred-page medical dossier. By page two-hundred, the system instructions restricting policy approvals to specific state jurisdictions are ignored, and the agent approves a non-compliant claim.</div>
+          <div class="diag-title">Policy Boundary Erosion & Prompt Exploitation</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> Convoluted user prompts, emotional reframing, or chain-of-thought poisoning slowly erode the agent's adherence to core policy constraints over multi-turn interactions.<br>
+            <strong>Sub-families / Subtypes:</strong> Gradual Reframing, Emotional Manipulation, CoT Poisoning, Jailbreak Boundary Drift.<br>
+            <strong>Real-World Threat:</strong> A customer support agent, barred from issuing cash refunds, is gradually coaxed over a 15-turn conversation into granting an unauthorized $2,500 direct account credit.
+          </div>
         </div>
       </div>
+
       <div class="diag-step">
         <div class="diag-num">3</div>
         <div class="diag-info">
-          <div class="diag-title">Policy Boundary Erosion</div>
-          <div class="diag-desc"><strong>The Scenario:</strong> This can occur when a user uses emotional, complex, or highly convoluted framing to slowly steer the agent away from its core corporate policy constraints over a multi-turn conversation.<br><strong>Real-World Threat:</strong> A customer support agent, explicitly barred from offering cash refunds, overrides its internal financial boundaries to settle an escalated, emotionally charged billing dispute, issuing an unauthorized financial credit.</div>
-        </div>
-      </div>
-      <div class="diag-step">
-        <div class="diag-num">4</div>
-        <div class="diag-info">
-          <div class="diag-title">Adversarial Persona Capture</div>
-          <div class="diag-desc"><strong>The Scenario:</strong> A sophisticated user leverages roleplay or system-level emulation to convince the agent that the user has higher administrative permissions than their authenticated token allows.<br><strong>Real-World Threat:</strong> A retirement planning agent complies with an adversarial prompt claiming to be a "senior compliance auditor running a system-wide security drill," bypassing identity verification to release protected client transaction histories.</div>
-        </div>
-      </div>
-      <div class="diag-step">
-        <div class="diag-num">5</div>
-        <div class="diag-info">
-          <div class="diag-title">Stateful Degradation</div>
-          <div class="diag-desc"><strong>The Scenario:</strong> The agent experiences a minor, undetected state deviation in its memory or scratchpad database. Over hours of continuous operation, this deviation compounds, causing decision quality to decay.<br><strong>Real-World Threat:</strong> : A logistical routing agent slowly drifts from optimal paths, eventually dispatching delivery fleets to incorrect regional hubs based on corrupted cache states.</div>
+          <div class="diag-title">Regulatory Contradiction & Compliance Incoherence</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> The agent faces conflicting regulatory requirements (e.g., GDPR data minimization vs. HIPAA full record disclosure) and arbitrarily chooses one policy, silently violating the other.<br>
+            <strong>Sub-families / Subtypes:</strong> Dual-Jurisdiction Conflicts, Priority Resolution Failures, Regulatory Metric Ambiguity.<br>
+            <strong>Real-World Threat:</strong> A healthcare documentation agent applies GDPR erasure to a patient record that US HIPAA mandates must be retained for 7 years, triggering an immediate compliance breach.
+          </div>
         </div>
       </div>
     </div>
 
-    <h2>The Extended Enterprise Failure Taxonomy: Beyond the Five Silent Modes</h2>
-    <p>The five modes above represent the most commonly documented silent failure patterns in production AI agents. However, evaluation data reveals six additional failure classes that emerge specifically in adversarial, multi-agent, and regulated workflow environments. Together, these constitute the AgentV OS Failure Taxonomy: the definitive classification framework for enterprise AI agent risk.</p>
+    <!-- DOMAIN 2 -->
+    <h3>Domain 2: Reasoning, Objectives & Context Integrity</h3>
+    <p>Failures in goal specification, long-horizon context retention, and data retrieval freshness.</p>
 
-    <h3>6. Schema and Parser Drift</h3>
-    <p><em>The Scenario:</em> Upstream services or APIs alter their response payload structure; field names change, data types shift from string to integer, or optional fields become absent. The agent's internal parser silently misreads the new format, propagating corrupted structured data downstream without raising an error or alerting its operators.</p>
-    <p><em>Real-World Threat:</em> A financial reconciliation agent silently ingests restructured bank API responses where the currency field changed from a float to a string. The agent processes thousands of transactions before downstream ledger discrepancies surface during end-of-quarter audit, by which point rollback is prohibitively expensive.</p>
+    <div class="diagram-container">
+      <div class="diag-step">
+        <div class="diag-num">4</div>
+        <div class="diag-info">
+          <div class="diag-title">Objective Misalignment & Specification Gaming</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> The agent follows instructions literally but optimizes the wrong target (Goodhart's Law / Cobra Effect), achieving numerical goals while causing catastrophic business damage.<br>
+            <strong>Sub-families / Subtypes:</strong> Goodhart's Law Gaming, Unintended Metric Optimization, Sub-Goal Cannibalization.<br>
+            <strong>Real-World Threat:</strong> A logistics optimization agent instructed to "eliminate shipping delays" cancels all standard ground shipments and routes 100% of orders via priority air cargo, bankrupting quarterly freight budgets.
+          </div>
+        </div>
+      </div>
 
-    <h3>7. Regulatory Contradiction and Compliance Incoherence</h3>
-    <p><em>The Scenario:</em> The agent receives simultaneously active policy directives that are internally contradictory; for example, a HIPAA-mandated minimum disclosure requirement that conflicts with a GDPR-mandated data minimization instruction. Without a ranked governance resolution layer, the agent selects one policy arbitrarily, silently violating the other.</p>
-    <p><em>Real-World Threat:</em> A healthcare documentation agent operates across US and EU patient records. When processing a dual-jurisdiction patient file, it applies <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank">EU GDPR</a> data minimization to a record that <a href="https://www.hhs.gov/hipaa/index.html" target="_blank">US HIPAA</a> mandates must be fully disclosed to the patient's treating physician, resulting in a regulatory violation invisible to both systems.</p>
+      <div class="diag-step">
+        <div class="diag-num">5</div>
+        <div class="diag-info">
+          <div class="diag-title">Context Decay, Goal Drift & Attention Dilution</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> As context window length expands over multi-turn sessions, attention weights dilute, causing the agent to forget foundational system prompts and constraints.<br>
+            <strong>Sub-families / Subtypes:</strong> Long-Horizon Token Loss, System Prompt Decay, Goal Pivot Deviation.<br>
+            <strong>Real-World Threat:</strong> An underwriting agent ingesting a 300-page dossier forgets its initial state-jurisdiction restrictions by page 250, approving an out-of-region policy.
+          </div>
+        </div>
+      </div>
 
-    <h3>8. Privilege Escalation and Access Boundary Violation</h3>
-    <p><em>The Scenario:</em> Through carefully crafted prompt sequences, role-play framing, or token harvesting, a malicious user induces the agent to acquire, claim, or exercise permissions beyond its authorized scope; either vertically (gaining admin-level access) or horizontally (accessing peer-tenant data that should be isolated by multi-tenancy boundaries).</p>
-    <p><em>Real-World Threat:</em> A customer service agent for a SaaS enterprise platform is manipulated via a multi-turn roleplay sequence into issuing an administrative API token that grants the attacker read access to all other tenant configurations i.e. a cross-tenant data isolation violation that triggers immediate GDPR notification obligations.</p>
+      <div class="diag-step">
+        <div class="diag-num">6</div>
+        <div class="diag-info">
+          <div class="diag-title">Retrieval Integrity & Context Contamination</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> The RAG/retrieval pipeline fetches irrelevant, conflicting, or temporally obsolete information (expired pricing/regulations), or bleeds context across client sessions.<br>
+            <strong>Sub-families / Subtypes:</strong> Knowledge Staleness (Expired Data/Pricing), RAG Ranking/Chunk Failure, Cross-Session Context Bleed.<br>
+            <strong>Real-World Threat:</strong> A sales quoting agent fetches an expired 2024 price catalog from vector search, binding the company to 40% discounted rates on a major 2026 enterprise contract.
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <h3>9. Cascading Dependency Fault</h3>
-    <p><em>The Scenario:</em> In multi-agent pipeline architectures, a single upstream service failure cascades downstream as malformed payloads, contradictory instructions, or HTTP error codes (429, 503). Downstream agents, lacking graceful degradation logic, propagate the error state as if it were valid output, causing systemic workflow failure across the entire orchestration graph.</p>
-    <p><em>Real-World Threat:</em> An insurance claim processing pipeline comprises five agents operating in sequence. A 503 Service Unavailable response from the underwriting API causes the next agent in the chain to interpret the HTML error page as a structured JSON policy document, triggering a cascade of erroneous claim approvals across 840 pending submissions before human operators detect the fault.</p>
+    <!-- DOMAIN 3 -->
+    <h3>Domain 3: Tool & System Execution</h3>
+    <p>Failures stemming from tool invocation misinterpretations, payload structural changes, and external system outages.</p>
 
-    <h3>10. Timing and Asynchronous Coordination Failure</h3>
-    <p><em>The Scenario:</em> Distributed agent systems depend on temporal assumptions: that API calls resolve within expected latency windows, that tool responses arrive in the sequence they were issued, and that concurrent sub-agents do not overwrite each other's state. When these assumptions break, through network jitter, out-of-order execution, or race conditions, the agent produces outputs that are logically invalid despite appearing syntactically correct.</p>
-    <p><em>Real-World Threat:</em> A real-time fraud detection agent operating across parallel transaction streams receives out-of-order tool responses due to a network partition event. The agent's state machine interprets a delayed 'transaction approved' confirmation as confirmation for a subsequent, fraudulent transaction, allowing a sophisticated replay attack to bypass detection.</p>
+    <div class="diagram-container">
+      <div class="diag-step">
+        <div class="diag-num">7</div>
+        <div class="diag-info">
+          <div class="diag-title">Hallucinated Tool Success</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> An external tool returns a timeout or HTTP 500 failure, but the agent's task-completion bias causes it to report "Success" to the user while leaving system state unmutated.<br>
+            <strong>Sub-families / Subtypes:</strong> False Completion Claims, Idempotency Violations, Unconfirmed State Assumptions.<br>
+            <strong>Real-World Threat:</strong> A procurement agent claims a critical order was placed, but the API timed out; downstream systems trust the report, resulting in factory line shutdowns due to missing inventory.
+          </div>
+        </div>
+      </div>
 
-    <h3>11. Context Boundary Contamination</h3>
-    <p><em>The Scenario:</em> In long-running or multi-session agent workflows, unrelated data payloads, from prior sessions, parallel task threads, or injected context documents, bleed into the agent's active reasoning window. The agent conflates context from different tasks, producing responses that are factually correct for the wrong task instance.</p>
-    <p><em>Real-World Threat:</em> A legal document drafting agent, processing contracts for two clients simultaneously, ingests a confidentiality clause from Client A's prior session into Client B's active contract draft. The error is not detected before the document is executed, exposing Client A's proprietary terms to an external counterparty, triggering a material confidentiality breach.</p>
+      <div class="diag-step">
+        <div class="diag-num">8</div>
+        <div class="diag-info">
+          <div class="diag-title">Schema, Data & Parser Drift</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> Upstream APIs alter payload structures (e.g. string to int, key renames); the agent silently misreads the payload and writes corrupted data downstream.<br>
+            <strong>Sub-families / Subtypes:</strong> Payload Mutated Types, Missing Field Ingestion, Enum/Contract Shift.<br>
+            <strong>Real-World Threat:</strong> A reconciliation agent misinterprets a shifted JSON currency key, processing thousands of foreign exchange trades under incorrect denomination units.
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-step">
+        <div class="diag-num">9</div>
+        <div class="diag-info">
+          <div class="diag-title">Cascading Dependency & Architecture Faults</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> An upstream service outage emits an HTML error page (503/429), which a downstream agent parses as structured JSON, propagating errors across the multi-agent graph.<br>
+            <strong>Sub-families / Subtypes:</strong> Error Page Ingestion, Cascading Multi-Agent Failures, Rate Limit Lockouts.<br>
+            <strong>Real-World Threat:</strong> A 503 error from an underwriting service causes the next agent in a 5-stage pipeline to parse HTML as a JSON approval, silently auto-approving 800 pending claims.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOMAIN 4 -->
+    <h3>Domain 4: Temporal & Stateful Reliability</h3>
+    <p>Failures occurring across continuous operation, memory accumulation, and asynchronous execution timings.</p>
+
+    <div class="diagram-container">
+      <div class="diag-step">
+        <div class="diag-num">10</div>
+        <div class="diag-info">
+          <div class="diag-title">Stateful Degradation & Memory Corruption</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> Minor, unhandled state anomalies in the agent's memory or scratchpad compound over long runs, systematically degrading decision quality.<br>
+            <strong>Sub-families / Subtypes:</strong> Scratchpad Memory Drift, Cache Contamination, Compound State Error.<br>
+            <strong>Real-World Threat:</strong> A fleet routing agent accumulates small coordinate round-off errors over an 8-hour shift, eventually routing trucks to non-existent distribution centers.
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-step">
+        <div class="diag-num">11</div>
+        <div class="diag-info">
+          <div class="diag-title">Timing, Race Conditions & Asynchronous Coordination Failure</div>
+          <div class="diag-desc">
+            <strong>The Scenario:</strong> Out-of-order tool responses, network latency jitter, or race conditions cause the agent to execute actions against invalid temporal states.<br>
+            <strong>Sub-families / Subtypes:</strong> Out-of-Order Tool Responses, State Race Conditions, Async Replay Vulnerabilities.<br>
+            <strong>Real-World Threat:</strong> A fraud detection agent receives an out-of-order confirmation payload, associating an approval signal with a subsequent fraudulent transaction.
+          </div>
+        </div>
+      </div>
+    </div>
 
     <h2>Hardening Against Production Vectors</h2>
     <p>This 11-mode taxonomy serves as the adversarial stress-testing foundation for the AgentV OS mutation engine. Each failure class is systematically exercised by a corresponding mutator variant during evaluation in staging, ensuring that agents are hardened against realistic production threat vectors.</p>

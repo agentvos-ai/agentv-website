@@ -63,7 +63,7 @@ const researchPapers = [
   {
     category: "Architectural Taxonomy",
     title: "The Enterprise AI Agent Failure Taxonomy",
-    body: "A technical breakdown of the 11 classes of silent failure modes in production agents, including context decay, goal drift, stateful degradation, and adversarial persona capture.",
+    body: "The definitive 11-mode hierarchical classification framework organized across 4 strategic domains, cataloging silent failure risks across multi-agent workflows, long sessions, and regulated enterprise environments.",
     readTime: "7 min",
     pdfUrl: "/documents/the-enterprise-ai-agent-failure-taxonomy.pdf",
     htmlUrl: "/documents/the-enterprise-ai-agent-failure-taxonomy.html",

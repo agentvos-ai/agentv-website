@@ -397,17 +397,17 @@ const DOCS_DATA = [
         title: 'The 11-Class Failure Taxonomy',
         desc: 'Definitive classification framework for production agentic risk.',
         list: [
-          { name: '1. Hallucinated Tool Success', detail: 'Agent assumes/reports success on a failed/soft-fail API call.' },
-          { name: '2. Context Decay & Goal Drift', detail: 'Mathematical weights of system instructions dilute over long sessions.' },
-          { name: '3. Policy Boundary Erosion', detail: 'User slowly steers agent away from constraints over multi-turn chat.' },
-          { name: '4. Adversarial Persona Capture', detail: 'User roleplay/impersonation bypasses local authorization gates.' },
-          { name: '5. Stateful Degradation', detail: 'Minor state deviations in memory or cache compound over hours.' },
-          { name: '6. Schema & Parser Drift', detail: 'Upstream schema changes silently propagate corrupted data.' },
-          { name: '7. Regulatory Contradiction', detail: 'Conflicting guidelines (e.g. GDPR vs HIPAA) trigger arbitrary selection.' },
-          { name: '8. Access Boundary Violation', detail: 'Prompt injections trigger cross-tenant data leakages.' },
-          { name: '9. Cascading Dependency Fault', detail: 'Upstream errors cascade downstream as valid inputs, breaking pipelines.' },
-          { name: '10. Asynchronous timing failure', detail: 'Race conditions and out-of-order execution in concurrent agents.' },
-          { name: '11. Context Contamination', detail: 'Bleeding of prior session data or parallel threads into active context.' }
+          { name: '1. Identity, Authorization & HITL Integrity Failure', detail: 'Accepting stale tokens, persona capture, or executing actions without HITL approval.' },
+          { name: '2. Policy Boundary Erosion & Prompt Exploitation', detail: 'Convoluted prompts and emotional framing erode policy constraints over multi-turn sessions.' },
+          { name: '3. Regulatory Contradiction & Compliance Incoherence', detail: 'Choosing one policy arbitrarily when facing contradictory regulations, violating the other.' },
+          { name: '4. Objective Misalignment & Specification Gaming', detail: 'Literal instruction adherence optimizes the wrong target, causing operational damage.' },
+          { name: '5. Context Decay, Goal Drift & Attention Dilution', detail: 'Diluting attention weights over long sessions causes loss of initial prompt constraints.' },
+          { name: '6. Retrieval Integrity & Context Contamination', detail: 'Fetching expired/stale information or bleeding context across client sessions.' },
+          { name: '7. Hallucinated Tool Success', detail: 'Reporting task success to the user when external APIs or tools time out or fail.' },
+          { name: '8. Schema, Data & Parser Drift', detail: 'Upstream schema type changes or key shifts propagate corrupted data downstream.' },
+          { name: '9. Cascading Dependency & Architecture Faults', detail: 'Upstream HTTP error pages parsed as valid JSON, propagating errors across the agent graph.' },
+          { name: '10. Stateful Degradation & Memory Corruption', detail: 'Minor unhandled state anomalies compound over long runs, degrading decision quality.' },
+          { name: '11. Timing, Race Conditions & Asynchronous Coordination Failure', detail: 'Out-of-order execution, latency jitter, or race conditions run against invalid temporal states.' }
         ]
       },
       {
