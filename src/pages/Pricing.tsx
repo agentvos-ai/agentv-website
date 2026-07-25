@@ -68,7 +68,7 @@ export default function Pricing() {
               desc: 'Hardened OS for high-stakes environments and regulated industries.',
               features: [
                 'PII Redaction Pods',
-                'WORM Trust Logs (SHA-256)',
+                'WORM Trust Logs (SHA3-256)',
                 'Air-gapped VPC Deployment',
                 'NIST AI-100-1 Alignment',
                 'ROI Accelerator Packs'

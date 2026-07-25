@@ -38,7 +38,7 @@ const MethodologyPanel = () => {
           <div>
             <h4 className="font-bold text-white mb-1">Deterministic Replay</h4>
             <p className="text-xs text-text-muted leading-relaxed">
-              All traces are cryptographically signed and stored with SHA-256 state-parity verification for reproducibility.
+              All traces are cryptographically signed and stored with SHA3-256 for reproducibility.
             </p>
           </div>
         </div>
