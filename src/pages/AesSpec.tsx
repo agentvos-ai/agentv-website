@@ -33,7 +33,7 @@ const schemaFields = [
   {
     key: 'environmental_snapshot', type: 'obj', req: false,
     desc: 'Freeze Frame. A resolved snapshot of the infrastructure registry captured at run start. Injected by the engine for forensics.',
-    example: '{ "vfs_hash": "sha256:...", "shim_version": "1.4.2" }'
+    example: '{ "vfs_hash": "sha3_256:...", "shim_version": "1.4.2" }'
   },
   {
     key: 'enabled_shims', type: 'arr', req: false,
@@ -50,7 +50,7 @@ const metadataFields = [
   { key: 'agent_topology', type: 'obj', desc: 'Defines PBAC permissions (reads/writes) per agent namespace.' },
   { key: 'policies', type: 'obj', desc: 'Active behavioral constraints enforced by the CompliancePlugin.' },
   { key: 'capabilities', type: 'arr', desc: 'Hardware/Software prerequisites for the runner environment.' },
-  { key: 'provisioning_hash', type: 'str', desc: 'Cryptographic anchor (SHA-256) of the infrastructure state.' }
+  { key: 'provisioning_hash', type: 'str', desc: 'Cryptographic anchor (SHA3-256) of the infrastructure state.' }
 ];
 
 /* --- Components --- */
@@ -627,7 +627,7 @@ export default function AesSpec() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {[
-                  { k: 'provisioning_hash', d: 'A SHA-256 fingerprint of the Environment DNA (shim versions and configs).' },
+                  { k: 'provisioning_hash', d: 'A SHA3-256 fingerprint of the Environment DNA (shim versions and configs).' },
                   { k: 'environmental_snapshot', d: 'A sanitized "Freeze Frame" of the infrastructure state at T=0.' },
                   { k: 'trace_signature', d: 'An ED25519 signature of the entire run manifest for tamper-proofing.' },
                   { k: 'forensic_ledger', d: 'A hashed ledger tracking every disk/state change during the execution.' },

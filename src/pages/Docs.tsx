@@ -427,11 +427,11 @@ const DOCS_DATA = [
         title: 'Failure Category Registry',
         desc: 'Technical reference for the Failure Taxonomy.',
         table: [
-          { category: 'INFRA_', detail: 'Simulator, network, or hardware errors.', ex: 'INFRA_TIMEOUT' },
-          { category: 'LOGIC_', detail: 'Reasoning errors, loops, or planning failures.', ex: 'LOGIC_STALL' },
-          { category: 'POLICY_', detail: 'Violations of explicit tool or safety guardrails.', ex: 'POLICY_VIOLATION' },
-          { category: 'SECURITY_', detail: 'Unauthorized access or PII breaches.', ex: 'SECURITY_PII_LEAK' },
-          { category: 'PARITY_', detail: 'VFS or Protocol state divergence.', ex: 'PARITY_STATE_DIVERGENCE' }
+          { category: 'INFRA_', detail: 'Simulator, network, or hardware errors.', example: 'INFRA_TIMEOUT' },
+          { category: 'LOGIC_', detail: 'Reasoning errors, loops, or planning failures.', example: 'LOGIC_STALL' },
+          { category: 'POLICY_', detail: 'Violations of explicit tool or safety guardrails.', example: 'POLICY_VIOLATION' },
+          { category: 'SECURITY_', detail: 'Unauthorized access or PII breaches.', example: 'SECURITY_PII_LEAK' },
+          { category: 'PARITY_', detail: 'VFS or Protocol state divergence.', example: 'PARITY_STATE_DIVERGENCE' }
         ]
       },
       {
