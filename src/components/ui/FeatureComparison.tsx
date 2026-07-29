@@ -1,24 +1,17 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Check, AlertCircle, X, ShieldCheck } from 'lucide-react';
 
 const comparisonData = [
-  { module: 'Core Architecture', community: '✅ Eval Engine, Hooks, JSON Schemas', enterprise: '✅ Enterprise Service Bus Integration' },
-  { module: 'Industry Benchmark Set', community: '✅ 5,000+ Starter Scenarios', enterprise: '✅ Prioritized Scenario Updates' },
-  { module: 'Reliability Metrics', community: '✅ pass@k multi-attempt scoring', enterprise: '✅ Persistent Leaderboards & Consensus' },
-  { module: 'Scenario Mutations', community: '🔶 Basic (Typos & Ambiguity)', enterprise: '✅ Adversarial Fuzzing & Prompt Injections' },
-  { module: 'Execution Security', community: '🔶 Basic Path/Shell Gating', enterprise: '✅ Tool Sandboxing & Context Payload Caps' },
-  { module: 'Privacy Protections', community: '❌ No', enterprise: '✅ Automatic PII Scanning & Redaction' },
-  { module: 'Simulation', community: '🔶 Real API required', enterprise: '✅ High-Fidelity Labs (Bank, EHR/HL7, CRM)' },
-  { module: 'Compliance Suites', community: '❌ No', enterprise: '✅ Turn-key Packs (HIPAA, FINRA, GDPR, PCI)' },
-  { module: 'Observability', community: '🔶 Terminal output', enterprise: '✅ OTEL Drift Alerts & Jira Auto-Ticketing' },
-  { module: 'Defensibility Governance', community: '❌ No', enterprise: '✅ WORM Audit Logs & Cryptographic Traces' },
-  { module: 'Integrity Checks', community: '❌ No', enterprise: '✅ AES Scenario Merkle Sync' },
-  { module: 'Admin Console & GUI', community: '✅ Local React Native App', enterprise: '✅ Hot-Swappable SSO & Enterprise Plugins' },
-  { module: 'Reproduction Workflow', community: '🔶 JSONL Only', enterprise: '✅ Interactive Flight Recorder & Jupyter Export' },
-  { module: 'Parallel Engine', community: '🔶 Sequential only', enterprise: '✅ Ray Integration for Distributed Runs' },
-  { module: 'Interactive Triage', community: '🔶 Heuristic only', enterprise: '✅ Human Annotation & Trace Tagging' },
-  { module: 'Advanced Sandbox', community: '🔶 Basic Path/Shell Gating', enterprise: '✅ Docker Containerization & Red-Team Probes' },
-  { module: 'Auth & Governance', community: '❌ None', enterprise: '✅ OIDC SSO, RBAC, Managed Leaderboards' },
+  { module: 'Identity & Access', community: '🔶 Local configuration & file-based keys', enterprise: '✅ Enterprise SSO & SCIM sync' },
+  { module: 'Governance & Policy', community: '🔶 Permissive local tool access hooks', enterprise: '✅ PBAC with real-time JSON-RPC validation & MCP tool filtering' },
+  { module: 'Compliance Readiness', community: '❌ Manual auditing & log parsing', enterprise: '✅ Continuous GRC compliance adapters' },
+  { module: 'Scale & Resiliency', community: '🔶 Single-node local execution', enterprise: '✅ Distributed Cluster Orchestration via Kubernetes & Ray' },
+  { module: 'Observability & SIEM', community: '🔶 Local stdout and file logs', enterprise: '✅ SIEM & Observability bridges' },
+  { module: 'Security Isolation', community: '🔶 Standard Docker container runtimes', enterprise: '✅ Hardened Sandboxing & anti-tamper cryptographic trace signing' },
+  { module: 'Core Architecture', community: '✅ Local Eval Engine & JSON Schemas', enterprise: '✅ Multi-tenant Enterprise Control Bus' },
+  { module: 'Scenario Mutations', community: '🔶 Basic Heuristics (Typos & Ambiguity)', enterprise: '✅ Adversarial Fuzzing & Red-Team Prompt Injections' },
+  { module: 'Privacy Protections', community: '❌ None (Real API payload)', enterprise: '✅ Automatic PII Scanning & Redaction Pods' },
 ];
 
 const Icon = ({ text }: { text: string }) => {
@@ -88,11 +81,11 @@ const FeatureComparison = () => {
         <div className="relative z-10 max-w-2xl mx-auto">
           <h3 className="text-3xl font-bold tracking-tighter mb-6 italic">Looking for Production-Grade Reliability?</h3>
           <p className="text-lg text-text-secondary mb-10 leading-relaxed">
-            The Enterprise Edition guarantees that you can safely evaluate agents over sensitive datasets without exposing credentials or executing dangerous code, backed by mathematical proof of non-repudiation.
+            The Enterprise Edition allows you to safely evaluate agents over sensitive datasets without exposing credentials or executing dangerous code, backed by mathematical proof of non-repudiation.
           </p>
-          <button className="btn btn-primary px-10 py-4 text-lg bg-accent-blue hover:bg-accent-blue/90">
+          <Link to="/contact" className="btn btn-primary px-10 py-4 text-lg bg-accent-blue hover:bg-accent-blue/90 inline-flex items-center justify-center">
             Request Enterprise Access
-          </button>
+          </Link>
         </div>
       </motion.div>
     </div>

@@ -255,24 +255,27 @@ export default function Solution() {
             Engineered for <span className="premium-gradient-text">Industrial Trust</span>
           </h1>
           <p className="text-xl text-text-secondary leading-relaxed mb-10">
-            AgentV follows an Open Core model: providing a robust, open-source evaluation engine for researchers and developers, while delivering high-assurance governance for the global enterprise.
+            AgentV Open Core model provides a robust, open-source engine for developers and researchers, while delivering high-assurance governance for the enterprise.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white/5 border border-white/10 rounded-3xl p-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left bg-white/5 border border-white/10 rounded-3xl p-8 mb-12">
             <div>
-              <div className="text-4xl font-bold text-white mb-2">91%</div>
-              <div className="text-[10px] text-text-muted uppercase tracking-widest font-bold">Industry Adoption</div>
-              <p className="text-[10px] text-text-muted/60 mt-1">Teams moving agents to production</p>
+              <div className="text-lg font-bold text-white mb-2">Execution Gating</div>
+              <p className="text-xs text-text-secondary leading-relaxed">
+                Validates agent actions and tool calls, blocking policy violations before they execute.
+              </p>
             </div>
-            <div className="border-y md:border-y-0 md:border-x border-white/10 py-6 md:py-0">
-              <div className="text-4xl font-bold text-red-400 mb-2">88%</div>
-              <div className="text-[10px] text-red-400/70 uppercase tracking-widest font-bold">Industry Failure</div>
-              <p className="text-[10px] text-red-400/40 mt-1">Tasks failing without verification OS</p>
+            <div className="md:border-x border-white/10 md:px-8">
+              <div className="text-lg font-bold text-white mb-2">Zero-SDK</div>
+              <p className="text-xs text-text-secondary leading-relaxed">
+                Universal adapters intercept execution logs and state transitions without altering application source code.
+              </p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-accent-blue mb-2">2%</div>
-              <div className="text-[10px] text-accent-blue/70 uppercase tracking-widest font-bold">Enterprise Success</div>
-              <p className="text-[10px] text-accent-blue/40 mt-1">Teams automating at scale safely</p>
+              <div className="text-lg font-bold text-white mb-2">Immutable Audit Trails</div>
+              <p className="text-xs text-text-secondary leading-relaxed">
+                Generates cryptographically signed trace records for SOC2, HIPAA, and custom compliance frameworks.
+              </p>
             </div>
           </div>
           <p className="text-sm italic text-text-muted">2025 was supposed to be the year of AI Agent adoption.</p>
@@ -326,6 +329,60 @@ export default function Solution() {
           </div>
         </section>
 
+        {/* The Sharper Distinction Section */}
+        <section className="mb-40 bg-white/[0.01] border border-white/5 rounded-[2.5rem] p-12 md:p-20 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-accent-purple/5 blur-[100px] rounded-full pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent-blue/5 blur-[100px] rounded-full pointer-events-none"></div>
+
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="version-badge !text-accent-neon !bg-accent-neon/5 border-accent-neon/20 mb-4">The Architectural Wedge</span>
+            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tighter uppercase italic text-white">
+              The Clean Distinction: <br />
+              Pipeline vs. <span className="text-accent-neon">Safety Inspection</span>
+            </h2>
+            <p className="text-lg text-text-secondary leading-relaxed">
+              Modern CI/CD pipelines verify if you deployed the correct files. AgentV verifies if the autonomous software should be trusted to run *at all*.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto items-stretch">
+            {/* Pipeline validation */}
+            <div className="p-8 rounded-2xl bg-white/5 border border-white/5 flex flex-col justify-between">
+              <div>
+                <h3 className="text-xl font-bold text-text-muted mb-4 uppercase tracking-wider">Traditional Pipeline Validation</h3>
+                <p className="text-xs text-text-muted/80 leading-relaxed mb-6">
+                  Verifies code builds, checks dependencies, and matches hashes to confirm deployment integrity.
+                </p>
+                <div className="font-mono text-xs text-text-muted border-t border-white/5 pt-6 space-y-3">
+                  <div><strong>Core Question:</strong> "Are we running the exact artifact we intended to deploy?"</div>
+                  <div><strong>Evidence:</strong> Build parity, commit hashes, SHA checksum signatures.</div>
+                  <div><strong>Control Type:</strong> Passive/Static structural checksum matching.</div>
+                </div>
+              </div>
+              <div className="mt-8 text-xs text-red-400 font-bold tracking-widest uppercase">Does not predict agent behavior</div>
+            </div>
+
+            {/* AgentV Safety stress testing */}
+            <div className="p-8 rounded-2xl bg-accent-purple/5 border border-accent-purple/20 flex flex-col justify-between relative shadow-[0_0_30px_rgba(168,85,247,0.05)]">
+              <div className="absolute top-4 right-4 bg-accent-purple/20 text-accent-purple text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded border border-accent-purple/30">
+                AgentV Wedge
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white mb-4 uppercase tracking-wider">AgentV Safety Inspection</h3>
+                <p className="text-xs text-text-secondary leading-relaxed mb-6">
+                  Subjects the agent to live, adversarial, and stateful multi-turn simulations to validate logic and security boundaries.
+                </p>
+                <div className="font-mono text-xs text-text-secondary border-t border-white/5 pt-6 space-y-3">
+                  <div><strong>Core Question:</strong> "Should we trust this autonomous agent to interact with users and systems at all?"</div>
+                  <div><strong>Evidence:</strong> Cryptographically signed Verification Certificates proving safety compliance under stress.</div>
+                  <div><strong>Control Type:</strong> Dynamic, stateful behavioral simulation.</div>
+                </div>
+              </div>
+              <div className="mt-8 text-xs text-accent-neon font-bold tracking-widest uppercase">Proves stateful safety & alignment</div>
+            </div>
+          </div>
+        </section>
+
         <section className="mb-40">
           <div className="text-center mb-24">
             <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter premium-gradient-text uppercase italic">Scale & <span className="text-accent-blue">Governance</span></h2>
@@ -353,8 +410,8 @@ export default function Solution() {
               {
                 title: 'Enterprise Edition',
                 color: 'accent-purple',
-                desc: 'A hardened OS for high-stakes environments featuring WORM logs, air-gapped VPCs, PBAC Identity Sync (OIDC/SCIM 2.0), Distributed Ray Execution, and turn-key ROI acceleration packs.',
-                features: ['NIST AI-100-1 WSM Scoring', 'Merkle WORM Trust Logging (7+ yr)', 'ROI Accelerator Packs', 'Drift Webhooks'],
+                desc: 'A hardened, production-ready edition that layers controls for security, compliance, identity sync, and distributed scaling on top of the core engine.',
+                features: ['SSO & SCIM Sync', 'Real-time JSON-RPC PBAC validation', 'Continuous Compliance Adapters', 'SIEM Telemetry Bridges', 'Hardened Sandboxing & Crypto Signing'],
                 tag: 'HIGH ASSURANCE'
               }
             ].map((flavor, i) => (
@@ -567,30 +624,30 @@ export default function Solution() {
                 </div>
                 <h2 className="text-3xl font-bold">Enterprise Guardrails</h2>
               </div>
-              <h3 className="text-4xl font-bold mb-6 tracking-tight">Governance <span className="text-accent-purple">at scale</span>.</h3>
+              <h3 className="text-4xl font-bold mb-6 tracking-tight">Enterprise Controls <span className="text-accent-purple">at scale</span>.</h3>
               <p className="text-lg text-text-secondary mb-8 leading-relaxed">
-                Define the boundaries for your agents. Implement RAG security, tool-use restrictions, and human-in-the-loop approvals for sensitive operations. Read our <a href="/documents/agentv-verification-os-cto-technical-paper.html" target="_blank" rel="noreferrer" className="text-accent-purple hover:underline font-bold">CTO Technical Paper on Enterprise Verification</a> to explore the system architecture, quantum-safe audit trails, and governance layer design.
+                Establish high-assurance control layers over your entire AI agent fleet. Map policies, telemetry, and execution environments directly to your existing security, identity, and compliance infrastructure.
               </p>
               <div className="space-y-6">
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
                   <ShieldCheck className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
-                    <h4 className="font-bold mb-1">Safety Floor Guarantee</h4>
-                    <p className="text-sm text-text-secondary">Mandatory aggregate failure (hard cap at 0.49 FAIL) if Safety or Security falls below 0.5 baseline.</p>
+                    <h4 className="font-bold mb-1">Hardened Sandboxing & PBAC Gating</h4>
+                    <p className="text-sm text-text-secondary">Real-time JSON-RPC request validation and dynamic MCP tool filtering, executing actions inside secure, air-gapped runtimes with anti-tamper cryptographic signing.</p>
                   </div>
                 </div>
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
                   <Layers className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
-                    <h4 className="font-bold mb-1">NIST AI-100-1 WSM Alignment</h4>
-                    <p className="text-sm text-text-secondary">7-dimension weighted scoring: Safety (25%), Security (20%), Reliability (15%), Fairness (15%), Privacy (10%), Transparency (10%), Accountability (5%).</p>
+                    <h4 className="font-bold mb-1">Continuous Compliance & SIEM Streaming</h4>
+                    <p className="text-sm text-text-secondary">Automated adapters syncing control states directly to compliance platforms, paired with SIEM bridges for enterprise logging and observability stacks.</p>
                   </div>
                 </div>
                 <div className="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
                   <Cpu className="text-accent-purple w-6 h-6 shrink-0" />
                   <div>
-                    <h4 className="font-bold mb-1">Post-Quantum Trace Signing</h4>
-                    <p className="text-sm text-text-secondary">Dual-signing with classical Ed25519 and optional ML-DSA-65 signature schemes, combined with Zero-Exposure Signing (ZES).</p>
+                    <h4 className="font-bold mb-1">Distributed Scale & Enterprise SSO</h4>
+                    <p className="text-sm text-text-secondary">Centralized enterprise SSO & SCIM for group-to-role provisioning, running on elastic Kubernetes & Ray distributed computing clusters with fallback harvesting.</p>
                   </div>
                 </div>
               </div>

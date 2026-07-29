@@ -18,7 +18,7 @@ export default function Pricing() {
           </motion.div>
           <h1 className="text-5xl font-bold tracking-tighter mb-6">Built for <span className="premium-gradient-text">Scale & Trust</span></h1>
           <p className="text-xl text-text-secondary leading-relaxed">
-            We offer an Open Core model. Our open-source capabilities provide a robust evaluation foundation, while the Enterprise Edition delivers the visibility and security required for regulated environments.
+            We offer an Open Core model. Our open-source capabilities provide a robust foundation, while the Enterprise Edition delivers the visibility and security required for regulated environments.
           </p>
         </div>
 
@@ -65,19 +65,19 @@ export default function Pricing() {
               name: 'Enterprise Edition',
               price: 'Custom',
               period: 'High Assurance',
-              desc: 'Hardened OS for high-stakes environments and regulated industries.',
+              desc: 'Centralized safety validation and automated compliance evidence for AI development and IT tooling teams.',
               features: [
-                'PII Redaction Pods',
-                'WORM Trust Logs (SHA3-256)',
-                'Air-gapped VPC Deployment',
-                'NIST AI-100-1 Alignment',
-                'ROI Accelerator Packs'
+                'Pre-Deploy Safety Stress Testing',
+                'Cryptographic Verification Certificates',
+                'SIEM Observability Stack Bridges',
+                'GRC Compliance Adapters',
+                'SSO & SCIM Provisioning'
               ],
               icon: Shield,
               color: 'accent-purple',
               btn: 'Contact Sales',
               path: "/contact",
-              badge: 'Mission Critical Enterprises'
+              badge: 'For Central AI Development Teams'
             }
           ].map((plan, i) => (
             <motion.div
