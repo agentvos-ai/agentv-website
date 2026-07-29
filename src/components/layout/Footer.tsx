@@ -104,7 +104,7 @@ const Footer = () => {
 
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[10px] font-black uppercase tracking-widest text-text-muted">
-            © 2026 AgentV, Inc. All rights reserved. Core v1.6.0
+            © 2026 AgentV, Inc. All rights reserved.
           </p>
           <div className="flex gap-10">
             <Link to="/privacy" className="text-[10px] font-black uppercase tracking-widest text-text-muted hover:text-white transition-colors">Privacy</Link>

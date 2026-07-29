@@ -3,11 +3,9 @@ import { ChevronRight, Menu, X } from 'lucide-react';
 import { GithubIcon as Github } from '../../lib/BrandIcons';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../../assets/logo-premium.png';
-import BookDemoModal from '../ui/BookDemoModal';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -25,14 +23,10 @@ const Navbar = () => {
   }, [location]);
 
   const navItems = [
-    { name: 'Simulate Run', path: '/#demo-sandbox' },
-    { name: 'Solution', path: '/solution' },
-    //  { name: 'Webinars', path: '/webinars' },
-    //  { name: 'Docs', path: '/docs' },
-    //  { name: 'Pricing', path: '/pricing' },
+    { name: 'Enterprise Platform', path: '/solution' },
+    { name: 'Pricing', path: '/pricing' },
     { name: 'Intelligence Hub', path: '/insights' },
     { name: 'Contact', path: '/contact' },
-    { name: 'Book Demo', path: '/book-demo' },
   ];
 
   return (
@@ -53,7 +47,7 @@ const Navbar = () => {
               <span className="text-2xl font-black tracking-tighter leading-none">
                 Agent<span className="dot">V</span>
               </span>
-              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-text-muted mt-1.5">Core v1.6.0</span>
+              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-text-muted mt-1.5">Platform</span>
             </div>
           </Link>
 
@@ -80,8 +74,11 @@ const Navbar = () => {
               <Github className="w-5 h-5" />
             </a>
             <div className="flex items-center gap-4">
-              <Link to="/docs" className="btn btn-primary !px-6 !py-3 !text-[10px]">
-                Get Started <ChevronRight className="w-4 h-4" />
+              <Link
+                to="/book-demo"
+                className="btn btn-primary !px-6 !py-3 !text-[10px] inline-flex items-center justify-center"
+              >
+                Book Demo <ChevronRight className="w-4 h-4 ml-1" />
               </Link>
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -137,7 +134,6 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
-      <BookDemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
     </>
   );
 };

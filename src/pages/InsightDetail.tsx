@@ -117,6 +117,7 @@ export default function InsightDetail() {
               tag="Resource Bundle"
               title="Get the full technical pack"
               sub="Includes the complete PDF report, AES templates, and Luna-Judge reference rubrics."
+              downloadHref="/documents/reliability-gap-technical-pack.zip"
             />
             
             <div className="p-8 rounded-3xl bg-white/5 border border-white/5">

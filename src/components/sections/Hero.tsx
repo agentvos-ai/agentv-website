@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, ChevronRight, Activity } from 'lucide-react';
-import LeadCaptureModal from '../ui/LeadCaptureModal';
+import { Link } from 'react-router-dom';
+import { ChevronRight, Activity } from 'lucide-react';
 import DeterministicLoom from '../ui/DeterministicLoom';
 
 interface HeroProps {
@@ -10,10 +9,9 @@ interface HeroProps {
 }
 
 const Hero = ({ onCtaClick }: HeroProps) => {
-  const [isLeadOpen, setIsLeadOpen] = useState(false);
 
   return (
-    <section className="relative min-h-screen flex items-center pt-32 overflow-hidden bg-bg-dark">
+    <section className="relative pt-36 pb-16 lg:pb-24 overflow-hidden bg-bg-dark">
       <DeterministicLoom />
 
       <div className="container relative z-10">
@@ -25,7 +23,7 @@ const Hero = ({ onCtaClick }: HeroProps) => {
             className="max-w-3xl"
           >
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-lg bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-[10px] font-black uppercase tracking-[0.3em] mb-12 shadow-[0_0_30px_rgba(59,130,246,0.15)]">
-              <Activity className="w-4 h-4" /> AgentV Core v1.6.0
+              <Activity className="w-4 h-4" /> AgentV Enterprise Platform
             </div>
 
             <h1 className="text-6xl md:text-8xl font-black mb-10 leading-[0.85] tracking-tighter uppercase italic pr-8 overflow-visible">
@@ -34,40 +32,43 @@ const Hero = ({ onCtaClick }: HeroProps) => {
               <span className="text-accent-blue">OS</span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-text-secondary mb-14 max-w-xl font-medium leading-relaxed">
-              Unlock enterprise agentic ROI. Move beyond 'vibe checks' with the verification OS built for industrial-grade trust.
-            </p>
+            <div className="mb-14 max-w-xl">
+              <p className="text-xl md:text-2xl text-text-secondary font-medium leading-relaxed mb-6">
+                Accelerate AI agent safety approvals. Automate compliance evidence and secure agentic productivity.
+              </p>
+              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-text-muted leading-relaxed border-l-2 border-accent-blue/40 pl-4">
+                The behavioral verification platform built for CIOs, CISOs, CTOs, Chief AI Officers, and risk/compliance leaders.
+              </p>
+            </div>
 
             <div className="flex flex-wrap gap-6 mb-16">
+              <Link
+                to="/book-demo"
+                onClick={() => onCtaClick?.('Request Platform Demo')}
+                className="btn btn-primary px-12 py-6 text-base inline-flex items-center justify-center"
+              >
+                Request Platform Demo <ChevronRight className="w-5 h-5 ml-2" />
+              </Link>
               <button
                 onClick={() => {
                   onCtaClick?.('Launch Console');
-                  const el = document.getElementById('demo-sandbox');
+                  const el = document.getElementById('terminal');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="btn btn-primary px-12 py-6 text-base"
-              >
-                Launch Console <ChevronRight className="w-5 h-5 ml-2" />
-              </button>
-              <button
-                onClick={() => {
-                  onCtaClick?.('View Spec');
-                  window.open('https://github.com/najeed/ai-agent-eval-harness', '_blank');
                 }}
                 className="btn btn-secondary px-12 py-6 text-base"
               >
-                <Terminal className="w-5 h-5 mr-2" /> Technical Spec
+                Developer Sandbox
               </button>
             </div>
 
             <div className="grid grid-cols-3 gap-10 border-t border-white/5 pt-12">
               {[
-                { label: 'Industrial Scenarios', val: '5,000+' },
-                { label: 'Enterprise Edition', val: 'Alpha Ready' },
-                { label: 'Core Version', val: 'v1.6.0' }
+                { label: 'Safety stress testing', val: 'NIST AI RMF' },
+                { label: 'Compliance Gate', val: 'Automated GRC' },
+                { label: 'Observability Hub', val: 'Integrated SIEM' }
               ].map(stat => (
                 <div key={stat.label}>
-                  <div className="text-2xl font-black mb-1">{stat.val}</div>
+                  <div className="text-xl font-black mb-1">{stat.val}</div>
                   <div className="text-[10px] font-black uppercase tracking-widest text-text-muted italic">{stat.label}</div>
                 </div>
               ))}
@@ -135,13 +136,6 @@ const Hero = ({ onCtaClick }: HeroProps) => {
           </motion.div>
         </div>
       </div>
-
-      <LeadCaptureModal
-        isOpen={isLeadOpen}
-        onClose={() => setIsLeadOpen(false)}
-        assetTitle="AgentV Enterprise Ecosystem"
-        assetType="Platform Access"
-      />
     </section>
   );
 };

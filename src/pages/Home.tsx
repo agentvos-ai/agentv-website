@@ -7,8 +7,9 @@ import Features from '../components/sections/Features';
 import Pricing from '../components/sections/Pricing';
 import CaseStudy from '../components/sections/CaseStudy';
 import ScenarioRunner from '../components/ui/ScenarioRunner';
-import { Terminal, Copy, Check } from 'lucide-react';
+import { Terminal, Copy, Check, ArrowRight, ShieldAlert, ShieldCheck, Activity } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 const CLIQuickstart = () => {
   const [copied, setCopied] = useState(false);
@@ -92,8 +93,132 @@ const CLIQuickstart = () => {
   );
 };
 
+const EnterprisePlatformFocus = ({ onRequestDemo }: { onRequestDemo: () => void }) => {
+  interface LayerItem {
+    layer: string;
+    title: string;
+    desc: string;
+    icon: any;
+    color: string;
+    bgColor: string;
+    badge?: string;
+  }
+
+  const layers: LayerItem[] = [
+    {
+      layer: 'Layer 1',
+      title: 'Risk & Compliance Boundaries',
+      desc: 'Map external regulations, corporate policies, and legal requirements directly to model/tool permissions and data filters before execution begins.',
+      icon: ShieldAlert,
+      color: 'text-accent-blue',
+      bgColor: 'bg-accent-blue/10 border-accent-blue/20'
+    },
+    {
+      layer: 'Layer 2',
+      title: 'Pre-Deploy Safety Stress Testing',
+      desc: 'Subject agents to stateful, multi-turn adversarial simulations aligned with NIST AI RMF. Determine if an agent can be trusted to run before signing cryptographically secure Verification Certificates.',
+      icon: ShieldCheck,
+      color: 'text-accent-purple',
+      bgColor: 'bg-accent-purple/10 border-accent-purple/20'
+    },
+    {
+      layer: 'Layer 3',
+      title: 'SIEM Observability Integration',
+      desc: 'Stream verification certificates, telemetry metrics, and stateful drift logs directly into your existing enterprise SIEM and observability stack in isolated VPCs.',
+      icon: Activity,
+      color: 'text-accent-green',
+      bgColor: 'bg-accent-green/10 border-accent-green/20'
+    }
+  ];
+
+  return (
+    <section className="bg-bg-dark border-t border-white/5 pt-6 pb-8 lg:pt-8 lg:pb-10 px-8 lg:px-12">
+      <div className="container">
+        <div className="text-center max-w-3xl mx-auto mb-4">
+          <div className="inline-block px-4 py-2 mb-4 rounded-full text-[10px] font-black uppercase tracking-widest bg-accent-purple/10 text-accent-purple border border-accent-purple/20">
+            Enterprise Confidence Framework
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black mb-4 tracking-tighter premium-gradient-text uppercase italic leading-tight">
+            The Three Layers of Agent Confidence
+          </h2>
+          <p className="text-lg text-text-secondary">
+            CIOs, CISOs, and Chief AI Officers require three rigorous validation layers before approving agentic workflows for production. AgentV automates these compliance gates.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto items-stretch my-8 md:my-12">
+          {layers.map((item, i) => (
+            <div key={i} className={`glass-card !p-6 md:!p-8 flex flex-col h-full group hover:border-white/10 transition-all duration-500 relative overflow-hidden bg-gradient-to-br from-bg-dark to-white/[0.01] ${item.badge ? 'border-accent-purple/30 shadow-[0_0_30px_rgba(168,85,247,0.05)]' : ''}`}>
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-[10px] text-text-muted uppercase tracking-widest">
+                      {item.layer}
+                    </span>
+                    {item.badge && (
+                      <span className="bg-accent-purple/20 text-accent-purple text-[8px] font-black uppercase tracking-widest px-2.5 py-1 rounded border border-accent-purple/30">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-8 border ${item.color} ${item.bgColor}`}>
+                    <item.icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-4 group-hover:text-accent-blue transition-colors">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-text-secondary text-sm leading-relaxed mt-6">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 text-center">
+          <button
+            onClick={onRequestDemo}
+            className="btn btn-enterprise px-12 py-6 text-base shadow-lg"
+          >
+            Request Enterprise Access <ArrowRight className="w-5 h-5 ml-2" />
+          </button>
+        </div>
+
+        {/* Minimal FOSS Hook callout at the bottom */}
+        <div className="mt-6 p-8 rounded-2xl bg-white/5 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 max-w-5xl mx-auto backdrop-blur-md">
+          <div className="flex items-center gap-4 col-span-2">
+            <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-text-muted shrink-0">
+              <Terminal className="w-5 h-5" />
+            </div>
+            <div className="text-left">
+              <h4 className="text-sm font-bold text-white">Looking for the Developer Core?</h4>
+              <p className="text-xs text-text-muted">Verify agents locally or on single-node setups using AgentV Open Source.</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-6 shrink-0">
+            <a
+              href="https://github.com/najeed/ai-agent-eval-harness"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-text-secondary hover:text-white transition-colors"
+            >
+              GitHub Core
+            </a>
+            <span className="text-white/10">|</span>
+            <Link to="/docs" className="text-xs font-bold text-accent-neon hover:underline">
+              Read Docs
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const Home = () => {
-  const [headline, setHeadline] = useState('Verification as Code: Unlock the ROI of Trustworthy AI.');
+  const [headline, setHeadline] = useState('Secure, govern, and scale autonomous AI.');
+  const navigate = useNavigate();
 
   useEffect(() => {
     const variant = Math.random() > 0.5 ? 'A' : 'B';
@@ -111,6 +236,7 @@ const Home = () => {
     <>
       <Hero headline={headline} onCtaClick={(ctaName: string) => trackEvent('Hero CTA Click', { cta: ctaName })} />
       <Ticker />
+      <EnterprisePlatformFocus onRequestDemo={() => navigate('/book-demo')} />
       <CLIQuickstart />
       <WhyThisMatters />
       <HowItWorks />
