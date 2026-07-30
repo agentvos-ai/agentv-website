@@ -644,7 +644,7 @@ const DocSection = ({ section, persona, idx }: { section: any, persona: any, idx
               <div className="w-3.5 h-3.5 rounded-full bg-yellow-500/20 border border-yellow-500/30"></div>
               <div className="w-3.5 h-3.5 rounded-full bg-green-500/20 border border-green-500/30"></div>
             </div>
-            <div className="text-[9px] font-mono text-text-muted tracking-[0.3em] uppercase italic">Industrial v1.6.0 Baseline</div>
+            <div className="text-[9px] font-mono text-text-muted tracking-[0.3em] uppercase italic">Industrial v1.7.0 Baseline</div>
           </div>
           <pre className="p-12 font-mono text-sm text-accent-blue/90 leading-relaxed overflow-x-auto">
             {section.code}

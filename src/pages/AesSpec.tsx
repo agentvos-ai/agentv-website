@@ -766,7 +766,7 @@ workflow:
           <div className="text-center hidden md:block">
             <div className="font-mono text-[9px] uppercase tracking-[0.5em] text-text-muted mb-4 italic">AgentV Industrial Baseline</div>
             <div className="flex gap-4">
-              {['v1.6.0', 'AES v1.4.0', 'July 2026'].map(tag => (
+              {['v1.7.0', 'AES v1.4.0', 'July 2026'].map(tag => (
                 <span key={tag} className="px-3 py-1 rounded-full border border-white/5 bg-white/5 font-mono text-[9px] text-text-muted">{tag}</span>
               ))}
             </div>
