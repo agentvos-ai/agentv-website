@@ -61,6 +61,45 @@ const researchPapers = [
     gated: false
   },
   {
+    category: "AI SDLC Reference Design",
+    title: "Enterprise Agentic SDLC Marketecture",
+    body: "An architectural reference design bridging non-deterministic AI development, CI/CD artifact registries, and hard pre-deployment verification gating with AgentV OS.",
+    readTime: "1-page",
+    pdfUrl: "/documents/enterprise-agentic-sdlc-marketecture-agentv-os.pdf",
+    htmlUrl: "/documents/enterprise-agentic-sdlc-marketecture-agentv-os.pdf",
+    gated: false,
+    isNew: true
+  },
+  {
+    category: "AI Governance Control Plane",
+    title: "Enterprise Agentic Governance Stack Marketecture",
+    body: "A control plane and vendor landscape blueprint mapping multi-agent swarms, LLM gateways, Policy-as-Code, and compliance tooling with pre-deployment release gating.",
+    readTime: "1-page",
+    pdfUrl: "/documents/enterprise-agentic-governance-stack-marketecture-agentv-os.pdf",
+    htmlUrl: "/documents/enterprise-agentic-governance-stack-marketecture-agentv-os.pdf",
+    gated: false,
+    isNew: true
+  },
+  {
+    category: "CTO Primer",
+    title: "AgentV: Verification Infrastructure for Enterprise AI",
+    body: "The definitive CTO guide to AgentV OS core architecture, featuring quantum-safe audit trails, scenario corpus design, cryptographic provenance, and governance layers.",
+    readTime: "10 min",
+    pdfUrl: "/documents/agentv-verification-os-cto-technical-paper.pdf",
+    htmlUrl: "/documents/agentv-verification-os-cto-technical-paper.html",
+    gated: false
+  },
+  {
+    category: "Enterprise Agentic AI Stack",
+    title: "Enterprise Agentic AI Stack Architecture - Executive Deck",
+    body: "An executive briefing and architecture deck outlining state parity verification, cryptographic provenance, and zero-touch release gating for enterprise agents.",
+    readTime: "10 min",
+    pdfUrl: "/documents/enterprise-agentic-ai-stack-architecture-executive-deck.pdf",
+    htmlUrl: "/documents/enterprise-agentic-ai-stack-architecture-executive-deck.pdf",
+    gated: false,
+    isNew: true
+  },
+  {
     category: "Architectural Taxonomy",
     title: "The Enterprise AI Agent Failure Taxonomy",
     body: "The definitive 11-mode hierarchical classification framework organized across 4 strategic domains, cataloging silent failure risks across multi-agent workflows, long sessions, and regulated enterprise environments.",
@@ -76,15 +115,6 @@ const researchPapers = [
     readTime: "10 min",
     pdfUrl: "/documents/silent-state-divergence-whitepaper.pdf",
     htmlUrl: "/documents/silent-state-divergence-whitepaper.html",
-    gated: false
-  },
-  {
-    category: "CTO Primer",
-    title: "AgentV: Verification Infrastructure for Enterprise AI",
-    body: "The definitive CTO guide to AgentV OS core architecture, featuring quantum-safe audit trails, scenario corpus design, cryptographic provenance, and governance layers.",
-    readTime: "10 min",
-    pdfUrl: "/documents/agentv-verification-os-cto-technical-paper.pdf",
-    htmlUrl: "/documents/agentv-verification-os-cto-technical-paper.html",
     gated: false
   },
   {
@@ -330,6 +360,7 @@ const ResearchPaperCard = ({
   pdfUrl,
   htmlUrl,
   gated,
+  isNew,
   onGateTrigger
 }: {
   category: string;
@@ -339,6 +370,7 @@ const ResearchPaperCard = ({
   pdfUrl: string;
   htmlUrl: string;
   gated?: boolean;
+  isNew?: boolean;
   onGateTrigger?: (paper: { title: string; pdfUrl: string; htmlUrl: string }) => void;
 }) => {
   const handleAction = (e: React.MouseEvent) => {
@@ -356,6 +388,11 @@ const ResearchPaperCard = ({
       viewport={{ once: true }}
       className="group relative flex flex-col h-full glass-card hover:border-accent-cyan/30 transition-all duration-300"
     >
+      {isNew && (
+        <div className="absolute -top-[40px] left-50 z-20 flex items-center gap-1 px-2 py-0.5 rounded bg-accent-cyan/10 border border-accent-cyan/30 text-accent-cyan font-mono text-[8px] font-black uppercase tracking-widest shadow-[0_0_12px_rgba(0,186,255,0.4)] animate-pulse w-fit">
+          NEW RELEASE
+        </div>
+      )}
       <div className="relative z-10 flex flex-col h-full">
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent-cyan mb-4">
           <div className="w-1.5 h-1.5 rounded-full bg-accent-cyan shrink-0 animate-pulse" />
@@ -540,7 +577,7 @@ A dynamic check can't verify if an agent acted ethically when faced with conflic
         {/* [ 01 Inline strip ] */}
         <div className="my-16">
           <InlineStrip
-            eyebrow="New Case Study"
+            eyebrow="Case Study"
             title="The Reliability Gap: How AgentV closes it"
             sub="8-chapter deep dive on production failure modes across 5,000+ scenarios"
             primaryLabel="Download PDF"
