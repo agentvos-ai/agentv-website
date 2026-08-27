@@ -25,3 +25,5 @@ dist-ssr
 
 /tasks/
 /tmp_vite/
+
+.env
