@@ -3,6 +3,10 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[build.environment]
+  # Exclude non-secret table name configuration variables from Netlify secrets scanner
+  SECRETS_SCAN_OMIT_KEYS = "AIRTABLE_CONTACT_TABLE,AIRTABLE_LEADS_TABLE,AIRTABLE_SUBSCRIBERS_TABLE"
+
 # Optional clean route alias for submissions
 [[redirects]]
   from = "/api/submit"
