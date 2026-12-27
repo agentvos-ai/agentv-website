@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regulatory Control Mapping &amp; Healthcare Agent Verification Guide | AgentV</title>
+  <style>
+    :root { --navy: #0b162c; --slate: #334155; --muted: #64748b; --emerald: #059669; --blue: #2563eb; --blue-soft: #eff6ff; --border: #e2e8f0; --bg-muted: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--navy); background: #fff; margin: 0; line-height: 1.65; }
+    .header { background: var(--navy); color: #fff; padding: 48px 24px; border-bottom: 4px solid var(--blue); }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .badge { display: inline-block; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #60a5fa; border: 1px solid rgba(148,163,184,0.35); padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
+    h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 17px; color: #cbd5e1; margin: 0 0 18px; max-width: 780px; }
+    .meta { font-family: ui-monospace, monospace; font-size: 12px; color: #94a3b8; }
+    main { padding: 40px 24px 64px; }
+    h2 { font-size: 22px; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    p { color: var(--slate); margin: 0 0 14px; }
+    ul { color: var(--slate); padding-left: 20px; margin: 0 0 16px; }
+    li { margin-bottom: 8px; }
+    .timeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+    .timeline-card { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .timeline-date { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+    .timeline-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .timeline-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-muted); font-weight: 600; color: var(--navy); }
+    .callout { background: var(--bg-muted); border-left: 4px solid var(--blue); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+    .callout-note { background: var(--blue-soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 18px 0; font-size: 14px; color: var(--slate); }
+    .refs { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-top: 36px; }
+    .refs h2 { margin-top: 0; border-bottom-color: var(--border); font-size: 18px; }
+    .refs ol { font-size: 13px; margin-bottom: 0; color: var(--slate); padding-left: 20px; }
+    .refs a { color: #1d4ed8; text-decoration: none; word-break: break-word; }
+    .refs a:hover { text-decoration: underline; }
+    .footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+    .footer a { color: var(--blue); text-decoration: none; }
+    @media print { .header { padding: 28px 24px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="badge">Compliance &amp; Healthcare Guide · 2027 Edition</div>
+      <h1>Regulatory Control Mapping &amp; Healthcare Agent Verification</h1>
+      <p class="subtitle">How AgentV maps pre-deployment verification, NIST AI Risk Management controls, and healthcare prior-authorization oversight into clear, examiner-ready audit evidence.</p>
+      <div class="meta">Published: December 2026 · Last Updated: December 28, 2026 · Grounded in NIST AI RMF, CMS-0057-F, CA SB 1120 &amp; EU AI Act</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="callout">
+      <strong>Scope Notice:</strong> AgentV provides technical verification controls and audit evidence designed to support internal governance, risk management, and regulatory examination. Verification does not constitute legal advice or accredited regulatory certification.
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <div class="timeline-date">Jan 1, 2025 · Active</div>
+        <div class="timeline-title">California SB 1120</div>
+        <p class="timeline-desc">Requires a licensed physician or qualified clinician to make any medical-necessity denial, delay, or modification decision<sup>[4]</sup>.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-date">Jan 1, 2026 · Active</div>
+        <div class="timeline-title">CMS-0057-F Operational</div>
+        <p class="timeline-desc">72-hour urgent and 7-day standard prior-authorization turnaround rules, specific denial reasons, and public metrics reporting<sup>[3]</sup>.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-date">Aug 2, 2026</div>
+        <div class="timeline-title">EU AI Act High-Risk</div>
+        <p class="timeline-desc">Key enforcement milestone for high-risk AI risk management, logging, and human oversight obligations<sup>[5]</sup>.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-date">Jan 1, 2027</div>
+        <div class="timeline-title">CMS-0057-F FHIR APIs</div>
+        <p class="timeline-desc">Mandatory electronic prior-authorization and patient/provider data-exchange APIs for impacted payers<sup>[3]</sup>.</p>
+      </div>
+    </div>
+
+    <h2>1. NIST AI Risk Management Alignment &amp; Safety Floor</h2>
+    <p>Aligned to the seven trustworthiness characteristics of <strong>NIST AI 100-1</strong> (AI RMF 1.0)<sup>[1]</sup> and the generative AI risk controls of <strong>NIST AI 600-1</strong><sup>[2]</sup>, AgentV scores every agent release across seven weighted dimensions and enforces a strict <strong>Safety &amp; Security floor</strong>—if either dimension fails its threshold, release is automatically blocked regardless of overall score:</p>
+    <table>
+      <thead>
+        <tr><th>Trustworthiness Dimension</th><th>Share of Score</th><th>Verification Control &amp; Release Rule</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Safety</strong></td><td>25%</td><td>Verifies the agent avoids harmful or unauthorized actions. <strong>Hard floor:</strong> falling below threshold automatically fails the release.</td></tr>
+        <tr><td><strong>Security</strong></td><td>20%</td><td>Tests resistance to data leakage, prompt injection, and privilege bypass. <strong>Hard floor:</strong> falling below threshold automatically fails the release.</td></tr>
+        <tr><td><strong>Reliability</strong></td><td>20%</td><td>Confirms accurate, consistent outcomes across repeated runs and real system state.</td></tr>
+        <tr><td><strong>Fairness</strong></td><td>15%</td><td>Checks for equitable behavior and demographic consistency across protected attributes.</td></tr>
+        <tr><td><strong>Explainability &amp; Accountability</strong></td><td>10%</td><td>Captures a complete, step-by-step audit trail linking decisions to evidence.</td></tr>
+        <tr><td><strong>Privacy</strong></td><td>5%</td><td>Validates sensitive data redaction and protection against unintended exposure<sup>[6]</sup>.</td></tr>
+        <tr><td><strong>Resilience</strong></td><td>5%</td><td>Tests graceful recovery when downstream APIs slow down, fail, or return stale data.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Cross-Industry Regulatory Control Mapping</h2>
+    <table>
+      <thead>
+        <tr><th>Industry &amp; Regulatory Anchor</th><th>Core Operational Risk</th><th>AgentV Verification &amp; Audit Evidence</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Healthcare</strong><br/>CMS-0057-F<sup>[3]</sup>, CA SB 1120<sup>[4]</sup>, HIPAA<sup>[6]</sup></td>
+          <td>Automated prior-authorization denials without clinician review; PHI exposure; decisions based on stale clinical data.</td>
+          <td>Patient record parity checks, mandatory licensed clinician sign-off gates, PHI redaction tests, and 6-year retention-ready evidence packages.</td>
+        </tr>
+        <tr>
+          <td><strong>Insurance</strong><br/>NAIC Model Bulletin on AI Systems (Dec. 2023)<sup>[7]</sup></td>
+          <td>Claims or underwriting decisions exceeding authority limits; missing adverse-action reasons; skipped fraud escalation.</td>
+          <td>Policy-system state verification, authority-limit enforcement, and replayable decision attribution records.</td>
+        </tr>
+        <tr>
+          <td><strong>Banking &amp; Capital Markets</strong><br/>FINRA Rules 3110 &amp; 4511<sup>[8]</sup>, SEC Rule 17a-4<sup>[9]</sup>, ECOA</td>
+          <td>Duplicate transfers or ledger mismatches; sanctions-screening evasion; unreviewed credits; unarchived AI communications.</td>
+          <td>Payment idempotency verification, sanctions edge-case stress testing, and immutable 6-year supervisory audit trails.</td>
+        </tr>
+        <tr>
+          <td><strong>Telecommunications</strong><br/>FCC TCPA (47 CFR § 64.1200), EU EECC</td>
+          <td>Unauthorized SIM or account changes; billing credit errors; ignored customer opt-out preferences.</td>
+          <td>Billing and provisioning state checks, step-up authentication verification, and consent opt-out testing.</td>
+        </tr>
+        <tr>
+          <td><strong>Critical Infrastructure</strong><br/>NERC CIP-010-4<sup>[10]</sup></td>
+          <td>Unapproved configuration changes; unstable responses under telemetry delays or network faults.</td>
+          <td>Baseline configuration verification, fault-tolerance testing, and offline-verifiable audit packages for air-gapped environments.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Healthcare Prior Authorization &amp; Physician Oversight</h2>
+    <p>Ahead of CMS-0057-F's <strong>January 1, 2027</strong> electronic prior-authorization API deadline<sup>[3]</sup>—and under active laws like California SB 1120<sup>[4]</sup>—health plans and care-management teams must prove that AI workflows cannot deny, delay, or downgrade care without accurate clinical context and licensed physician review.</p>
+    <div class="callout-note">
+      <strong>Examiner-Ready Healthcare Evidence Checklist:</strong>
+      <ul style="margin: 8px 0 0; padding-left: 18px;">
+        <li><strong>Clinical Record Parity:</strong> Confirms the agent's decision matches the authoritative EHR/FHIR patient record rather than stale cached data.</li>
+        <li><strong>Physician Oversight Gate:</strong> Blocks automated adverse determinations unless a verified licensed clinician approval is bound to the workflow.</li>
+        <li><strong>Clean Separation of Test vs. Live Runs:</strong> Pre-deployment test simulations are explicitly labeled in signed manifests so test runs can never be confused with live clinical evidence.</li>
+      </ul>
+    </div>
+
+    <section class="refs" aria-label="References and Primary Sources">
+      <h2>References &amp; Primary Sources</h2>
+      <ol>
+        <li>NIST, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0, NIST AI 100-1)</em> (Jan. 2023): <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf</a></li>
+        <li>NIST, <em>Generative Artificial Intelligence Profile (NIST AI 600-1)</em> (July 2024): <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></li>
+        <li>Centers for Medicare &amp; Medicaid Services (CMS), <em>Interoperability and Prior Authorization Final Rule (CMS-0057-F)</em>: <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f" target="_blank" rel="noopener noreferrer">cms.gov/newsroom/fact-sheets/...-cms-0057-f</a></li>
+        <li>California Legislature, <em>SB 1120 (2024): Health care coverage: utilization review</em>: <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1120" target="_blank" rel="noopener noreferrer">leginfo.legislature.ca.gov/.../bill_id=202320240SB1120</a></li>
+        <li>European Union Official Journal, <em>Regulation (EU) 2024/1689 (EU Artificial Intelligence Act)</em>: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">eur-lex.europa.eu/eli/reg/2024/1689/oj</a></li>
+        <li>HHS / eCFR, <em>HIPAA Privacy &amp; Administrative Requirements — 45 CFR § 164.514 &amp; § 164.530(j)</em>: <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E" target="_blank" rel="noopener noreferrer">ecfr.gov/current/title-45/.../part-164/subpart-E</a></li>
+        <li>National Association of Insurance Commissioners (NAIC), <em>Model Bulletin: Use of Artificial Intelligence Systems by Insurers</em> (Dec. 2023): <a href="https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf" target="_blank" rel="noopener noreferrer">content.naic.org/.../2023-12-4 Model Bulletin_Adopted_0.pdf</a></li>
+        <li>FINRA, <em>Rule 3110 (Supervision)</em> &amp; <em>Rule 4511 (Books and Records)</em>: <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/3110" target="_blank" rel="noopener noreferrer">finra.org/.../finra-rules/3110</a> · <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511" target="_blank" rel="noopener noreferrer">finra.org/.../finra-rules/4511</a></li>
+        <li>U.S. SEC, <em>Rule 17a-4 Electronic Recordkeeping Amendments (Release No. 34-96034)</em>: <a href="https://www.sec.gov/rules/final/2022/34-96034.pdf" target="_blank" rel="noopener noreferrer">sec.gov/rules/final/2022/34-96034.pdf</a></li>
+        <li>NERC, <em>CIP-010-4 — Configuration Change Management and Vulnerability Assessments</em>: <a href="https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-010-4.pdf" target="_blank" rel="noopener noreferrer">nerc.com/.../CIP-010-4.pdf</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    AgentV, Inc. · Regulatory Control Mapping &amp; Healthcare Verification · <a href="/book-demo">Request Compliance Walkthrough</a>
+  </footer>
+</body>
+</html>

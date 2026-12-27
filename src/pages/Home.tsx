@@ -1,250 +1,225 @@
-import Hero from '../components/sections/Hero';
-import Ticker from '../components/sections/Ticker';
-import WhyThisMatters from '../components/sections/ReliabilityGap';
-import HowItWorks from '../components/sections/HowItWorks';
-import Leaderboard from '../components/sections/Leaderboard';
-import Features from '../components/sections/Features';
-import Pricing from '../components/sections/Pricing';
-import CaseStudy from '../components/sections/CaseStudy';
-import ScenarioRunner from '../components/ui/ScenarioRunner';
-import { Terminal, Copy, Check, ArrowRight, ShieldAlert, ShieldCheck, Activity } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Hero } from '../components/marketing/Hero';
+import { TrustStrip } from '../components/marketing/TrustStrip';
+import { EconomicBottleneck } from '../components/marketing/EconomicBottleneck';
+import { ControlPlaneOverview } from '../components/marketing/ControlPlaneOverview';
+import { VerificationLoop } from '../components/marketing/VerificationLoop';
+import { BuyerPersonaMatrix } from '../components/marketing/BuyerPersonaMatrix';
+import { RiskMonitorFeed } from '../components/marketing/RiskMonitorFeed';
 
-const CLIQuickstart = () => {
-  const [copied, setCopied] = useState(false);
-  const command = 'pip install agentv && agentv quickstart';
+const INDUSTRY_CARDS = [
+  {
+    tag: 'Healthcare: Providers & Payers',
+    title: 'Prior authorization, claims adjudication & PHI handling',
+    description:
+      'Verify FHIR prior-authorization payloads, longitudinal EHR parity, and clinician oversight tokens ahead of CMS-0057-F timelines.',
+    href: '/industries/healthcare',
+  },
+  {
+    tag: 'Insurance',
+    title: 'Claims processing, underwriting & delegated authority',
+    description:
+      'Stress-test claims and underwriting agents against policy bounds, fraud-escalation rules, and NAIC Model Bulletin (Dec. 2023) governance expectations.',
+    href: '/industries/insurance',
+  },
+  {
+    tag: 'Banking & Financial Services',
+    title: 'KYC/AML, payment processing, lending & dispute resolution',
+    description:
+      'Enforce transaction integrity, FINRA 3110/4511 supervisory trails, and ECOA adverse-action controls before production release.',
+    href: '/industries/financial-services',
+  },
+  {
+    tag: 'Telecom',
+    title: 'Service provisioning, billing & network operations',
+    description:
+      'Prevent unauthorized provisioning mutations, silent billing credit divergence, and TCPA/FCC consent violations in customer automation.',
+    href: '/industries/telecom',
+  },
+  {
+    tag: 'Critical Infrastructure',
+    title: 'Configuration change & grid automation verification',
+    description:
+      'Verify automated dispatch and switching workflows against NERC CIP-010-4 configuration-change controls.',
+    href: '/industries/critical-infrastructure',
+  },
+  {
+    tag: 'Public Sector',
+    title: 'Benefits eligibility, permitting, resident casework & public records',
+    description:
+      'Verify caseworker oversight, FOIA/FOI privacy redaction, and accurate case-system updates before deploying public-service agents.',
+    href: '/industries/public-sector',
+  },
+] as const;
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(command);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <section id="terminal" className="section-container pt-32 lg:pt-40 bg-bg-dark">
-      <div className="container">
-        <div className="flex flex-col lg:grid lg:grid-cols-[0.8fr_1.2fr] gap-16 lg:gap-24 items-stretch lg:items-start">
-          <div className="relative z-20 pt-12 lg:pt-0 pb-16">
-            <div className="inline-block px-4 py-2 mb-6 rounded-full text-[10px] font-black uppercase tracking-widest bg-white/10 text-white border border-white/20">
-              Developer Quickstart
-            </div>
-            <h2 className="text-3xl md:text-6xl font-black mb-6 tracking-tighter leading-tight text-white" style={{ color: '#ffffff' }}>
-              Get your first <br /> <span className="text-accent-neon">Trust Score</span>.
-            </h2>
-            <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed" style={{ color: '#d1d5db' }}>
-              Get your first behavioral trust score in less than 60 seconds. Our zero-touch CLI integrates with your existing CI/CD pipelines.
-            </p>
-            <div className="flex flex-col gap-6">
-              {[
-                "Install the open-core harness via pip.",
-                "Run \"agentv quickstart\" to initialize.",
-                "Get an immutable audit report & behavioral score."
-              ].map((step, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-accent-neon/20 border border-accent-neon/40 flex items-center justify-center text-accent-neon text-xs font-black shrink-0">
-                    {i + 1}
-                  </div>
-                  <div className="text-gray-200 text-base font-medium pt-1" style={{ color: '#e5e7eb' }}>
-                    {step}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-12">
-            <div className="glass-card !p-0 !rounded-3xl bg-black/40 overflow-hidden group shadow-2xl">
-              <div className="flex items-center justify-between px-8 py-4 bg-white/5 border-b border-white/5">
-                <div className="flex items-center gap-3">
-                  <Terminal className="w-4 h-4 text-text-muted" />
-                  <span className="text-[10px] font-mono text-text-muted tracking-widest uppercase">bash — quickstart.sh</span>
-                </div>
-                <button
-                  onClick={copyToClipboard}
-                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-all active:scale-95"
-                >
-                  {copied ? <Check className="w-4 h-4 text-accent-neon" /> : <Copy className="w-4 h-4 text-text-muted" />}
-                </button>
-              </div>
-              <div className="p-10 font-mono text-sm space-y-4">
-                <div className="flex gap-4">
-                  <span className="text-accent-indigo opacity-60"># Install</span>
-                </div>
-                <div className="flex gap-4">
-                  <span className="text-accent-neon">$</span>
-                  <span className="text-white">pip install agentv</span>
-                </div>
-                <div className="flex gap-4 mt-8">
-                  <span className="text-accent-indigo opacity-60"># Run quickstart</span>
-                </div>
-                <div className="flex gap-4">
-                  <span className="text-accent-neon">$</span>
-                  <span className="text-white">agentv quickstart</span>
-                </div>
-              </div>
-            </div>
-
-            <ScenarioRunner />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const EnterprisePlatformFocus = ({ onRequestDemo }: { onRequestDemo: () => void }) => {
-  interface LayerItem {
-    layer: string;
-    title: string;
-    desc: string;
-    icon: any;
-    color: string;
-    bgColor: string;
-    badge?: string;
-  }
-
-  const layers: LayerItem[] = [
-    {
-      layer: 'Layer 1',
-      title: 'Risk & Compliance Boundaries',
-      desc: 'Map external regulations, corporate policies, and legal requirements directly to model/tool permissions and data filters before execution begins.',
-      icon: ShieldAlert,
-      color: 'text-accent-blue',
-      bgColor: 'bg-accent-blue/10 border-accent-blue/20'
-    },
-    {
-      layer: 'Layer 2',
-      title: 'Pre-Deploy Safety Stress Testing',
-      desc: 'Subject agents to stateful, multi-turn adversarial simulations aligned with NIST AI RMF. Determine if an agent can be trusted to run before signing cryptographically secure Verification Certificates.',
-      icon: ShieldCheck,
-      color: 'text-accent-purple',
-      bgColor: 'bg-accent-purple/10 border-accent-purple/20'
-    },
-    {
-      layer: 'Layer 3',
-      title: 'SIEM Observability Integration',
-      desc: 'Stream verification certificates, telemetry metrics, and stateful drift logs directly into your existing enterprise SIEM and observability stack in isolated VPCs.',
-      icon: Activity,
-      color: 'text-accent-green',
-      bgColor: 'bg-accent-green/10 border-accent-green/20'
-    }
-  ];
-
-  return (
-    <section className="bg-bg-dark border-t border-white/5 pt-6 pb-8 lg:pt-8 lg:pb-10 px-8 lg:px-12">
-      <div className="container">
-        <div className="text-center max-w-3xl mx-auto mb-4">
-          <div className="inline-block px-4 py-2 mb-4 rounded-full text-[10px] font-black uppercase tracking-widest bg-accent-purple/10 text-accent-purple border border-accent-purple/20">
-            Enterprise Confidence Framework
-          </div>
-          <h2 className="text-4xl md:text-6xl font-black mb-4 tracking-tighter premium-gradient-text uppercase italic leading-tight">
-            The Three Layers of Agent Confidence
-          </h2>
-          <p className="text-lg text-text-secondary">
-            CIOs, CISOs, and Chief AI Officers require three rigorous validation layers before approving agentic workflows for production. AgentV automates these compliance gates.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto items-stretch my-8 md:my-12">
-          {layers.map((item, i) => (
-            <div key={i} className={`glass-card !p-6 md:!p-8 flex flex-col h-full group hover:border-white/10 transition-all duration-500 relative overflow-hidden bg-gradient-to-br from-bg-dark to-white/[0.01] ${item.badge ? 'border-accent-purple/30 shadow-[0_0_30px_rgba(168,85,247,0.05)]' : ''}`}>
-              <div className="flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-[10px] text-text-muted uppercase tracking-widest">
-                      {item.layer}
-                    </span>
-                    {item.badge && (
-                      <span className="bg-accent-purple/20 text-accent-purple text-[8px] font-black uppercase tracking-widest px-2.5 py-1 rounded border border-accent-purple/30">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-8 border ${item.color} ${item.bgColor}`}>
-                    <item.icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-4 group-hover:text-accent-blue transition-colors">
-                    {item.title}
-                  </h3>
-                </div>
-                <p className="text-text-secondary text-sm leading-relaxed mt-6">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-4 text-center">
-          <button
-            onClick={onRequestDemo}
-            className="btn btn-enterprise px-12 py-6 text-base shadow-lg"
-          >
-            Request Enterprise Access <ArrowRight className="w-5 h-5 ml-2" />
-          </button>
-        </div>
-
-        {/* Minimal FOSS Hook callout at the bottom */}
-        <div className="mt-6 p-8 rounded-2xl bg-white/5 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 max-w-5xl mx-auto backdrop-blur-md">
-          <div className="flex items-center gap-4 col-span-2">
-            <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-text-muted shrink-0">
-              <Terminal className="w-5 h-5" />
-            </div>
-            <div className="text-left">
-              <h4 className="text-sm font-bold text-white">Looking for the Developer Core?</h4>
-              <p className="text-xs text-text-muted">Verify agents locally or on single-node setups using AgentV Open Source.</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-6 shrink-0">
-            <a
-              href="https://github.com/najeed/ai-agent-eval-harness"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-bold text-text-secondary hover:text-white transition-colors"
-            >
-              GitHub Core
-            </a>
-            <span className="text-white/10">|</span>
-            <Link to="/docs" className="text-xs font-bold text-accent-neon hover:underline">
-              Read Docs
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Home = () => {
-  const [headline, setHeadline] = useState('Secure, govern, and scale autonomous AI.');
-  const navigate = useNavigate();
-
+export const Home: React.FC = () => {
   useEffect(() => {
-    const variant = Math.random() > 0.5 ? 'A' : 'B';
-    if (variant === 'B') {
-      setHeadline('Unlocking Agentic Value: Move from Vibe-Checks to Production ROI');
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+      document.title = 'AgentV | Enterprise AI Verification & Release Assurance';
     }
-    console.log(`[Event: A/B Test] Assigned variant ${variant} to visitor`);
   }, []);
 
-  const trackEvent = (eventName: string, data?: any) => {
-    console.log(`[Event Tracking] ${eventName}`, data);
-  };
-
   return (
-    <>
-      <Hero headline={headline} onCtaClick={(ctaName: string) => trackEvent('Hero CTA Click', { cta: ctaName })} />
-      <Ticker />
-      <EnterprisePlatformFocus onRequestDemo={() => navigate('/book-demo')} />
-      <CLIQuickstart />
-      <WhyThisMatters />
-      <HowItWorks />
-      <Leaderboard />
-      <Features />
-      <CaseStudy />
-      <Pricing />
-    </>
+    <div className="bg-white text-ink-primary font-sans">
+      {/* 1. Deep Navy Hero */}
+      <Hero />
+
+      {/* 2. White: Ecosystem & Partner Programs */}
+      <TrustStrip />
+
+      {/* 3. Off-White: Category Distinction (Evaluation vs Observability vs Independent Verification) */}
+      <EconomicBottleneck />
+
+      {/* 4. White: Six Capability Pillars */}
+      <ControlPlaneOverview />
+
+      {/* 5. Deep Navy: The AgentV Assurance Lifecycle */}
+      <VerificationLoop />
+
+      {/* 6. Off-White: Six Enterprise Buyer ICPs */}
+      <BuyerPersonaMatrix />
+
+      {/* 7. White: Five Regulated Industry Verticals */}
+      <section className="bg-white text-ink-primary py-16 lg:py-24 border-b border-border-light">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+            <span className="inline-flex items-center px-3 py-1 rounded-md bg-surface-muted border border-border-light text-brand-emerald font-mono text-xs font-semibold uppercase tracking-wider mb-4">
+              Industry Solutions
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink-primary leading-tight mb-4">
+              Engineered for high-consequence, state-changing workflows
+            </h2>
+            <p className="text-base text-ink-secondary leading-relaxed">
+              Prioritizing regulated enterprise workflows where silent state divergence creates financial, clinical, or statutory exposure.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {INDUSTRY_CARDS.map((card) => (
+              <div
+                key={card.tag}
+                className="bg-surface-muted border border-border-light rounded-xl p-6 flex flex-col justify-between hover:border-border-light-strong transition-colors"
+              >
+                <div>
+                  <span className="font-mono text-xs font-semibold text-brand-emerald bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200 mb-4 inline-block">
+                    {card.tag}
+                  </span>
+                  <h3 className="text-lg font-bold text-ink-primary mb-2 leading-snug">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm text-ink-secondary leading-relaxed mb-6">
+                    {card.description}
+                  </p>
+                </div>
+                <a
+                  href={card.href}
+                  className="text-xs font-semibold text-ink-primary hover:text-brand-emerald transition-colors inline-flex items-center gap-1"
+                >
+                  <span>Explore {card.tag.split(':')[0]}</span>
+                  <span>→</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Off-White: Open-Core Packaging Preview (Runtime vs Control Plane) */}
+      <section className="bg-surface-muted text-ink-primary py-16 lg:py-24 border-b border-border-light">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <span className="inline-flex items-center px-3 py-1 rounded-md bg-white border border-border-light text-brand-blue font-mono text-xs font-semibold uppercase tracking-wider mb-4">
+              Open-Core Architecture
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink-primary leading-tight mb-4">
+              Open-source verification runtime. Enterprise release control plane.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div className="bg-white border border-border-light rounded-2xl p-7 shadow-sm flex flex-col justify-between">
+              <div>
+                <span className="font-mono text-xs font-semibold text-ink-secondary bg-surface-subtle px-2.5 py-1 rounded border border-border-light uppercase">
+                  Open Source (Apache 2.0)
+                </span>
+                <h3 className="text-2xl font-bold text-ink-primary mt-4 mb-1">AgentV Runtime</h3>
+                <p className="text-sm text-ink-muted mb-5">
+                  Verification execution foundation for developers and engineering teams.
+                </p>
+                <ul className="space-y-2 text-sm text-ink-secondary mb-6">
+                  <li>· Scenario authoring &amp; evaluation execution</li>
+                  <li>· Independent state verification</li>
+                  <li>· Isolated sandbox environments &amp; adversarial stress testing</li>
+                  <li>· Visual Console for local inspection</li>
+                </ul>
+              </div>
+              <a
+                href="https://github.com/najeed/ai-agent-eval-harness"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-border-light-strong bg-white text-ink-primary text-sm font-semibold hover:bg-surface-muted transition-colors"
+              >
+                Explore GitHub →
+              </a>
+            </div>
+
+            <div className="bg-surface-navy text-white border border-surface-navy rounded-2xl p-7 shadow-md flex flex-col justify-between">
+              <div>
+                <span className="font-mono text-xs font-semibold text-brand-emerald-bright bg-surface-navy-raised px-2.5 py-1 rounded border border-border-navy uppercase">
+                  Enterprise
+                </span>
+                <h3 className="text-2xl font-bold text-white mt-4 mb-1">AgentV Control Plane</h3>
+                <p className="text-sm text-slate-300 mb-5">
+                  Organization-wide release assurance for enterprise AI and risk teams.
+                </p>
+                <ul className="space-y-2 text-sm text-slate-200 mb-6">
+                  <li>· Agent version governance &amp; CI/CD release gates</li>
+                  <li>· Enterprise stress-testing &amp; perturbation campaigns</li>
+                  <li>· Compliance automation &amp; GRC delivery</li>
+                  <li>· Cryptographic audit vault, identity &amp; tenant isolation</li>
+                </ul>
+              </div>
+              <a
+                href="/book-demo"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-brand-emerald-bright text-surface-navy text-sm font-semibold hover:bg-white transition-colors"
+              >
+                Contact sales →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. White: Intelligence Hub */}
+      <RiskMonitorFeed />
+
+      {/* 10. Deep Navy: Final Conversion CTA */}
+      <section className="bg-surface-navy text-white py-16 lg:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight mb-4">
+            Verify before you deploy. Scale AI with evidence.
+          </h2>
+          <p className="text-base text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+            Schedule a technical architecture review focused on your agent workflows, release criteria, and compliance requirements.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="/book-demo"
+              className="px-7 py-3.5 rounded-lg bg-brand-emerald-bright text-surface-navy text-sm font-semibold hover:bg-white transition-colors"
+            >
+              Request enterprise demo
+            </a>
+            <a
+              href="/resources#sample-certificate"
+              className="px-7 py-3.5 rounded-lg border border-border-navy-strong bg-surface-navy-raised text-white hover:bg-surface-navy-overlay text-sm font-medium transition-colors"
+            >
+              View verification report
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
 

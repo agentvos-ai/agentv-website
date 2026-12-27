@@ -1,0 +1,315 @@
+/**
+ * AgentV Enterprise Marketing Platform - First-Party Consent State Manager
+ *
+ * Source of Truth: Blueprint v3.2 §9.1 & Implementation Plan Domain 1
+ *
+ * Controls telemetry initialization, Google Analytics Consent Mode v2 updates,
+ * and Microsoft Clarity PII masking controls (`data-clarity-mask="true"`).
+ *
+ * Notice: Privacy compliance depends on the implemented consent model, applicable
+ * jurisdiction, deployment configuration, and formal legal review. This module
+ * provides foundational technical enforcement hooks.
+ */
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+export type ConsentStatus = 'granted' | 'denied' | 'pending';
+
+export interface ConsentPreferences {
+  readonly analytics: boolean;
+  readonly marketing: boolean;
+  readonly functional: boolean;
+  readonly updatedAt: string;
+  readonly version: string;
+}
+
+/** First-party cookie key storing active consent decision */
+export const AGENTV_CONSENT_COOKIE = 'agentv_consent_v1';
+
+/** Current schema version for consent records */
+export const CONSENT_SCHEMA_VERSION = '1.0.0';
+
+/** Default consent cookie lifetime in days */
+const CONSENT_COOKIE_LIFETIME_DAYS = 180; // 6 months
+
+/** Default privacy-safe consent state (all optional categories denied until explicit opt-in) */
+export const DEFAULT_CONSENT_PREFERENCES: ConsentPreferences = {
+  analytics: false,
+  marketing: false,
+  functional: true, // Functional core state required for application operation
+  updatedAt: new Date(0).toISOString(),
+  version: CONSENT_SCHEMA_VERSION,
+};
+
+type ConsentListener = (preferences: ConsentPreferences) => void;
+const consentListeners: Set<ConsentListener> = new Set();
+
+/**
+ * Safely parses cookie string from browser document.
+ * Returns null in SSR environments or if the cookie is missing.
+ */
+function readCookie(name: string): string | null {
+  if (typeof document === 'undefined') {
+    return null;
+  }
+
+  try {
+    const escapedName = name.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+    const regex = new RegExp(`(?:^|;\\s*)${escapedName}=([^;]*)`);
+    const match = document.cookie.match(regex);
+    return match ? decodeURIComponent(match[1]) : null;
+  } catch (error) {
+    console.warn(`[AgentV Consent] Failed to read cookie "${name}":`, error);
+    return null;
+  }
+}
+
+/**
+ * Writes persistent first-party cookie with secure default attributes.
+ */
+function writeCookie(name: string, value: string, days = CONSENT_COOKIE_LIFETIME_DAYS): void {
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  try {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    const encodedValue = encodeURIComponent(value);
+    document.cookie = `${name}=${encodedValue}; expires=${expires}; path=/; SameSite=Lax; Secure`;
+  } catch (error) {
+    console.warn(`[AgentV Consent] Failed to write cookie "${name}":`, error);
+  }
+}
+
+/**
+ * Retrieves the currently stored consent preferences.
+ * Returns null if the user has not yet made an explicit choice.
+ */
+export function getStoredConsent(): ConsentPreferences | null {
+  const rawCookie = readCookie(AGENTV_CONSENT_COOKIE);
+  if (!rawCookie) {
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(rawCookie) as ConsentPreferences;
+    if (
+      typeof parsed === 'object' &&
+      parsed !== null &&
+      typeof parsed.analytics === 'boolean' &&
+      typeof parsed.functional === 'boolean'
+    ) {
+      return parsed;
+    }
+  } catch (error) {
+    console.warn('[AgentV Consent] Invalid consent cookie payload, resetting:', error);
+  }
+
+  return null;
+}
+
+/**
+ * Synchronizes consent state with Google Analytics 4 Consent Mode v2.
+ */
+function applyGtagConsent(preferences: ConsentPreferences): void {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') {
+    return;
+  }
+
+  try {
+    const analyticsStorage: ConsentStatus = preferences.analytics ? 'granted' : 'denied';
+    const adStorage: ConsentStatus = preferences.marketing ? 'granted' : 'denied';
+
+    window.gtag('consent', 'update', {
+      analytics_storage: analyticsStorage,
+      ad_storage: adStorage,
+      ad_user_data: adStorage,
+      ad_personalization: adStorage,
+    });
+  } catch (error) {
+    console.warn('[AgentV Consent] Failed to update gtag consent mode:', error);
+  }
+}
+
+/**
+ * Enforces Microsoft Clarity consent signals and scans the DOM
+ * to guarantee that all sensitive input elements carry PII masking.
+ */
+function enforceClarityPrivacy(preferences: ConsentPreferences): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  try {
+    // Notify Clarity of cookie consent decision if available
+    if (typeof window.clarity === 'function') {
+      window.clarity('consent', preferences.analytics);
+    }
+
+    // Proactively attach data-clarity-mask="true" to all input, textarea, and form fields
+    if (typeof document !== 'undefined') {
+      const inputs = document.querySelectorAll('input, textarea, select, [contenteditable="true"]');
+      inputs.forEach((element) => {
+        if (!element.hasAttribute('data-clarity-mask')) {
+          element.setAttribute('data-clarity-mask', 'true');
+        }
+      });
+    }
+  } catch (error) {
+    console.warn('[AgentV Consent] Failed to enforce Clarity privacy protections:', error);
+  }
+}
+
+/**
+ * Dynamically injects GA4 and Microsoft Clarity vendor scripts only after
+ * affirmative user consent has been verified, avoiding tracking prior to opt-in.
+ */
+export function loadAnalyticsVendors(preferences: ConsentPreferences): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return;
+  }
+
+  const gaId =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GA4_MEASUREMENT_ID) || '';
+  const clarityId =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_CLARITY_PROJECT_ID) || '';
+
+  if (
+    preferences.analytics &&
+    gaId &&
+    !gaId.includes('XXXX') &&
+    !document.getElementById('agentv-ga4-script')
+  ) {
+    const script = document.createElement('script');
+    script.id = 'agentv-ga4-script';
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.appendChild(script);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function (...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+  }
+
+  if (
+    preferences.analytics &&
+    clarityId &&
+    !clarityId.includes('your-clarity-id') &&
+    !document.getElementById('agentv-clarity-script')
+  ) {
+    const script = document.createElement('script');
+    script.id = 'agentv-clarity-script';
+    script.async = true;
+    script.src = `https://www.clarity.ms/tag/${clarityId}`;
+    document.head.appendChild(script);
+  }
+}
+
+/**
+ * Persists updated consent preferences, notifies registered listeners,
+ * and updates third-party telemetry tags.
+ */
+export function setConsentPreferences(preferences: Partial<ConsentPreferences>): void {
+  const existing = getStoredConsent() ?? DEFAULT_CONSENT_PREFERENCES;
+  const updated: ConsentPreferences = {
+    ...existing,
+    ...preferences,
+    updatedAt: new Date().toISOString(),
+    version: CONSENT_SCHEMA_VERSION,
+  };
+
+  writeCookie(AGENTV_CONSENT_COOKIE, JSON.stringify(updated));
+
+  // Update third-party vendor consent states and load conditionally
+  applyGtagConsent(updated);
+  enforceClarityPrivacy(updated);
+  loadAnalyticsVendors(updated);
+
+  // Notify active listeners
+  consentListeners.forEach((listener) => {
+    try {
+      listener(updated);
+    } catch (err) {
+      console.warn('[AgentV Consent] Listener threw error:', err);
+    }
+  });
+}
+
+/**
+ * Grants full consent for all optional analytics and functional categories.
+ */
+export function acceptAllConsent(): void {
+  setConsentPreferences({
+    analytics: true,
+    marketing: true,
+    functional: true,
+  });
+}
+
+/**
+ * Denies optional tracking while preserving required functional execution.
+ */
+export function declineAllConsent(): void {
+  setConsentPreferences({
+    analytics: false,
+    marketing: false,
+    functional: true,
+  });
+}
+
+/**
+ * Subscribes a callback to receive updates whenever consent status changes.
+ * Returns an unsubscription function.
+ */
+export function subscribeToConsent(listener: ConsentListener): () => void {
+  consentListeners.add(listener);
+  return () => {
+    consentListeners.delete(listener);
+  };
+}
+
+/**
+ * Checks whether analytics collection is currently authorized.
+ */
+export function isAnalyticsAllowed(): boolean {
+  const consent = getStoredConsent();
+  return consent ? consent.analytics : false;
+}
+
+/**
+ * Checks if the user has pending (unresolved) consent status.
+ */
+export function isConsentPending(): boolean {
+  return getStoredConsent() === null;
+}
+
+/**
+ * Initializes privacy controls on application mount.
+ * Applies default denied status to gtag before user selection.
+ */
+export function initializePrivacyControls(): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  const stored = getStoredConsent();
+
+  if (stored) {
+    applyGtagConsent(stored);
+    enforceClarityPrivacy(stored);
+    loadAnalyticsVendors(stored);
+  } else {
+    // Default to denied state until explicit consent interaction
+    applyGtagConsent(DEFAULT_CONSENT_PREFERENCES);
+    enforceClarityPrivacy(DEFAULT_CONSENT_PREFERENCES);
+  }
+}

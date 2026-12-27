@@ -1,140 +1,267 @@
-import { useState, useEffect } from 'react';
-import { ChevronRight, Menu, X } from 'lucide-react';
-import { GithubIcon as Github } from '../../lib/BrandIcons';
-import { Link, useLocation } from 'react-router-dom';
-import logo from '../../assets/logo-premium.png';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Analytics } from '../../analytics/events';
+import { NAVIGATION_REGISTRY, type NavSection } from '../../content/navigation';
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
+export interface NavbarProps {
+  readonly onMobileMenuToggle?: () => void;
+  readonly isMobileMenuOpen?: boolean;
+}
+
+const NAVIGATION_ITEMS: readonly NavSection[] = NAVIGATION_REGISTRY;
+
+export const Navbar: React.FC<NavbarProps> = ({
+  onMobileMenuToggle,
+  isMobileMenuOpen = false,
+}) => {
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      if (typeof window !== 'undefined') {
+        setIsScrolled(window.scrollY > 12);
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menu when location changes
   useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location]);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
-  const navItems = [
-    { name: 'Enterprise Platform', path: '/solution' },
-    { name: 'Pricing', path: '/pricing' },
-    { name: 'Intelligence Hub', path: '/insights' },
-    { name: 'Contact', path: '/contact' },
-  ];
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveDropdown(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleMouseEnter = (sectionId: string) => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setActiveDropdown(sectionId);
+  };
+
+  const handleMouseLeave = () => {
+    closeTimeoutRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+    }, 180);
+  };
+
+  const handleLinkClick = useCallback((navItem: string, destinationUrl: string) => {
+    setActiveDropdown(null);
+    Analytics.trackNavigationClick({
+      navItem,
+      destinationUrl,
+      navigationSurface: 'desktop_header',
+    });
+  }, []);
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled || isMenuOpen
-          ? 'py-4 bg-bg-dark/60 backdrop-blur-2xl border-b border-white/5 shadow-2xl'
-          : 'py-8 bg-transparent'
-          }`}
-      >
-        <div className="container flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-4 group">
-            <div className="relative">
-              <div className="absolute inset-0 bg-accent-neon blur-xl opacity-0 group-hover:opacity-20 transition-opacity"></div>
-              <img src={logo} alt="AgentV Logo" className="w-12 h-12 object-contain relative" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-2xl font-black tracking-tighter leading-none">
-                Agent<span className="dot">V</span>
-              </span>
-              <span className="text-[9px] font-black uppercase tracking-[0.3em] text-text-muted mt-1.5">Platform</span>
-            </div>
-          </Link>
-
-          <div className="hidden lg:flex items-center gap-12 text-xs font-black uppercase tracking-[0.2em] text-text-secondary">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`transition-all hover:text-white relative group ${location.pathname === item.path ? 'text-accent-neon' : ''}`}
-              >
-                {item.name}
-                <span className={`absolute -bottom-2 left-0 h-[2px] bg-accent-neon transition-all duration-500 ${location.pathname === item.path ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-              </Link>
-            ))}
-          </div>
-
+    <header
+      ref={navRef}
+      className={`sticky top-0 z-30 w-full transition-all duration-200 border-b ${
+        isScrolled
+          ? 'bg-white/95 backdrop-blur-md border-border-light shadow-sm'
+          : 'bg-white border-border-light'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Brand Logo Anchor */}
           <div className="flex items-center gap-6">
             <a
-              href="https://github.com/najeed/ai-agent-eval-harness"
-              className="text-text-muted hover:text-white transition-colors hidden xl:block"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/"
+              onClick={() => handleLinkClick('brand_home', '/')}
+              className="group flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-brand-emerald/40 rounded-md p-1 -m-1"
+              aria-label="AgentV Enterprise AI Verification Home"
             >
-              <Github className="w-5 h-5" />
+              <div className="w-9 h-9 rounded-lg overflow-hidden border border-border-light bg-[#05080b] flex items-center justify-center shrink-0">
+                <img src="/favicon.png" alt="AgentV" className="w-full h-full object-contain" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-bold text-lg text-ink-primary tracking-tight leading-none">
+                  Agent<span className="text-brand-emerald">V</span>
+                </span>
+                <span className="text-[11px] font-medium text-ink-muted mt-0.5 hidden sm:block">
+                  Enterprise AI Verification
+                </span>
+              </div>
             </a>
-            <div className="flex items-center gap-4">
-              <Link
-                to="/book-demo"
-                className="btn btn-primary !px-6 !py-3 !text-[10px] inline-flex items-center justify-center"
-              >
-                Book Demo <ChevronRight className="w-4 h-4 ml-1" />
-              </Link>
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden p-2 text-text-secondary hover:text-white transition-colors"
-                aria-label="Toggle menu"
-              >
-                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
-            </div>
           </div>
-        </div>
 
-        {/* Mobile Menu Overlay */}
-        <div
-          className={`lg:hidden fixed inset-x-0 top-[calc(100%-1px)] bg-bg-dark/95 backdrop-blur-2xl border-b border-white/10 transition-all duration-300 overflow-hidden ${isMenuOpen ? 'max-h-[80vh] opacity-100 py-8' : 'max-h-0 opacity-0 py-0'
-            }`}
-        >
-          <div className="container flex flex-col gap-6">
-            <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={`text-lg font-medium transition-colors ${location.pathname === item.path ? 'text-accent-neon' : 'text-text-secondary'
-                    }`}
+          {/* Desktop Primary Navigation (5 Clean Menus) */}
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1">
+            {NAVIGATION_ITEMS.map((section) => {
+              const isOpen = activeDropdown === section.id;
+
+              return (
+                <div
+                  key={section.id}
+                  className="relative"
+                  onMouseEnter={() => handleMouseEnter(section.id)}
+                  onMouseLeave={handleMouseLeave}
                 >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-haspopup="true"
+                    onClick={() => setActiveDropdown(isOpen ? null : section.id)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-brand-emerald/30 ${
+                      isOpen
+                        ? 'text-ink-primary bg-surface-subtle'
+                        : 'text-ink-secondary hover:text-ink-primary hover:bg-surface-muted'
+                    }`}
+                  >
+                    <span>{section.label}</span>
+                    <svg
+                      className={`w-3.5 h-3.5 transition-transform duration-150 text-ink-muted ${
+                        isOpen ? 'rotate-180 text-ink-primary' : ''
+                      }`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
 
-            <div className="h-px bg-white/5 w-full"></div>
+                  {/* Mega-Menu Dropdown Panel */}
+                  {isOpen && section.children && (
+                    <div
+                      className={`absolute top-full mt-1.5 w-[380px] sm:w-[420px] rounded-xl bg-white border border-border-light p-2 shadow-xl z-50 ${
+                        section.id === 'resources' || section.id === 'company'
+                          ? 'right-0'
+                          : 'left-0'
+                      }`}
+                    >
+                      <div className="px-3.5 py-2 border-b border-border-light flex items-center justify-between text-xs font-medium text-ink-muted">
+                        <span>{section.label}</span>
+                        {section.description && (
+                          <span className="text-[11px] text-ink-muted">{section.description}</span>
+                        )}
+                      </div>
 
-            <div className="flex flex-col gap-4">
-              <Link
-                to="/book-demo"
-                onClick={() => setIsMenuOpen(false)}
-                className="flex items-center justify-between p-4 rounded-xl bg-white/5 text-white font-medium group"
-              >
-                Book a Demo
-                <ChevronRight className="w-5 h-5 text-accent-neon group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <a
-                href="https://github.com/najeed/ai-agent-eval-harness"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 px-4 text-text-secondary"
-              >
-                <Github className="w-5 h-5" />
-                <span>Star on GitHub</span>
-              </a>
-            </div>
+                      <div className="p-1.5 space-y-0.5 mt-1">
+                        {section.children.map((child) => (
+                          <a
+                            key={child.title}
+                            href={child.href}
+                            target={child.isExternal ? '_blank' : undefined}
+                            rel={child.isExternal ? 'noopener noreferrer' : undefined}
+                            onClick={() => handleLinkClick(`${section.id}_${child.title}`, child.href)}
+                            className="group flex items-start justify-between gap-3 p-3 rounded-lg hover:bg-surface-muted transition-colors border border-transparent hover:border-border-light"
+                          >
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="text-sm font-semibold text-ink-primary group-hover:text-brand-emerald transition-colors">
+                                  {child.title}
+                                </span>
+                                {child.badge && (
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-surface-subtle text-ink-secondary border border-border-light">
+                                    {child.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-xs text-ink-muted leading-relaxed mt-0.5">
+                                {child.description}
+                              </p>
+                            </div>
+
+                            <svg
+                              className="w-4 h-4 text-ink-muted/50 group-hover:text-brand-emerald group-hover:translate-x-0.5 transition-all shrink-0 mt-0.5"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+
+          {/* Action Center (Desktop CTAs) */}
+          <div className="hidden lg:flex items-center gap-3">
+            <a
+              href="/trust-security"
+              onClick={() => handleLinkClick('header_trust_center', '/trust-security')}
+              className="px-3 py-2 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink-primary hover:bg-surface-muted transition-colors"
+            >
+              Trust Center
+            </a>
+
+            <a
+              href="/book-demo"
+              onClick={() => {
+                handleLinkClick('header_book_demo', '/book-demo');
+                Analytics.trackDemoRequest({
+                  ctaLocation: 'navbar',
+                  personaTier: 'general_enterprise',
+                });
+              }}
+              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-surface-navy text-white font-sans text-sm font-semibold hover:bg-surface-navy-overlay transition-colors shadow-sm"
+            >
+              <span>Book demo</span>
+              <svg className="w-3.5 h-3.5 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+
+          {/* Mobile Menu Hamburger Button */}
+          <div className="flex lg:hidden items-center gap-2">
+            <a
+              href="/book-demo"
+              onClick={() => {
+                Analytics.trackDemoRequest({
+                  ctaLocation: 'navbar',
+                  personaTier: 'general_enterprise',
+                });
+              }}
+              className="px-3 py-1.5 rounded-lg bg-surface-navy text-white font-sans text-xs font-semibold"
+            >
+              Book demo
+            </a>
+
+            <button
+              type="button"
+              onClick={onMobileMenuToggle}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              className="p-2 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-surface-muted transition-colors focus:outline-none focus:ring-2 focus:ring-brand-emerald/40"
+            >
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {isMobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
           </div>
         </div>
-      </nav>
-    </>
+      </div>
+    </header>
   );
 };
 

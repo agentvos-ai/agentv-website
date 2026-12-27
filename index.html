@@ -2,47 +2,72 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Enterprise Typography: Inter (Sans) + JetBrains Mono (Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgentV: Unlock the ROI of Trustworthy AI Agents</title>
+  <title>AgentV | Enterprise AI Verification &amp; Release Assurance</title>
   <meta name="description"
-    content="AgentV is the industrial OS for building and verifying trustworthy AI agents. Identify failure modes, optimize reasoning ROI, and deploy with confidence using 5,000+ scenarios." />
+    content="AgentV is the independent verification and release assurance infrastructure for mission-critical enterprise AI agents. Verify business outcomes, enforce release criteria, and generate cryptographic evidence before production." />
+  <meta name="keywords"
+    content="Enterprise AI verification, AI release assurance, pre-deployment verification, agent stress testing, CI/CD release gating, CMS-0057-F, FINRA 3110, NAIC AI risk evaluation, cryptographic audit evidence" />
+  <link rel="canonical" href="https://agentvos.ai/" />
+
+  <!-- OpenGraph / LinkedIn / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agentvos.ai/" />
+  <meta property="og:title" content="AgentV | Enterprise AI Verification &amp; Release Assurance" />
+  <meta property="og:description"
+    content="Verify before you deploy. Scale AI with evidence. Independently verify business outcomes, enforce release criteria, and generate audit-grade evidence before production." />
+  <meta property="og:image" content="https://agentvos.ai/logo-premium.png" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@AgentV_OS" />
+  <meta name="twitter:title" content="AgentV | Enterprise AI Verification &amp; Release Assurance" />
+  <meta name="twitter:description"
+    content="Independent verification and release assurance infrastructure for mission-critical enterprise AI agents." />
+  <meta name="twitter:image" content="https://agentvos.ai/logo-premium.png" />
+
+  <!-- Enterprise Structured Data (JSON-LD) -->
   <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "AgentV",
-        "operatingSystem": "All",
-        "applicationCategory": "DeveloperApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://agentvos.ai/#organization",
+          "name": "AgentV, Inc.",
+          "url": "https://agentvos.ai/",
+          "logo": "https://agentvos.ai/logo-premium.png",
+          "description": "Independent verification and release assurance infrastructure for mission-critical enterprise AI agents.",
+          "sameAs": [
+            "https://github.com/najeed/ai-agent-eval-harness"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://agentvos.ai/#software",
+          "name": "AgentV Control Plane",
+          "operatingSystem": "Linux, Cloud, Kubernetes, Air-gapped VPC",
+          "applicationCategory": "SecurityApplication",
+          "publisher": {
+            "@id": "https://agentvos.ai/#organization"
+          },
+          "description": "Enterprise verification and release assurance platform for autonomous AI workflows."
         }
-      }
-    </script>
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-      t = l.createElement(i); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "your-clarity-id");
+      ]
+    }
   </script>
 </head>
 
-<body>
+<body class="bg-white text-ink-primary antialiased selection:bg-brand-emerald/20 selection:text-ink-primary">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

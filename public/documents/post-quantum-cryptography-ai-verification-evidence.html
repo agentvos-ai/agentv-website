@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Quantum Cryptography for AI Verification Evidence | AgentV</title>
+  <style>
+    :root { --navy: #0b162c; --slate: #334155; --muted: #64748b; --emerald: #059669; --emerald-soft: #ecfdf5; --border: #e2e8f0; --bg-muted: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--navy); background: #fff; margin: 0; line-height: 1.65; }
+    .header { background: var(--navy); color: #fff; padding: 48px 24px; border-bottom: 4px solid var(--emerald); }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .badge { display: inline-block; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #34d399; border: 1px solid rgba(148,163,184,0.35); padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
+    h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 17px; color: #cbd5e1; margin: 0 0 18px; max-width: 780px; }
+    .meta { font-family: ui-monospace, monospace; font-size: 12px; color: #94a3b8; }
+    main { padding: 40px 24px 64px; }
+    h2 { font-size: 22px; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    p { color: var(--slate); margin: 0 0 14px; }
+    ul { color: var(--slate); padding-left: 20px; margin: 0 0 16px; }
+    li { margin-bottom: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+    .kpi-card { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-value { font-family: ui-monospace, monospace; font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .kpi-label { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-muted); font-weight: 600; color: var(--navy); }
+    .callout { background: var(--bg-muted); border-left: 4px solid var(--emerald); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+    .callout-note { background: var(--emerald-soft); border-left: 4px solid var(--emerald); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 18px 0; font-size: 14px; color: var(--slate); }
+    .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0 24px; }
+    .flow-step { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fff; }
+    .flow-num { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; color: var(--emerald); text-transform: uppercase; margin-bottom: 6px; }
+    .flow-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .flow-desc { font-size: 12px; color: var(--slate); margin: 0; }
+    .refs { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-top: 36px; }
+    .refs h2 { margin-top: 0; border-bottom-color: var(--border); font-size: 18px; }
+    .refs ol { font-size: 13px; margin-bottom: 0; color: var(--slate); padding-left: 20px; }
+    .refs a { color: #047857; text-decoration: none; word-break: break-word; }
+    .refs a:hover { text-decoration: underline; }
+    .footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+    .footer a { color: var(--emerald); text-decoration: none; }
+    @media print { .header { padding: 28px 24px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="badge">Security &amp; Audit Integrity · Post-Quantum Ready</div>
+      <h1>Post-Quantum Cryptography for AI Verification Evidence</h1>
+      <p class="subtitle">How AgentV seals AI verification records against tampering today and protects multi-year audit archives against future quantum threats—while keeping sensitive business data inside your perimeter.</p>
+      <div class="meta">Published: November 2026 · Last Updated: December 28, 2026 · Aligned to NIST FIPS 204 &amp; NIST IR 8547</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="callout">
+      <strong>Executive Summary:</strong> Regulated enterprises must retain compliance and audit records for <strong>6 to 10 years</strong> under HIPAA, SEC/FINRA, and the EU AI Act. With NIST targeting deprecation of classical digital signatures after <strong>2030</strong> and full disallowance by <strong>2035</strong>, AgentV's Hybrid Post-Quantum Sealing protects long-lived AI evidence packages today without exposing sensitive prompts, patient data, or financial records outside your environment.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">FIPS 204</div>
+        <div class="kpi-label"><strong>ML-DSA-65</strong> quantum-resistant signature standard finalized by NIST on August 13, 2024<sup>[1]</sup></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2030 / 2035</div>
+        <div class="kpi-label"><strong>NIST IR 8547</strong> milestones to deprecate (2030) and disallow (2035) classical asymmetric signatures<sup>[3]</sup></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">Zero Exposure</div>
+        <div class="kpi-label">Only a compact 32-byte cryptographic fingerprint leaves your boundary during remote signing<sup>[2]</sup></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">6–10 Yrs</div>
+        <div class="kpi-label">Statutory audit-retention horizons across <strong>HIPAA</strong>, <strong>SEC 17a-4</strong>, and <strong>EU AI Act Art. 18</strong><sup>[4][5][6]</sup></div>
+      </div>
+    </div>
+
+    <h2>1. Why Quantum-Resistant Audit Evidence Matters Now</h2>
+    <p>When an enterprise deploys AI agents in healthcare, banking, insurance, or critical infrastructure, release evidence must remain trustworthy throughout years of regulatory examinations and legal discovery:</p>
+    <ul>
+      <li><strong>Healthcare (HIPAA):</strong> Requires covered entities and business associates to retain compliance policies and governance documentation for <strong>at least 6 years</strong><sup>[4]</sup>.</li>
+      <li><strong>Financial Services (SEC &amp; FINRA):</strong> Requires broker-dealers to preserve supervisory and operational records for <strong>6 years</strong> in tamper-evident, immutable storage<sup>[5]</sup>.</li>
+      <li><strong>High-Risk AI (EU AI Act):</strong> Requires providers of high-risk AI systems to keep technical documentation and conformity evidence available to regulators for <strong>10 years</strong><sup>[6]</sup>.</li>
+    </ul>
+    <p>Records signed only with classical cryptography face long-term forgery risk as quantum computing matures. AgentV eliminates that gap by sealing every verification certificate with both a classical signature for immediate compatibility and a NIST-standardized post-quantum signature for long-term durability.</p>
+
+    <h2>2. Dual-Layer Hybrid Sealing</h2>
+    <table>
+      <thead>
+        <tr><th>Protection Layer</th><th>Standard</th><th>Business &amp; Audit Benefit</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Classical Signature</strong></td>
+          <td>Ed25519</td>
+          <td>Fast, universally supported verification for existing CI/CD pipelines and standard audit tooling.</td>
+        </tr>
+        <tr>
+          <td><strong>Post-Quantum Signature</strong></td>
+          <td>ML-DSA-65 (NIST FIPS 204)<sup>[1]</sup></td>
+          <td>Protects multi-year compliance archives against future quantum-enabled forgery.</td>
+        </tr>
+        <tr>
+          <td><strong>Tamper-Evident Content Anchors</strong></td>
+          <td>SHA-3 (NIST FIPS 202)<sup>[2]</sup></td>
+          <td>Binds every certificate to the exact execution history so any post-release alteration is immediately detected.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-note">
+      <strong>Flexible Key Custody:</strong> Development and CI pipelines can use local keys, while production enterprises can connect their own remote Key Management Service (KMS) or Hardware Security Module (HSM) for hardware-backed key isolation.
+    </div>
+
+    <h2>3. Zero-Exposure Signing: Privacy-Preserving PQC</h2>
+    <p>Enterprises cannot send patient records, proprietary prompts, or financial payloads to external signing services. AgentV uses <strong>Zero-Exposure Signing</strong> so sensitive data never leaves your security perimeter:</p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="flow-num">Step 01</div>
+        <div class="flow-title">Assemble Evidence Locally</div>
+        <p class="flow-desc">AgentV packages the verification manifest and execution commitments inside your own environment.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 02</div>
+        <div class="flow-title">Create One-Way Fingerprint</div>
+        <p class="flow-desc">Your environment computes a compact 32-byte SHAKE-256 cryptographic digest locally<sup>[2]</sup>.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 03</div>
+        <div class="flow-title">Sign Fingerprint Only</div>
+        <p class="flow-desc">Only the 32-byte fingerprint is sent to the signing service; raw traces and payloads stay strictly private.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">Step 04</div>
+        <div class="flow-title">Seal &amp; Store for Audit</div>
+        <p class="flow-desc">Both classical and post-quantum signatures are attached to the certificate for long-term custody.</p>
+      </div>
+    </div>
+
+    <h2>4. PQC Standards &amp; Migration Alignment</h2>
+    <table>
+      <thead>
+        <tr><th>Standard / Mandate</th><th>Key Milestone</th><th>What It Means for Enterprise Buyers</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NIST FIPS 204 (ML-DSA)</strong><sup>[1]</sup></td>
+          <td>Finalized August 13, 2024</td>
+          <td>Establishes the global standard for quantum-resistant digital signatures. AgentV uses ML-DSA-65, NIST's recommended general-purpose baseline.</td>
+        </tr>
+        <tr>
+          <td><strong>NIST IR 8547</strong><sup>[3]</sup></td>
+          <td>2030 Deprecation · 2035 Disallowance</td>
+          <td>Sets the federal roadmap to phase out classical signatures. Hybrid sealing lets enterprises adopt PQC immediately without breaking current tools.</td>
+        </tr>
+        <tr>
+          <td><strong>NSA CNSA 2.0</strong><sup>[7]</sup></td>
+          <td>January 1, 2027 (New NSS Acquisitions)</td>
+          <td>Requires post-quantum algorithms for new U.S. National Security System acquisitions starting 2027 (CNSA 2.0 specifies ML-DSA-87 for national security software signing, while commercial enterprises typically standardize on ML-DSA-65).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Fail-Closed Enforcement &amp; Offline Audit Replay</h2>
+    <p>Evidence integrity is enforced automatically rather than left to best-effort logging:</p>
+    <ul>
+      <li><strong>Fail-Closed Release Policy:</strong> If a required signing key is missing or post-quantum signing fails under strict policy, AgentV blocks release promotion instead of issuing unsigned artifacts.</li>
+      <li><strong>Offline Verification:</strong> Internal audit teams and external regulators can verify exported evidence packages completely offline, without network access to AgentV servers.</li>
+    </ul>
+
+    <section class="refs" aria-label="References and Primary Sources">
+      <h2>References &amp; Primary Sources</h2>
+      <ol>
+        <li>NIST, <em>FIPS 204: Module-Lattice-Based Digital Signature Standard</em> (Aug. 13, 2024): <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov/pubs/fips/204/final</a></li>
+        <li>NIST, <em>FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions</em>: <a href="https://csrc.nist.gov/pubs/fips/202/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov/pubs/fips/202/final</a></li>
+        <li>NIST, <em>NIST IR 8547: Transition to Post-Quantum Cryptography Standards</em>: <a href="https://csrc.nist.gov/pubs/ir/8547/ipd" target="_blank" rel="noopener noreferrer">csrc.nist.gov/pubs/ir/8547/ipd</a></li>
+        <li>U.S. Dept. of Health and Human Services (eCFR), <em>HIPAA Administrative Requirements — 45 CFR § 164.530(j)</em>: <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.530" target="_blank" rel="noopener noreferrer">ecfr.gov/current/title-45/.../section-164.530</a></li>
+        <li>U.S. SEC, <em>Electronic Recordkeeping Requirements (Rule 17a-4 Amendments, Release No. 34-96034)</em>: <a href="https://www.sec.gov/rules/final/2022/34-96034.pdf" target="_blank" rel="noopener noreferrer">sec.gov/rules/final/2022/34-96034.pdf</a>; FINRA, <em>Rule 4511</em>: <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511" target="_blank" rel="noopener noreferrer">finra.org/.../finra-rules/4511</a></li>
+        <li>European Union Official Journal, <em>Regulation (EU) 2024/1689 (EU AI Act), Article 18</em>: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">eur-lex.europa.eu/eli/reg/2024/1689/oj</a></li>
+        <li>National Security Agency (NSA), <em>Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)</em>: <a href="https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/" target="_blank" rel="noopener noreferrer">nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    AgentV, Inc. · Enterprise Trust &amp; Post-Quantum Evidence · <a href="/trust-security">Visit Enterprise Trust Center</a>
+  </footer>
+</body>
+</html>
