@@ -1,93 +1,423 @@
-import { motion } from 'framer-motion';
-import { Calendar, Shield, Zap, Info } from 'lucide-react';
-import Cal, { getCalApi } from "@calcom/embed-react";
-import { useEffect } from "react";
+import React, { useState, useCallback, useEffect } from 'react';
+import Cal, { getCalApi } from '@calcom/embed-react';
+import { submitDemoRequest } from '../lib/submissions';
 
-export default function BookDemo() {
+interface DemoRequestParams {
+  readonly ctaLocation: 'hero_primary' | 'navbar' | 'mobile_dock' | 'footer' | 'sticky_banner' | 'dedicated_page';
+  readonly personaTier: string;
+  readonly targetIndustry?: string;
+}
+
+const BookDemoAnalytics = {
+  trackSubmission: (params: DemoRequestParams): void => {
+    if (typeof window !== 'undefined') {
+      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+      if (typeof win.gtag === 'function') {
+        win.gtag('event', 'enterprise_demo_requested', params);
+      }
+      window.dispatchEvent(
+        new CustomEvent('agentv:telemetry', {
+          detail: { eventName: 'enterprise_demo_requested', payload: params },
+        })
+      );
+    }
+  },
+};
+
+const PERSONA_OPTIONS = [
+  { id: 'executive_c_suite', label: 'CIO / CTO / CAIO' },
+  { id: 'ciso', label: 'CISO / Security Architecture' },
+  { id: 'risk_compliance', label: 'CRO / Compliance / Legal' },
+  { id: 'vp_platform_eng', label: 'Head of AI / Platform Engineering' },
+  { id: 'devsecops_qa', label: 'DevSecOps / QA / Release Engineering' },
+  { id: 'internal_audit', label: 'Internal Audit / Model Risk' },
+] as const;
+
+const INDUSTRY_OPTIONS = [
+  'Healthcare: Providers & Payers (Prior Auth, Claims, PHI)',
+  'Insurance (Claims, Underwriting, Delegated Authority)',
+  'Banking & Financial Services (KYC/AML, Payments, Lending)',
+  'Telecom (Provisioning, Billing, Network Ops)',
+  'Critical Infrastructure & Utilities (NERC CIP-010-4)',
+  'Enterprise SaaS / Other Regulated Sector',
+] as const;
+
+export const BookDemo: React.FC = () => {
   useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ "namespace": "30min" });
-      cal("ui", {
-        "theme": "dark",
-        "hideEventTypeDetails": false,
-        "layout": "month_view",
-      });
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+      document.title = 'AgentV | Request Enterprise Demo & Workflow Review';
+    }
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const cal = await getCalApi({ namespace: '30min' });
+        cal('ui', {
+          theme: 'light',
+          hideEventTypeDetails: false,
+          layout: 'month_view',
+        });
+      } catch {
+        // Cal embed initialization is best-effort
+      }
     })();
   }, []);
 
-  return (
-    <div className="pt-32 pb-20 min-h-screen bg-bg-dark">
-      <div className="container">
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-[10px] font-bold uppercase tracking-wider mb-6">
-                <Calendar className="w-3 h-3" /> Technical Briefing
-              </div>
-              <h1 className="text-5xl font-bold tracking-tighter mb-6 leading-tight">
-                Experience the <span className="premium-gradient-text">Future</span> of AI Verification.
-              </h1>
-              <p className="text-lg text-text-secondary leading-relaxed mb-8">
-                Join our core engineering team for a technical deep-dive into the AgentV OS. We'll cover plugin architecture, trajectory signing, and automated compliance rubrics.
-              </p>
+  const [activeTab, setActiveTab] = useState<'cal' | 'form'>('cal');
+  const [fullName, setFullName] = useState<string>('');
+  const [workEmail, setWorkEmail] = useState<string>('');
+  const [companyName, setCompanyName] = useState<string>('');
+  const [employeeCount, setEmployeeCount] = useState<string>('500-2,500');
+  const [selectedPersona, setSelectedPersona] = useState<string>('vp_platform_eng');
+  const [selectedIndustry, setSelectedIndustry] = useState<string>(INDUSTRY_OPTIONS[0]);
+  const [projectScope, setProjectScope] = useState<string>('');
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-              <div className="space-y-6 mb-10">
-                {[
-                  { icon: Zap, title: "Custom Adapters", desc: "See how to attach AgentV to your specific model stack." },
-                  { icon: Shield, title: "Enterprise Guardrails", desc: "Overview of WORM logs and PII redaction pods." },
-                  { icon: Info, title: "Roadmap Alignment", desc: "Discuss custom feature requests for your enterprise use case." }
-                ].map((item, i) => (
-                  <div key={i} className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/5">
-                    <div className="w-10 h-10 rounded-xl bg-accent-blue/20 flex items-center justify-center shrink-0">
-                      <item.icon className="w-5 h-5 text-accent-blue" />
-                    </div>
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 4000);
+  }, []);
+
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
+      setErrorMessage(null);
+
+      if (!fullName.trim() || !workEmail || !workEmail.includes('@') || !companyName.trim()) {
+        setErrorMessage('Please provide your full name, a valid work email, and company name.');
+        return;
+      }
+
+      setIsSubmitting(true);
+      const focusSummary = [
+        `Role: ${selectedPersona}`,
+        `Industry: ${selectedIndustry}`,
+        `Size: ${employeeCount}`,
+        projectScope.trim() ? `Scope: ${projectScope.trim()}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
+
+      const result = await submitDemoRequest({
+        name: fullName,
+        email: workEmail,
+        company: companyName,
+        focus: focusSummary,
+      });
+
+      setIsSubmitting(false);
+
+      if (result.success) {
+        BookDemoAnalytics.trackSubmission({
+          ctaLocation: 'dedicated_page',
+          personaTier: selectedPersona,
+          targetIndustry: selectedIndustry,
+        });
+        setIsSubmitted(true);
+        showToast('Enterprise workflow review request submitted.');
+      } else {
+        setErrorMessage(result.error || 'Unable to submit request. Please try again or schedule via Cal.com.');
+      }
+    },
+    [fullName, workEmail, companyName, employeeCount, selectedPersona, selectedIndustry, projectScope, showToast]
+  );
+
+  return (
+    <div className="bg-surface-muted text-ink-primary font-sans min-h-screen relative">
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-20 right-4 z-50 bg-surface-navy text-white text-xs font-mono px-4 py-3 rounded-xl shadow-xl"
+        >
+          {toastMessage}
+        </div>
+      )}
+
+      {/* 1. Deep Navy Hero */}
+      <section className="bg-surface-navy text-white py-16 lg:py-20 border-b border-border-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-flex items-center px-3 py-1 rounded-md border border-border-navy-strong bg-surface-navy-raised text-brand-emerald-bright font-mono text-xs font-semibold uppercase tracking-wider mb-4">
+            Enterprise Architecture Review
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-4 max-w-3xl mx-auto">
+            Request an enterprise verification demo tailored to your workflow
+          </h1>
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            Book a 30-minute technical session directly via Cal.com or submit your workflow brief for an architecture review.
+          </p>
+        </div>
+      </section>
+
+      {/* 2. Scheduler & Workflow Intake */}
+      <section className="py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Left Column: Workflow-Focused Agenda */}
+            <div className="lg:col-span-5">
+              <div className="bg-white border border-border-light rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+                <span className="font-mono text-xs font-semibold text-brand-emerald uppercase tracking-wider block">
+                  Workflow-Focused Demo
+                </span>
+
+                <h2 className="text-2xl font-bold text-ink-primary">
+                  What we cover in your session
+                </h2>
+
+                <div className="space-y-4 text-sm text-ink-secondary">
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-md bg-surface-navy text-white flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5">
+                      01
+                    </span>
                     <div>
-                      <h4 className="font-bold text-white mb-1">{item.title}</h4>
-                      <p className="text-xs text-text-muted">{item.desc}</p>
+                      <strong className="text-ink-primary block">Workflow &amp; state-change mapping</strong>
+                      Identify high-consequence tool calls and downstream systems where agent self-reports diverge from actual state.
                     </div>
                   </div>
-                ))}
-              </div>
 
-              <div className="p-6 rounded-2xl bg-accent-green/5 border border-accent-green/10">
-                <p className="text-sm text-accent-green leading-relaxed italic">
-                  "AgentV OS is the first system that actually gives us cryptographic proof of agent reliability."
-                  <span className="block not-italic font-bold mt-2">- Lead AI Engineer, Fortune 500</span>
-                </p>
-              </div>
-            </motion.div>
-          </div>
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-md bg-surface-navy text-white flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5">
+                      02
+                    </span>
+                    <div>
+                      <strong className="text-ink-primary block">Risk-adaptive stress testing</strong>
+                      Configure operational, adversarial, and regulatory stress tests against isolated enterprise sandboxes or staging environments.
+                    </div>
+                  </div>
 
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="glass-card overflow-hidden min-h-[700px] border-accent-blue/30"
-            >
-              <Cal
-                namespace="30min"
-                calLink="najeed/30min"
-                style={{ width: "100%", height: "100%", minHeight: "700px" }}
-                config={{
-                  "layout": "month_view",
-                  "theme": "dark",
-                  "colors": {
-                    "background": "#020617",
-                    "text": "#F8FAFC",
-                    "primary": "#3B82F6",
-                    "border": "#1E293B",
-                  }
-                }}
-              />
-            </motion.div>
+                  <div className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-md bg-surface-navy text-white flex items-center justify-center font-mono text-xs font-bold shrink-0 mt-0.5">
+                      03
+                    </span>
+                    <div>
+                      <strong className="text-ink-primary block">CI/CD release gate &amp; quantum-resistant evidence</strong>
+                      Define version-bound release criteria and inspect tamper-proof, post-quantum signed evidence bundles.
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-5 border-t border-border-light space-y-2 text-xs font-mono text-ink-muted">
+                  <div>✓ Direct verification engineering consultation</div>
+                  <div>✓ Mutual NDA available prior to workflow review</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Cal.com Scheduler + Airtable Workflow Intake */}
+            <div className="lg:col-span-7">
+              <div className="bg-white border border-border-light rounded-2xl p-5 sm:p-8 shadow-sm">
+                {/* Mode Switcher */}
+                <div className="flex items-center gap-2 p-1 rounded-xl bg-surface-muted border border-border-light mb-6">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('cal')}
+                    className={`flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                      activeTab === 'cal'
+                        ? 'bg-surface-navy text-white shadow-sm'
+                        : 'text-ink-secondary hover:text-ink-primary'
+                    }`}
+                  >
+                    Book 30-min call (Cal.com)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('form')}
+                    className={`flex-1 py-2.5 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                      activeTab === 'form'
+                        ? 'bg-surface-navy text-white shadow-sm'
+                        : 'text-ink-secondary hover:text-ink-primary'
+                    }`}
+                  >
+                    Submit workflow brief
+                  </button>
+                </div>
+
+                {activeTab === 'cal' ? (
+                  <div className="min-h-[620px] rounded-xl overflow-hidden border border-border-light">
+                    <Cal
+                      namespace="30min"
+                      calLink="najeed/30min"
+                      style={{ width: '100%', height: '100%', minHeight: '620px' }}
+                      config={{
+                        layout: 'month_view',
+                        theme: 'light',
+                      }}
+                    />
+                  </div>
+                ) : isSubmitted ? (
+                  <div className="py-12 text-center space-y-5">
+                    <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-brand-emerald flex items-center justify-center mx-auto text-2xl font-bold">
+                      ✓
+                    </div>
+                    <h3 className="text-2xl font-bold text-ink-primary">
+                      Request received
+                    </h3>
+                    <p className="text-sm text-ink-secondary max-w-md mx-auto leading-relaxed">
+                      Thank you, <strong className="text-ink-primary">{fullName}</strong>. Our solutions engineering team has logged your request and will follow up at <strong className="text-ink-primary">{workEmail}</strong>.
+                    </p>
+                    <a
+                      href="/"
+                      className="inline-block px-6 py-3 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-surface-navy-overlay transition-colors"
+                    >
+                      Return to homepage
+                    </a>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="pb-4 border-b border-border-light">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-emerald">
+                        Enterprise Intake
+                      </span>
+                      <h3 className="text-xl font-bold text-ink-primary mt-1">
+                        Submit your workflow verification brief
+                      </h3>
+                    </div>
+
+                    {errorMessage && (
+                      <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+                        {errorMessage}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-medium text-ink-secondary">
+                          Full name <span className="text-brand-emerald">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={fullName}
+                          onChange={(e) => setFullName(e.target.value)}
+                          data-clarity-mask="true"
+                          placeholder="Jane Vance"
+                          className="w-full bg-surface-muted border border-border-light focus:border-brand-emerald text-ink-primary placeholder-ink-muted text-sm rounded-lg px-3.5 py-2.5 focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-medium text-ink-secondary">
+                          Work email <span className="text-brand-emerald">*</span>
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={workEmail}
+                          onChange={(e) => setWorkEmail(e.target.value)}
+                          data-clarity-mask="true"
+                          placeholder="j.vance@enterprise.com"
+                          className="w-full bg-surface-muted border border-border-light focus:border-brand-emerald text-ink-primary placeholder-ink-muted text-sm rounded-lg px-3.5 py-2.5 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-medium text-ink-secondary">
+                          Company <span className="text-brand-emerald">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={companyName}
+                          onChange={(e) => setCompanyName(e.target.value)}
+                          data-clarity-mask="true"
+                          placeholder="Enterprise Corp"
+                          className="w-full bg-surface-muted border border-border-light focus:border-brand-emerald text-ink-primary placeholder-ink-muted text-sm rounded-lg px-3.5 py-2.5 focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-medium text-ink-secondary">
+                          Organization size
+                        </label>
+                        <select
+                          value={employeeCount}
+                          onChange={(e) => setEmployeeCount(e.target.value)}
+                          className="w-full bg-surface-muted border border-border-light focus:border-brand-emerald text-ink-primary text-sm rounded-lg px-3.5 py-2.5 focus:outline-none"
+                        >
+                          <option value="100-500">100 - 500 employees</option>
+                          <option value="500-2,500">500 - 2,500 employees</option>
+                          <option value="2,500-10,000">2,500 - 10,000 employees</option>
+                          <option value="10,000+">10,000+ employees</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="block text-xs font-medium text-ink-secondary">
+                        Your role
+                      </label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {PERSONA_OPTIONS.map((p) => (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => setSelectedPersona(p.id)}
+                            className={`p-3 rounded-lg text-left text-xs font-medium border transition-colors ${
+                              selectedPersona === p.id
+                                ? 'bg-surface-navy text-white border-surface-navy'
+                                : 'bg-surface-muted text-ink-secondary border-border-light hover:text-ink-primary'
+                            }`}
+                          >
+                            {p.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-medium text-ink-secondary">
+                        Primary industry vertical
+                      </label>
+                      <select
+                        value={selectedIndustry}
+                        onChange={(e) => setSelectedIndustry(e.target.value)}
+                        className="w-full bg-surface-muted border border-border-light focus:border-brand-emerald text-ink-primary text-sm rounded-lg px-3.5 py-2.5 focus:outline-none"
+                      >
+                        {INDUSTRY_OPTIONS.map((ind) => (
+                          <option key={ind} value={ind}>
+                            {ind}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-medium text-ink-secondary">
+                        Target agent workflow &amp; release criteria (optional)
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={projectScope}
+                        onChange={(e) => setProjectScope(e.target.value)}
+                        data-clarity-mask="true"
+                        placeholder="Describe your agent framework, downstream systems of record, and release gating goals..."
+                        className="w-full bg-surface-muted border border-border-light focus:border-brand-emerald text-ink-primary placeholder-ink-muted text-sm rounded-lg px-3.5 py-2.5 focus:outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full py-3.5 rounded-lg bg-surface-navy hover:bg-surface-navy-overlay text-white font-semibold text-sm transition-colors disabled:opacity-50"
+                    >
+                      {isSubmitting ? 'Submitting...' : 'Request enterprise demo'}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
-}
+};
+
+export default BookDemo;

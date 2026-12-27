@@ -1,47 +1,27 @@
-import { motion } from 'framer-motion';
+import React, { useEffect } from 'react';
 
-const Privacy = () => {
+export const Privacy: React.FC = () => {
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+      document.title = 'AgentV | Privacy Policy';
+    }
+  }, []);
+
   return (
-    <div className="pt-40 pb-32 min-h-screen bg-bg-dark selection:bg-accent-blue/30">
-      <div className="container max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="version-badge mb-8">Compliance Documentation</div>
-          <h1 className="text-5xl md:text-7xl font-black mb-12 tracking-tighter premium-gradient-text">Privacy Policy</h1>
-          
-          <div className="prose prose-invert max-w-none space-y-12 text-text-secondary leading-relaxed font-medium">
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-6 uppercase tracking-tight italic">1. Data Collection & Forensic DNA</h2>
-              <p>
-                AgentV is designed with industrial privacy at its core. When utilizing our evaluation harness, local forensic data (Environmental and Behavioral DNA) remains within your infrastructure. We only collect anonymized telemetry if explicitly enabled for benchmark calibration.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-6 uppercase tracking-tight italic">2. Identity-Based PBAC</h2>
-              <p>
-                Access to evaluation vaults and cryptographic proofs is governed by our Identity-Based Permission-Based Access Control (PBAC). We do not share your model weights or proprietary scenario logic with third parties.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-6 uppercase tracking-tight italic">3. Industrial Compliance</h2>
-              <p>
-                Our platform is aligned with GDPR, HIPAA, and NIST AI-100-1 standards. We utilize multi-pattern PII scanners to ensure that sensitive information is neutralized before forensic archival.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-6 uppercase tracking-tight italic">4. Retention Policy</h2>
-              <p>
-                Audit logs and verification certificates are retained for 7 years to support long-term regulatory compliance, unless a deletion request is initiated via our Enterprise Control Plane.
-              </p>
-            </section>
-          </div>
-        </motion.div>
+    <div className="bg-white text-ink-primary font-sans py-16 lg:py-24">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <span className="font-mono text-xs font-semibold text-brand-emerald uppercase tracking-wider">
+          Legal &amp; Privacy
+        </span>
+        <h1 className="text-3xl sm:text-4xl font-bold text-ink-primary">Privacy Policy</h1>
+        <p className="text-sm text-ink-muted font-mono">Last updated: December 27, 2026</p>
+        <p className="text-base text-ink-secondary leading-relaxed">
+          AgentV, Inc. respects enterprise data sovereignty and individual privacy. We collect only the contact details voluntarily submitted through demo and briefing request forms, along with strictly necessary session cookies and consent-gated telemetry.
+        </p>
+        <p className="text-base text-ink-secondary leading-relaxed">
+          We never sell personal data or use customer verification traces to train third-party foundation models. For privacy inquiries or cookie preference updates, use the Cookie Preferences control in the site footer.
+        </p>
       </div>
     </div>
   );

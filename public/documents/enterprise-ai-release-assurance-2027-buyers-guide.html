@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise AI Release Assurance: 2027 Buyer's Guide | AgentV</title>
+  <style>
+    :root { --navy: #0b162c; --slate: #334155; --muted: #64748b; --emerald: #059669; --emerald-soft: #ecfdf5; --border: #e2e8f0; --bg-muted: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--navy); background: #fff; margin: 0; line-height: 1.65; }
+    .header { background: var(--navy); color: #fff; padding: 48px 24px; border-bottom: 4px solid var(--emerald); }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .badge { display: inline-block; font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #34d399; border: 1px solid rgba(148,163,184,0.35); padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
+    h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 17px; color: #cbd5e1; margin: 0 0 18px; max-width: 780px; }
+    .meta { font-family: ui-monospace, monospace; font-size: 12px; color: #94a3b8; }
+    main { padding: 40px 24px 64px; }
+    h2 { font-size: 22px; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 17px; margin: 22px 0 8px; color: var(--navy); }
+    p { color: var(--slate); margin: 0 0 14px; }
+    ul, ol { color: var(--slate); padding-left: 20px; margin: 0 0 16px; }
+    li { margin-bottom: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 24px 0 32px; }
+    .kpi-card { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .kpi-value { font-family: ui-monospace, monospace; font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .kpi-label { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0 26px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 14px; border: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-muted); font-weight: 600; color: var(--navy); }
+    .callout { background: var(--bg-muted); border-left: 4px solid var(--emerald); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+    .callout strong { color: var(--navy); }
+    .rfp-box { background: var(--emerald-soft); border: 1px solid #a7f3d0; border-radius: 10px; padding: 20px 24px; margin: 24px 0; }
+    .rfp-box h3 { margin-top: 0; color: var(--navy); }
+    .refs { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-top: 36px; }
+    .refs h2 { margin-top: 0; border-bottom-color: var(--border); font-size: 18px; }
+    .refs ol { font-size: 13px; margin-bottom: 0; }
+    .refs a { color: #047857; text-decoration: none; word-break: break-word; }
+    .refs a:hover { text-decoration: underline; }
+    .footer { border-top: 1px solid var(--border); padding: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+    .footer a { color: var(--emerald); text-decoration: none; }
+    @media print { .header { padding: 28px 24px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="badge">2027 Buyer's Guide · Enterprise AI Release Assurance</div>
+      <h1>Enterprise AI Release Assurance: 2027 Buyer's Guide</h1>
+      <p class="subtitle">How CIO, CISO, CRO, and Platform Engineering leaders distinguish prompt testing, runtime monitoring, and independent business-state verification before shipping AI agents to production.</p>
+      <div class="meta">Published: December 2026 · Last Updated: December 28, 2026 · Grounded in Independent Industry Research</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="callout">
+      <strong>Core Thesis:</strong> AgentV verifies what an AI agent <em>actually accomplished</em> in your business systems—not merely what the model claimed it accomplished.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">&gt;40%</div>
+        <div class="kpi-label">of agentic AI projects projected to be canceled by end of 2027 due to cost, unclear value, or inadequate risk controls (<strong>Gartner, June 2025</strong>)<sup>[1]</sup></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">63%</div>
+        <div class="kpi-label">of breached organizations lacked AI governance policies or were still developing them (<strong>IBM <em>Cost of a Data Breach 2025</em></strong>)<sup>[2]</sup></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">97%</div>
+        <div class="kpi-label">of organizations suffering an AI-related security incident lacked proper AI access controls (<strong>IBM 2025</strong>)<sup>[2]</sup></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">+$670K</div>
+        <div class="kpi-label">higher average breach cost at organizations with high levels of unsanctioned shadow AI (<strong>IBM 2025</strong>)<sup>[2]</sup></div>
+      </div>
+    </div>
+
+    <h2>1. Why Prompt Testing and Monitoring Are Not Release Assurance</h2>
+    <p>Most enterprise AI initiatives stall between pilot and production not because teams lack prompt benchmarks, but because security, risk, and audit leaders lack proof that autonomous workflows behave safely against real business records before release.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Buying Dimension</th>
+          <th>Prompt Evaluation Tools</th>
+          <th>AI Monitoring &amp; Observability</th>
+          <th>Independent Release Assurance (AgentV)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Question Answered</strong></td>
+          <td>Did the model text look good on a static test set?</td>
+          <td>What latency, token usage, and logs happened after launch?</td>
+          <td>Did the agent complete the right business outcome safely in downstream systems?</td>
+        </tr>
+        <tr>
+          <td><strong>Source of Truth</strong></td>
+          <td>Model text outputs and LLM-as-a-judge scores.</td>
+          <td>Runtime telemetry and tool status reported by the agent.</td>
+          <td>Independent before-and-after verification of actual database, EHR, or financial system state.</td>
+        </tr>
+        <tr>
+          <td><strong>Pre-Deployment Stress Testing</strong></td>
+          <td>Limited to basic prompt wording changes.</td>
+          <td>Cannot safely inject failures or adversarial attacks in live production.</td>
+          <td>Runs controlled pre-release stress campaigns across 70+ fault, security, and compliance scenarios.</td>
+        </tr>
+        <tr>
+          <td><strong>Silent Failure Detection</strong></td>
+          <td>Cannot detect whether downstream systems actually updated.</td>
+          <td>Logs success if an API returned OK, even when business state diverged.</td>
+          <td>Cross-checks agent claims against real system state and blocks releases when outcomes diverge.</td>
+        </tr>
+        <tr>
+          <td><strong>Release Control</strong></td>
+          <td>Advisory developer score.</td>
+          <td>Alerts after production data has already been changed.</td>
+          <td>Automated CI/CD release gate tied to the exact agent version and signed audit evidence.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. The 5-Stage Release Assurance Lifecycle</h2>
+    <p>Instead of relying on a single prompt score, AgentV enforces release assurance across five auditable stages:</p>
+    <ol>
+      <li><strong>Define Business &amp; Policy Outcomes:</strong> Specify what downstream system changes are required—and which human approvals or safety boundaries must never be bypassed.</li>
+      <li><strong>Stress-Test Before Production:</strong> Subject the agent to controlled timeouts, API failures, schema drift, prompt injection, and approval edge cases prior to deployment.</li>
+      <li><strong>Verify Real Downstream State:</strong> Independently inspect the target system before and after execution so false-success claims are caught automatically.</li>
+      <li><strong>Seal Tamper-Proof Evidence:</strong> Package outcomes into an audit-ready record signed with both classical (Ed25519) and NIST-standardized post-quantum (ML-DSA-65) cryptography<sup>[5]</sup>.</li>
+      <li><strong>Gate Release &amp; Audit Offline:</strong> Automatically block non-compliant versions in CI/CD while giving risk and audit teams evidence they can verify offline anytime.</li>
+    </ol>
+
+    <h2>3. Non-Negotiable Safety &amp; Security Floor</h2>
+    <p>Overall average scores can hide critical failures. Aligned to NIST AI 100-1 trustworthiness principles<sup>[3]</sup> and NIST AI 600-1 generative risk controls<sup>[4]</sup>, AgentV enforces a hard Safety and Security floor: if an agent fails either Safety or Security thresholds, the release is automatically blocked—even if fluency, speed, or helpfulness scores are high.</p>
+
+    <div class="rfp-box">
+      <h3>6-Question Enterprise Buyer RFP Checklist</h3>
+      <ol style="margin-bottom: 0;">
+        <li>Can the platform verify downstream business records independently of what the AI agent reports?</li>
+        <li>Can it run controlled failure and security stress tests <em>before</em> production rather than only monitoring live traffic?</li>
+        <li>Does a Safety or Security failure automatically block release regardless of high overall scores?</li>
+        <li>Are release approvals bound to the exact agent version, model, prompt, and tool permissions?</li>
+        <li>Are audit records sealed with quantum-resistant signatures (NIST FIPS 204 ML-DSA-65) and verifiable offline?</li>
+        <li>Do sensitive prompts, patient data, and financial payloads stay strictly inside your VPC or air-gapped environment?</li>
+      </ol>
+    </div>
+
+    <h2>4. Open-Source Runtime vs. Enterprise Control Plane</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Buying Criterion</th>
+          <th>AgentV Runtime (Open Source · Apache 2.0)</th>
+          <th>AgentV Control Plane (Enterprise)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary Users</strong></td>
+          <td>Developers &amp; AI engineers</td>
+          <td>Enterprise AI, Security, Risk, Compliance &amp; Audit teams</td>
+        </tr>
+        <tr>
+          <td><strong>Core Capabilities</strong></td>
+          <td>Test scenario authoring, agent evaluation, downstream state checks, simulation, and local developer console</td>
+          <td>Version governance, large-scale stress campaigns, automated CI/CD release gates, regulatory compliance packs, and immutable audit vault</td>
+        </tr>
+        <tr>
+          <td><strong>Identity &amp; Deployment</strong></td>
+          <td>Local workstation or CI runner</td>
+          <td>Enterprise SSO &amp; role-based access, multi-tenant isolation, private VPC, and air-gapped deployment support</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="refs" aria-label="References and Primary Sources">
+      <h2>References &amp; Primary Sources</h2>
+      <ol>
+        <li>Gartner Press Release, <em>Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027</em> (June 25, 2025): <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener noreferrer">gartner.com/.../2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects...</a></li>
+        <li>IBM &amp; Ponemon Institute, <em>Cost of a Data Breach Report 2025: The AI Oversight Gap</em> (July 2025): <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer">ibm.com/reports/data-breach</a></li>
+        <li>NIST, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0, NIST AI 100-1)</em> (Jan. 2023): <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener noreferrer">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf</a></li>
+        <li>NIST, <em>Generative Artificial Intelligence Profile (NIST AI 600-1)</em> (July 2024): <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener noreferrer">nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></li>
+        <li>NIST, <em>FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)</em> (Aug. 13, 2024): <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">csrc.nist.gov/pubs/fips/204/final</a></li>
+        <li>European Union Official Journal, <em>Regulation (EU) 2024/1689 (EU Artificial Intelligence Act)</em>: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">eur-lex.europa.eu/eli/reg/2024/1689/oj</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    AgentV, Inc. · Enterprise AI Verification &amp; Release Assurance · <a href="/book-demo">Request Enterprise Demo</a>
+  </footer>
+</body>
+</html>
