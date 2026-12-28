@@ -1,23 +1,9 @@
 import React, { useState, useCallback } from 'react';
-
-interface VerificationLoopParams {
-  readonly stageId: string;
-  readonly stageName: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const VerificationLoopAnalytics = {
-  trackInteraction: (params: VerificationLoopParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'verification_loop_inspected', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'verification_loop_inspected', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: { readonly stageId: string; readonly stageName: string }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

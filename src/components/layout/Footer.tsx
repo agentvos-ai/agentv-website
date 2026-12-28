@@ -78,6 +78,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
 
 export const Footer: React.FC = () => {
   const [emailInput, setEmailInput] = useState<string>('');
+  const [honeypot, setHoneypot] = useState<string>('');
   const [subscriptionState, setSubscriptionState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [subscriptionError, setSubscriptionError] = useState<string | null>(null);
 
@@ -106,6 +107,7 @@ export const Footer: React.FC = () => {
     const result = await subscribeToNewsletter({
       email: emailInput,
       source: 'Website Footer',
+      _hp: honeypot,
     });
 
     if (result.success) {
@@ -163,7 +165,17 @@ export const Footer: React.FC = () => {
                 </a>
               </div>
 
-              <form onSubmit={handleNewsletterSubmit} className="mt-1">
+              <form onSubmit={handleNewsletterSubmit} className="mt-1 relative">
+                <input
+                  type="text"
+                  name="_hp"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="sr-only"
+                />
                 <div className="flex rounded-lg border border-border-navy bg-surface-navy-raised p-1 focus-within:border-brand-emerald-bright">
                   <input
                     type="email"

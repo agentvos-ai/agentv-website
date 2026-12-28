@@ -20,13 +20,7 @@ import {
   isValidThemeVariant,
   getActiveVariantsForPhase,
 } from '../content/experiments';
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-    dataLayer?: unknown[];
-  }
-}
+import { isAnalyticsAllowed } from '../analytics/consent';
 
 /** First-party cookie name strictly synchronized with telemetry dispatchers */
 export const AGENTV_EXP_COOKIE: string = EXPERIMENT_CONFIG.storageCookieKey;
@@ -116,19 +110,24 @@ export function resolveThemeOverrideFromUrl(): ThemeVariant | null {
  * Marked as non-interaction to avoid skewing enterprise bounce rate metrics.
  */
 function emitAssignmentTelemetry(variant: ThemeVariant): void {
-  if (typeof window === 'undefined') {
+  if (typeof window === 'undefined' || !isAnalyticsAllowed()) {
     return;
   }
 
   try {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'experiment_assignment', {
-        experiment_id: AGENTV_EXP_ID,
-        variant_id: variant,
-        phase: EXPERIMENT_CONFIG.activePhase,
-        non_interaction: true,
-      });
-    }
+    window.dispatchEvent(
+      new CustomEvent('agentv:telemetry', {
+        detail: {
+          eventName: 'experiment_assignment',
+          payload: {
+            experiment_id: AGENTV_EXP_ID,
+            variant_id: variant,
+            phase: EXPERIMENT_CONFIG.activePhase,
+            non_interaction: true,
+          },
+        },
+      })
+    );
   } catch (error) {
     console.warn('[AgentV Experiment Engine] Failed to emit assignment telemetry:', error);
   }
@@ -136,40 +135,38 @@ function emitAssignmentTelemetry(variant: ThemeVariant): void {
 
 /**
  * Core assignment resolution algorithm:
- * 1. Inspects explicit QA URL override (?theme=theme_b). If valid, sets cookie and returns it.
- * 2. Reads existing assigned variant from the synchronized first-party cookie.
- * 3. If no assignment exists, performs disciplined pseudo-random allocation from the
- *    eligible variants for the active testing phase (Phase 1: 50% Theme A / 50% Theme B).
- * 4. Persists the assignment for 30 days and dispatches non-interaction telemetry.
+ * 1. Inspects explicit QA URL override (?theme=theme_b).
+ * 2. If optional analytics consent is not granted, returns default 'theme_a' without setting cookies.
+ * 3. Reads existing assigned variant from the synchronized first-party cookie.
+ * 4. If no assignment exists, allocates and persists for 30 days.
  */
 export function getAssignedVariant(): ThemeVariant {
-  // SSR fallback
   if (typeof window === 'undefined') {
     return 'theme_a';
   }
 
-  // Priority 1: Direct QA / Audit URL override
   const urlOverride = resolveThemeOverrideFromUrl();
   if (urlOverride) {
-    setCookie(AGENTV_EXP_COOKIE, urlOverride, COOKIE_LIFETIME_DAYS);
+    if (isAnalyticsAllowed()) {
+      setCookie(AGENTV_EXP_COOKIE, urlOverride, COOKIE_LIFETIME_DAYS);
+    }
     return urlOverride;
   }
 
-  // Priority 2: Persistent first-party cookie
+  if (!isAnalyticsAllowed()) {
+    return 'theme_a';
+  }
+
   const storedVariant = getCookie(AGENTV_EXP_COOKIE);
   if (storedVariant && isValidThemeVariant(storedVariant)) {
     return storedVariant;
   }
 
-  // Priority 3: Phase-governed allocation
   const eligibleVariants = getActiveVariantsForPhase(EXPERIMENT_CONFIG.activePhase);
   const randomIndex = Math.floor(Math.random() * eligibleVariants.length);
   const newlyAssigned = eligibleVariants[randomIndex] ?? 'theme_a';
 
-  // Persist for future returns
   setCookie(AGENTV_EXP_COOKIE, newlyAssigned, COOKIE_LIFETIME_DAYS);
-
-  // Dispatch assignment telemetry
   emitAssignmentTelemetry(newlyAssigned);
 
   return newlyAssigned;

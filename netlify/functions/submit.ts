@@ -1,37 +1,248 @@
 import Airtable from 'airtable';
+import { z } from 'zod';
 
-interface NetlifyEvent {
-  httpMethod: string;
-  body: string | null;
-  headers: Record<string, string | undefined>;
+export interface NetlifyEvent {
+  readonly httpMethod: string;
+  readonly body: string | null;
+  readonly headers: Record<string, string | undefined>;
 }
 
-interface NetlifyResponse {
-  statusCode: number;
-  headers?: Record<string, string>;
-  body: string;
+export interface NetlifyResponse {
+  readonly statusCode: number;
+  readonly headers: Record<string, string>;
+  readonly body: string;
+}
+
+const MAX_BODY_BYTES = 16_384;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
+
+const ALLOWED_ORIGINS = new Set<string>([
+  'https://agentvos.ai',
+  'https://www.agentvos.ai',
+  'http://localhost:5173',
+  'http://localhost:8888',
+  'http://127.0.0.1:4173',
+]);
+
+const ipRequestTimestamps = new Map<string, number[]>();
+const recentSubmissions = new Map<string, number>();
+
+export function _resetSecurityStoresForTest(): void {
+  ipRequestTimestamps.clear();
+  recentSubmissions.clear();
+}
+
+const safeText = (maxLen: number) =>
+  z.string().trim().min(1).max(maxLen);
+
+const optionalText = (maxLen: number) =>
+  z.string().trim().max(maxLen).optional().default('');
+
+const emailField = z.string().trim().email().max(254);
+
+const NewsletterSchema = z.object({
+  email: emailField,
+  source: optionalText(120),
+  _hp: z.string().max(0).optional(),
+});
+
+const LeadCaptureSchema = z.object({
+  name: safeText(120),
+  email: emailField,
+  company: optionalText(160),
+  role: optionalText(120),
+  assetTitle: safeText(220),
+  assetType: safeText(80),
+  _hp: z.string().max(0).optional(),
+});
+
+const ContactSchema = z.object({
+  firstName: safeText(100),
+  lastName: optionalText(100),
+  email: emailField,
+  subject: optionalText(200),
+  message: safeText(2000),
+  phone: optionalText(40),
+  company: optionalText(160),
+  title: optionalText(120),
+  industry: optionalText(120),
+  _hp: z.string().max(0).optional(),
+});
+
+const DemoRequestSchema = z.object({
+  name: safeText(120),
+  email: emailField,
+  company: optionalText(160),
+  focus: optionalText(500),
+  _hp: z.string().max(0).optional(),
+});
+
+const EnvelopeSchema = z.object({
+  action: z.enum(['newsletter', 'lead_capture', 'contact', 'demo_request']),
+  data: z.record(z.string(), z.unknown()),
+  turnstileToken: z.string().trim().max(2048).optional(),
+});
+
+function getHeader(headers: Record<string, string | undefined>, name: string): string | undefined {
+  const lower = name.toLowerCase();
+  for (const [k, v] of Object.entries(headers)) {
+    if (k.toLowerCase() === lower) {
+      return v;
+    }
+  }
+  return undefined;
+}
+
+function buildSecurityHeaders(origin?: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Cache-Control': 'no-store',
+    'Content-Security-Policy': "default-src 'none'",
+    Vary: 'Origin',
+  };
+
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+    headers['Access-Control-Allow-Headers'] = 'Content-Type';
+    headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+  }
+
+  return headers;
+}
+
+function jsonResponse(
+  statusCode: number,
+  payload: Record<string, unknown>,
+  origin?: string,
+  extraHeaders?: Record<string, string>
+): NetlifyResponse {
+  return {
+    statusCode,
+    headers: {
+      ...buildSecurityHeaders(origin),
+      ...(extraHeaders ?? {}),
+    },
+    body: JSON.stringify(payload),
+  };
+}
+
+function getClientIp(headers: Record<string, string | undefined>): string {
+  const nfIp = getHeader(headers, 'x-nf-client-connection-ip');
+  if (nfIp) return nfIp.trim();
+  const forwarded = getHeader(headers, 'x-forwarded-for');
+  if (forwarded) return forwarded.split(',')[0].trim();
+  return 'unknown';
+}
+
+function isRateLimited(ip: string, now: number): boolean {
+  const existing = ipRequestTimestamps.get(ip) ?? [];
+  const recent = existing.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    ipRequestTimestamps.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  ipRequestTimestamps.set(ip, recent);
+  return false;
+}
+
+function isDuplicateSubmission(key: string, now: number): boolean {
+  const lastSeen = recentSubmissions.get(key);
+  if (lastSeen !== undefined && now - lastSeen < DUPLICATE_WINDOW_MS) {
+    return true;
+  }
+  recentSubmissions.set(key, now);
+  return false;
+}
+
+async function verifyTurnstileIfConfigured(token: string | undefined, ip: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    return true;
+  }
+  if (!token) {
+    return false;
+  }
+  try {
+    const resp = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: token, remoteip: ip }),
+    });
+    const body = (await resp.json()) as { success?: boolean };
+    return Boolean(body.success);
+  } catch {
+    return false;
+  }
 }
 
 export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => {
-  // CORS / Method validation
+  const origin = getHeader(event.headers ?? {}, 'origin');
+
   if (event.httpMethod === 'OPTIONS') {
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return jsonResponse(403, { success: false, error: 'Origin not allowed.' });
+    }
     return {
       statusCode: 204,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Headers': 'Content-Type',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS'
-      },
-      body: ''
+      headers: buildSecurityHeaders(origin),
+      body: '',
     };
   }
 
   if (event.httpMethod !== 'POST') {
-    return {
-      statusCode: 405,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ error: 'Method Not Allowed' })
-    };
+    return jsonResponse(405, { success: false, error: 'Method Not Allowed.' }, origin, {
+      Allow: 'POST, OPTIONS',
+    });
+  }
+
+  const contentType = getHeader(event.headers ?? {}, 'content-type') ?? '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return jsonResponse(415, { success: false, error: 'Unsupported Media Type. Expected application/json.' }, origin);
+  }
+
+  const rawBody = event.body ?? '';
+  if (Buffer.byteLength(rawBody, 'utf8') > MAX_BODY_BYTES) {
+    return jsonResponse(413, { success: false, error: 'Request payload exceeds maximum allowed size.' }, origin);
+  }
+
+  let parsedRaw: unknown;
+  try {
+    parsedRaw = JSON.parse(rawBody);
+  } catch {
+    return jsonResponse(400, { success: false, error: 'Invalid JSON request body.' }, origin);
+  }
+
+  if (parsedRaw === null || typeof parsedRaw !== 'object' || Array.isArray(parsedRaw)) {
+    return jsonResponse(400, { success: false, error: 'Request body must be a JSON object.' }, origin);
+  }
+
+  const envelopeResult = EnvelopeSchema.safeParse(parsedRaw);
+  if (!envelopeResult.success) {
+    return jsonResponse(400, { success: false, error: 'Invalid submission action or payload structure.' }, origin);
+  }
+
+  const now = Date.now();
+  const clientIp = getClientIp(event.headers ?? {});
+  if (isRateLimited(clientIp, now)) {
+    return jsonResponse(
+      429,
+      { success: false, error: 'Too many requests. Please wait before submitting again.' },
+      origin,
+      { 'Retry-After': '600' }
+    );
+  }
+
+  const { action, data, turnstileToken } = envelopeResult.data;
+
+  const turnstileValid = await verifyTurnstileIfConfigured(turnstileToken, clientIp);
+  if (!turnstileValid) {
+    return jsonResponse(400, { success: false, error: 'Bot verification failed.' }, origin);
   }
 
   const apiKey = process.env.AIRTABLE_API_KEY;
@@ -40,150 +251,128 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
   const leadsTable = process.env.AIRTABLE_LEADS_TABLE || 'Insight Leads';
   const contactTable = process.env.AIRTABLE_CONTACT_TABLE || 'Contacts';
 
-  if (!apiKey || !baseId) {
-    console.error('Airtable credentials missing in server environment.');
-    return {
-      statusCode: 500,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ error: 'Server integration not configured.' })
-    };
-  }
-
-  const base = new Airtable({ apiKey }).base(baseId);
-
   try {
-    const payload = JSON.parse(event.body || '{}');
-    const { action, data } = payload;
-
-    if (!action || !data) {
-      return {
-        statusCode: 400,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ error: 'Invalid request payload.' })
-      };
-    }
-
     switch (action) {
       case 'newsletter': {
-        if (!data.email || typeof data.email !== 'string') {
-          return {
-            statusCode: 400,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: 'Valid email is required.' })
-          };
+        const parsed = NewsletterSchema.safeParse(data);
+        if (!parsed.success) {
+          return jsonResponse(400, { success: false, error: 'Valid email address is required.' }, origin);
         }
-
+        const dedupeKey = `newsletter:${parsed.data.email.toLowerCase()}`;
+        if (isDuplicateSubmission(dedupeKey, now)) {
+          return jsonResponse(200, { success: true, duplicateSuppressed: true }, origin);
+        }
+        if (!apiKey || !baseId) {
+          return jsonResponse(503, { success: false, error: 'Submission service temporarily unavailable.' }, origin);
+        }
+        const base = new Airtable({ apiKey }).base(baseId);
         await base(subscribersTable).create([
           {
             fields: {
-              Email: data.email.trim(),
-              Source: data.source || 'Website Footer',
+              Email: parsed.data.email,
+              Source: parsed.data.source || 'Website Footer',
               DateJoined: new Date().toISOString(),
-              Status: 'Active'
-            }
-          }
+              Status: 'Active',
+            },
+          },
         ]);
         break;
       }
 
       case 'lead_capture': {
-        if (!data.name || !data.email) {
-          return {
-            statusCode: 400,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: 'Name and email are required.' })
-          };
+        const parsed = LeadCaptureSchema.safeParse(data);
+        if (!parsed.success) {
+          return jsonResponse(400, { success: false, error: 'Valid name, email, and asset metadata are required.' }, origin);
         }
-
+        const dedupeKey = `lead:${parsed.data.email.toLowerCase()}:${parsed.data.assetTitle}`;
+        if (isDuplicateSubmission(dedupeKey, now)) {
+          return jsonResponse(200, { success: true, duplicateSuppressed: true }, origin);
+        }
+        if (!apiKey || !baseId) {
+          return jsonResponse(503, { success: false, error: 'Submission service temporarily unavailable.' }, origin);
+        }
+        const base = new Airtable({ apiKey }).base(baseId);
         await base(leadsTable).create([
           {
             fields: {
-              Name: data.name.trim(),
-              Email: data.email.trim(),
-              Organization: data.company || '',
-              Role: data.role || '',
-              Asset: data.assetTitle || '',
-              Type: data.assetType || '',
-              Date: new Date().toISOString()
-            }
-          }
+              Name: parsed.data.name,
+              Email: parsed.data.email,
+              Organization: parsed.data.company,
+              Role: parsed.data.role,
+              Asset: parsed.data.assetTitle,
+              Type: parsed.data.assetType,
+              Date: new Date().toISOString(),
+            },
+          },
         ]);
         break;
       }
 
       case 'contact': {
-        if (!data.firstName || !data.email || !data.message) {
-          return {
-            statusCode: 400,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: 'First name, email, and message are required.' })
-          };
+        const parsed = ContactSchema.safeParse(data);
+        if (!parsed.success) {
+          return jsonResponse(400, { success: false, error: 'First name, valid email, and message are required.' }, origin);
         }
-
+        const dedupeKey = `contact:${parsed.data.email.toLowerCase()}:${parsed.data.subject}`;
+        if (isDuplicateSubmission(dedupeKey, now)) {
+          return jsonResponse(200, { success: true, duplicateSuppressed: true }, origin);
+        }
+        if (!apiKey || !baseId) {
+          return jsonResponse(503, { success: false, error: 'Submission service temporarily unavailable.' }, origin);
+        }
+        const base = new Airtable({ apiKey }).base(baseId);
         const fields: Record<string, string> = {
-          FirstName: data.firstName.trim(),
-          LastName: (data.lastName || '').trim(),
-          Email: data.email.trim(),
-          Subject: data.subject || 'Website Contact Form',
-          Message: data.message.trim(),
+          FirstName: parsed.data.firstName,
+          LastName: parsed.data.lastName,
+          Email: parsed.data.email,
+          Subject: parsed.data.subject || 'Website Contact Form',
+          Message: parsed.data.message,
           Date: new Date().toISOString(),
-          Status: 'New'
+          Status: 'New',
         };
-
-        if (data.phone) fields.Phone = data.phone.trim();
-        if (data.company) fields.Company = data.company.trim();
-        if (data.title) fields.Title = data.title.trim();
-        if (data.industry) fields.Industry = data.industry;
+        if (parsed.data.phone) fields.Phone = parsed.data.phone;
+        if (parsed.data.company) fields.Company = parsed.data.company;
+        if (parsed.data.title) fields.Title = parsed.data.title;
+        if (parsed.data.industry) fields.Industry = parsed.data.industry;
 
         await base(contactTable).create([{ fields }]);
         break;
       }
 
       case 'demo_request': {
-        if (!data.name || !data.email) {
-          return {
-            statusCode: 400,
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ error: 'Name and email are required.' })
-          };
+        const parsed = DemoRequestSchema.safeParse(data);
+        if (!parsed.success) {
+          return jsonResponse(400, { success: false, error: 'Valid name and work email are required.' }, origin);
         }
-
+        const dedupeKey = `demo:${parsed.data.email.toLowerCase()}`;
+        if (isDuplicateSubmission(dedupeKey, now)) {
+          return jsonResponse(200, { success: true, duplicateSuppressed: true }, origin);
+        }
+        if (!apiKey || !baseId) {
+          return jsonResponse(503, { success: false, error: 'Submission service temporarily unavailable.' }, origin);
+        }
+        const base = new Airtable({ apiKey }).base(baseId);
         await base(leadsTable).create([
           {
             fields: {
-              Name: data.name.trim(),
-              Email: data.email.trim(),
-              Organization: data.company || '',
+              Name: parsed.data.name,
+              Email: parsed.data.email,
+              Organization: parsed.data.company,
               Role: 'Demo Request',
-              Asset: `Private Demo: ${data.focus || 'General'}`,
+              Asset: `Private Demo: ${parsed.data.focus || 'General'}`,
               Type: 'Demo',
-              Date: new Date().toISOString()
-            }
-          }
+              Date: new Date().toISOString(),
+            },
+          },
         ]);
         break;
       }
-
-      default: {
-        return {
-          statusCode: 400,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ error: `Unsupported action: ${action}` })
-        };
-      }
     }
 
-    return {
-      statusCode: 200,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ success: true })
-    };
-  } catch (error: any) {
-    console.error('Airtable serverless function error:', error);
-    return {
-      statusCode: 500,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ success: false, error: error.message || 'Internal submission error.' })
-    };
+    return jsonResponse(200, { success: true }, origin);
+  } catch {
+    // Do not log PII or expose raw upstream exceptions to the client
+    console.error(`[submit] Upstream submission failure for action=${action}`);
+    return jsonResponse(502, { success: false, error: 'Unable to complete submission at this time.' }, origin);
   }
 };

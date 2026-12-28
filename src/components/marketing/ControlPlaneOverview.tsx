@@ -1,23 +1,9 @@
 import React, { useState, useCallback } from 'react';
-
-interface ControlPlaneAnalyticsParams {
-  readonly capabilityId: string;
-  readonly capabilityName: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const ControlPlaneAnalytics = {
-  trackInteraction: (params: ControlPlaneAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'control_plane_feature_inspected', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'control_plane_feature_inspected', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: { readonly capabilityId: string; readonly capabilityName: string }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

@@ -2,26 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { CAPABILITY_PILLARS } from '../components/marketing/ControlPlaneOverview';
 import { ConnectorGrid } from '../components/enterprise/ConnectorGrid';
 import { VerificationCertificate } from '../components/enterprise/VerificationCertificate';
-
-interface PlatformAnalyticsParams {
-  readonly action: string;
-  readonly category?: string;
-  readonly label?: string;
-}
+import { Analytics } from '../analytics/events';
 
 const PlatformAnalytics = {
-  trackInteraction: (params: PlatformAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'platform_page_interaction', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'platform_page_interaction', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: { readonly action: string; readonly category?: string; readonly label?: string }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

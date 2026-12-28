@@ -1,25 +1,14 @@
 import React, { useState } from 'react';
 import { RISK_MONITOR_ENTRIES } from '../../content/risk_monitor';
-
-interface RiskMonitorAnalyticsParams {
-  readonly action: 'filter_sector' | 'inspect_entry';
-  readonly entryId?: string;
-  readonly sectorFilter?: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const RiskMonitorAnalytics = {
-  trackInteraction: (params: RiskMonitorAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'risk_monitor_feed_interaction', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'risk_monitor_feed_interaction', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: {
+    readonly action: 'filter_sector' | 'inspect_entry';
+    readonly entryId?: string;
+    readonly sectorFilter?: string;
+  }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

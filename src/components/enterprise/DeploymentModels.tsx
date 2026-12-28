@@ -1,24 +1,9 @@
 import React, { useState, useCallback } from 'react';
-
-interface DeploymentAnalyticsParams {
-  readonly action: 'inspect_deployment_model';
-  readonly modelId: string;
-  readonly modelTitle: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const DeploymentAnalytics = {
-  trackInteraction: (params: DeploymentAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'deployment_model_interaction', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'deployment_model_interaction', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: { readonly action: 'inspect_deployment_model'; readonly modelId: string; readonly modelTitle: string }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

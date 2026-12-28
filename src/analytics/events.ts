@@ -12,7 +12,7 @@
  */
 
 import { AGENTV_EXP_COOKIE, AGENTV_EXP_ID, getAssignedVariant } from '../app/experiments';
-import { isAnalyticsAllowed, subscribeToConsent } from './consent';
+import { isAnalyticsAllowed } from './consent';
 
 declare global {
   interface Window {
@@ -98,18 +98,6 @@ export interface ConnectorDirectoryParams {
   readonly connectorTier?: 'Available Now' | 'Enterprise';
 }
 
-interface QueuedTelemetryEvent {
-  readonly eventName: EnterpriseEventType;
-  readonly parameters: Record<string, unknown>;
-  readonly queuedAt: number;
-}
-
-const eventQueue: QueuedTelemetryEvent[] = [];
-const MAX_QUEUE_SIZE = 50;
-
-/**
- * Evaluates current browser viewport width against standard responsive breakpoints.
- */
 function resolveViewportTier(): 'mobile' | 'tablet' | 'desktop' {
   if (typeof window === 'undefined') {
     return 'desktop';
@@ -126,23 +114,8 @@ function resolveViewportTier(): 'mobile' | 'tablet' | 'desktop' {
 }
 
 /**
- * Automatically flushes queued telemetry items once the user grants analytics consent.
- */
-subscribeToConsent((preferences) => {
-  if (preferences.analytics && eventQueue.length > 0) {
-    const drainItems = eventQueue.splice(0, eventQueue.length);
-    drainItems.forEach((item) => {
-      // Discard stale events older than 10 minutes
-      if (Date.now() - item.queuedAt < 600000) {
-        dispatchTelemetry(item.eventName, item.parameters);
-      }
-    });
-  }
-});
-
-/**
  * Dispatches an enriched telemetry beacon to Google Analytics 4 and Microsoft Clarity.
- * Verifies that analytics consent has been granted before firing network beacons.
+ * Strictly discards events when analytics consent has not been granted.
  */
 export function dispatchTelemetry(
   eventName: EnterpriseEventType,
@@ -153,15 +126,8 @@ export function dispatchTelemetry(
     return;
   }
 
-  // Enforce first-party privacy consent
+  // Strictly discard pre-consent or denied telemetry events
   if (!isAnalyticsAllowed()) {
-    if (eventQueue.length < MAX_QUEUE_SIZE) {
-      eventQueue.push({
-        eventName,
-        parameters,
-        queuedAt: Date.now(),
-      });
-    }
     return;
   }
 

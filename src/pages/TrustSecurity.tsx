@@ -1,23 +1,9 @@
 import React, { useState, useCallback, useEffect } from 'react';
-
-interface TrustSecurityAnalyticsParams {
-  readonly action: string;
-  readonly tabId?: string;
-}
+import { Analytics } from '../analytics/events';
 
 const TrustSecurityAnalytics = {
-  trackInteraction: (params: TrustSecurityAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'trust_security_page_interaction', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'trust_security_page_interaction', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: { readonly action: string; readonly tabId?: string }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

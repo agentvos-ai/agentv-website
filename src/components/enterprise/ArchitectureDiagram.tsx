@@ -1,24 +1,9 @@
 import React, { useState, useCallback } from 'react';
-
-interface ArchitectureAnalyticsParams {
-  readonly action: 'inspect_node';
-  readonly nodeId: string;
-  readonly nodeTitle: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const ArchitectureAnalytics = {
-  trackInteraction: (params: ArchitectureAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'architecture_diagram_interaction', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'architecture_diagram_interaction', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: { readonly action: 'inspect_node'; readonly nodeId: string; readonly nodeTitle: string }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

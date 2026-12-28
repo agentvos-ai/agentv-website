@@ -1,45 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-
-interface DemoRequestParams {
-  readonly ctaLocation: 'hero_primary' | 'navbar' | 'mobile_dock' | 'footer' | 'sticky_banner' | 'dedicated_page';
-  readonly personaTier: 'executive_c_suite' | 'vp_platform_eng' | 'risk_compliance' | 'developer_evaluator' | 'general_enterprise';
-}
-
-interface CollateralDownloadParams {
-  readonly assetId: string;
-  readonly assetType: 'pdf_brief' | 'architecture_guide' | 'compliance_matrix' | 'forensic_sample';
-  readonly assetTitle: string;
-  readonly downloadLocation: string;
-}
-
-const Analytics = {
-  trackDemoRequest: (params: DemoRequestParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'enterprise_demo_requested', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'enterprise_demo_requested', payload: params },
-        })
-      );
-    }
-  },
-  trackCollateralDownload: (params: CollateralDownloadParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'collateral_downloaded', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'collateral_downloaded', payload: params },
-        })
-      );
-    }
-  },
-};
+import { Analytics } from '../../analytics/events';
 
 export interface MobileConversionDockProps {
   readonly scrollThreshold?: number;

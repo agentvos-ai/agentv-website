@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test:security": "node --test scripts/security-test.mjs",
     "validate:manifest": "node validate-manifest.cjs"
   },
   "dependencies": {

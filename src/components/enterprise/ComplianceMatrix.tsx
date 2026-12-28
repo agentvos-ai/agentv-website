@@ -1,24 +1,13 @@
 import React, { useState, useMemo, useCallback } from 'react';
-
-interface ComplianceAnalyticsParams {
-  readonly action: 'filter_framework' | 'inspect_framework' | 'toggle_evidence_view';
-  readonly frameworkId?: string;
-  readonly categoryFilter?: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const ComplianceAnalytics = {
-  trackInteraction: (params: ComplianceAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'compliance_matrix_interaction', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'compliance_matrix_interaction', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: {
+    readonly action: 'filter_framework' | 'inspect_framework' | 'toggle_evidence_view';
+    readonly frameworkId?: string;
+    readonly categoryFilter?: string;
+  }): void => {
+    Analytics.trackCustom('navigation_interaction', params);
   },
 };
 

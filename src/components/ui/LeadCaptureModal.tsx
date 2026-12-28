@@ -26,6 +26,7 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -61,6 +62,7 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
       role,
       assetTitle,
       assetType,
+      _hp: honeypot,
     });
 
     if (result.success) {
@@ -131,7 +133,17 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4 relative">
+            <input
+              type="text"
+              name="_hp"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="sr-only"
+            />
             <div className="pr-8">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-emerald block mb-1">
                 {assetType}

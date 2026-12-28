@@ -6,6 +6,7 @@ export interface SubmissionResult {
 export interface NewsletterPayload {
   readonly email: string;
   readonly source?: string;
+  readonly _hp?: string;
 }
 
 export interface LeadCapturePayload {
@@ -15,6 +16,7 @@ export interface LeadCapturePayload {
   readonly role?: string;
   readonly assetTitle: string;
   readonly assetType: string;
+  readonly _hp?: string;
 }
 
 export interface DemoRequestPayload {
@@ -22,6 +24,7 @@ export interface DemoRequestPayload {
   readonly email: string;
   readonly company?: string;
   readonly focus?: string;
+  readonly _hp?: string;
 }
 
 async function postToSubmitFunction(action: string, data: unknown): Promise<SubmissionResult> {
@@ -62,6 +65,7 @@ export function subscribeToNewsletter(payload: NewsletterPayload): Promise<Submi
   return postToSubmitFunction('newsletter', {
     email,
     source: payload.source || 'Website Footer',
+    _hp: payload._hp ?? '',
   });
 }
 
@@ -78,6 +82,7 @@ export function captureLead(payload: LeadCapturePayload): Promise<SubmissionResu
     role: payload.role?.trim() || '',
     assetTitle: payload.assetTitle,
     assetType: payload.assetType,
+    _hp: payload._hp ?? '',
   });
 }
 
@@ -92,5 +97,6 @@ export function submitDemoRequest(payload: DemoRequestPayload): Promise<Submissi
     email,
     company: payload.company?.trim() || '',
     focus: payload.focus?.trim() || 'General',
+    _hp: payload._hp ?? '',
   });
 }

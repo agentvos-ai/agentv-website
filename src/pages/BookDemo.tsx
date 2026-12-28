@@ -1,28 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import Cal, { getCalApi } from '@calcom/embed-react';
 import { submitDemoRequest } from '../lib/submissions';
-
-interface DemoRequestParams {
-  readonly ctaLocation: 'hero_primary' | 'navbar' | 'mobile_dock' | 'footer' | 'sticky_banner' | 'dedicated_page';
-  readonly personaTier: string;
-  readonly targetIndustry?: string;
-}
-
-const BookDemoAnalytics = {
-  trackSubmission: (params: DemoRequestParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'enterprise_demo_requested', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'enterprise_demo_requested', payload: params },
-        })
-      );
-    }
-  },
-};
+import { Analytics } from '../analytics/events';
 
 const PERSONA_OPTIONS = [
   { id: 'executive_c_suite', label: 'CIO / CTO / CAIO' },
@@ -73,6 +52,7 @@ export const BookDemo: React.FC = () => {
   const [selectedPersona, setSelectedPersona] = useState<string>('vp_platform_eng');
   const [selectedIndustry, setSelectedIndustry] = useState<string>(INDUSTRY_OPTIONS[0]);
   const [projectScope, setProjectScope] = useState<string>('');
+  const [honeypot, setHoneypot] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -108,15 +88,16 @@ export const BookDemo: React.FC = () => {
         email: workEmail,
         company: companyName,
         focus: focusSummary,
+        _hp: honeypot,
       });
 
       setIsSubmitting(false);
 
       if (result.success) {
-        BookDemoAnalytics.trackSubmission({
+        Analytics.trackDemoRequest({
           ctaLocation: 'dedicated_page',
-          personaTier: selectedPersona,
-          targetIndustry: selectedIndustry,
+          personaTier: 'general_enterprise',
+          workflowScope: selectedIndustry,
         });
         setIsSubmitted(true);
         showToast('Enterprise workflow review request submitted.');
@@ -124,7 +105,7 @@ export const BookDemo: React.FC = () => {
         setErrorMessage(result.error || 'Unable to submit request. Please try again or schedule via Cal.com.');
       }
     },
-    [fullName, workEmail, companyName, employeeCount, selectedPersona, selectedIndustry, projectScope, showToast]
+    [fullName, workEmail, companyName, employeeCount, selectedPersona, selectedIndustry, projectScope, honeypot, showToast]
   );
 
   return (
@@ -238,16 +219,29 @@ export const BookDemo: React.FC = () => {
                 </div>
 
                 {activeTab === 'cal' ? (
-                  <div className="min-h-[620px] rounded-xl overflow-hidden border border-border-light">
-                    <Cal
-                      namespace="30min"
-                      calLink="najeed/30min"
-                      style={{ width: '100%', height: '100%', minHeight: '620px' }}
-                      config={{
-                        layout: 'month_view',
-                        theme: 'light',
-                      }}
-                    />
+                  <div className="space-y-3">
+                    <div className="min-h-[620px] rounded-xl overflow-hidden border border-border-light">
+                      <Cal
+                        namespace="30min"
+                        calLink="najeed/30min"
+                        style={{ width: '100%', height: '100%', minHeight: '620px' }}
+                        config={{
+                          layout: 'month_view',
+                          theme: 'light',
+                        }}
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted pt-1">
+                      <span>Calendar blocked by a corporate firewall or extension?</span>
+                      <a
+                        href="https://cal.com/najeed/30min"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand-emerald hover:underline"
+                      >
+                        Open Cal.com scheduler in new tab ↗
+                      </a>
+                    </div>
                   </div>
                 ) : isSubmitted ? (
                   <div className="py-12 text-center space-y-5">
@@ -268,7 +262,17 @@ export const BookDemo: React.FC = () => {
                     </a>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-5 relative">
+                    <input
+                      type="text"
+                      name="_hp"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="sr-only"
+                    />
                     <div className="pb-4 border-b border-border-light">
                       <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-emerald">
                         Enterprise Intake

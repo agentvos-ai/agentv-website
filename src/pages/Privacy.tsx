@@ -15,13 +15,43 @@ export const Privacy: React.FC = () => {
           Legal &amp; Privacy
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-ink-primary">Privacy Policy</h1>
-        <p className="text-sm text-ink-muted font-mono">Last updated: December 27, 2026</p>
-        <p className="text-base text-ink-secondary leading-relaxed">
-          AgentV, Inc. respects enterprise data sovereignty and individual privacy. We collect only the contact details voluntarily submitted through demo and briefing request forms, along with strictly necessary session cookies and consent-gated telemetry.
-        </p>
-        <p className="text-base text-ink-secondary leading-relaxed">
-          We never sell personal data or use customer verification traces to train third-party foundation models. For privacy inquiries or cookie preference updates, use the Cookie Preferences control in the site footer.
-        </p>
+        <p className="text-sm text-ink-muted font-mono">Last updated: December 28, 2026</p>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-ink-primary">1. Data We Collect &amp; Purposes</h2>
+          <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            AgentV, Inc. collects only the contact details you voluntarily submit through demo, briefing, and newsletter forms (name, work email, organization, role, and workflow notes) to respond to enterprise inquiries and deliver requested briefings.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-ink-primary">2. Consent-Gated Telemetry &amp; Cookies</h2>
+          <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            Strictly necessary state is used for site security and consent preferences. Optional analytics (Google Analytics 4 and Microsoft Clarity, when configured) and experiment cookies are disabled by default and load only after you grant explicit consent. You may withdraw or update consent at any time via <strong>Cookie Preferences</strong> in the footer.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-ink-primary">3. Infrastructure &amp; Sub-Processors</h2>
+          <ul className="list-disc pl-5 text-sm sm:text-base text-ink-secondary space-y-1">
+            <li><strong>Netlify:</strong> Static hosting, edge security headers, and serverless form submission routing.</li>
+            <li><strong>Airtable:</strong> Enterprise inquiry, newsletter, and briefing lead storage via server-side API.</li>
+            <li><strong>Cal.com:</strong> Optional self-service demo scheduling when you book a 30-minute call.</li>
+          </ul>
+          <p className="text-sm text-ink-secondary leading-relaxed pt-1">
+            We never sell personal data or use your submissions to train third-party foundation models.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-lg font-bold text-ink-primary">4. Retention &amp; Contact</h2>
+          <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            Inquiry and newsletter records are retained only as long as necessary for business communication or until you request deletion. To request access, correction, or deletion of your data, contact{' '}
+            <a href="mailto:agentvos@agentvos.ai?subject=Privacy%20Inquiry" className="text-brand-emerald font-semibold hover:underline">
+              agentvos@agentvos.ai
+            </a>.
+          </p>
+        </section>
       </div>
     </div>
   );

@@ -88,6 +88,17 @@ function writeCookie(name: string, value: string, days = CONSENT_COOKIE_LIFETIME
 }
 
 /**
+ * Expires a first-party cookie when optional tracking consent is withdrawn.
+ */
+function expireCookie(name: string): void {
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax; Secure`;
+}
+
+/**
  * Retrieves the currently stored consent preferences.
  * Returns null if the user has not yet made an explicit choice.
  */
@@ -196,6 +207,12 @@ export function loadAnalyticsVendors(preferences: ConsentPreferences): void {
     window.gtag = function (...args: unknown[]) {
       window.dataLayer?.push(args);
     };
+    window.gtag('consent', 'default', {
+      analytics_storage: preferences.analytics ? 'granted' : 'denied',
+      ad_storage: preferences.marketing ? 'granted' : 'denied',
+      ad_user_data: preferences.marketing ? 'granted' : 'denied',
+      ad_personalization: preferences.marketing ? 'granted' : 'denied',
+    });
     window.gtag('js', new Date());
     window.gtag('config', gaId);
   }
@@ -229,10 +246,14 @@ export function setConsentPreferences(preferences: Partial<ConsentPreferences>):
 
   writeCookie(AGENTV_CONSENT_COOKIE, JSON.stringify(updated));
 
-  // Update third-party vendor consent states and load conditionally
+  if (!updated.analytics) {
+    expireCookie('agentv_exp_v2');
+  }
+
+  // Load vendors first when opted in, then synchronize consent signals
+  loadAnalyticsVendors(updated);
   applyGtagConsent(updated);
   enforceClarityPrivacy(updated);
-  loadAnalyticsVendors(updated);
 
   // Notify active listeners
   consentListeners.forEach((listener) => {
@@ -304,9 +325,9 @@ export function initializePrivacyControls(): void {
   const stored = getStoredConsent();
 
   if (stored) {
+    loadAnalyticsVendors(stored);
     applyGtagConsent(stored);
     enforceClarityPrivacy(stored);
-    loadAnalyticsVendors(stored);
   } else {
     // Default to denied state until explicit consent interaction
     applyGtagConsent(DEFAULT_CONSENT_PREFERENCES);

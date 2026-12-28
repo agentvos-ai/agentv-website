@@ -1,23 +1,13 @@
 import React from 'react';
-
-interface BottleneckAnalyticsParams {
-  readonly sectionId: string;
-  readonly metricId: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const BottleneckAnalytics = {
-  trackInteraction: (params: BottleneckAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'economic_bottleneck_viewed', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'economic_bottleneck_viewed', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: { readonly sectionId: string; readonly metricId: string }): void => {
+    Analytics.trackCustom('navigation_interaction', {
+      navItem: params.metricId,
+      destinationUrl: '#economic-bottleneck',
+      navigationSurface: 'desktop_header',
+    });
   },
 };
 

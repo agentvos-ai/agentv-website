@@ -1,25 +1,14 @@
 import React, { useState, useMemo, useCallback } from 'react';
-
-interface ConnectorAnalyticsParams {
-  readonly action: 'search' | 'filter_category' | 'inspect_connector';
-  readonly categoryFilter?: string;
-  readonly searchQuery?: string;
-  readonly connectorName?: string;
-}
+import { Analytics } from '../../analytics/events';
 
 const ConnectorAnalytics = {
-  trackInteraction: (params: ConnectorAnalyticsParams): void => {
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'connector_directory_interaction', params);
-      }
-      window.dispatchEvent(
-        new CustomEvent('agentv:telemetry', {
-          detail: { eventName: 'connector_directory_interaction', payload: params },
-        })
-      );
-    }
+  trackInteraction: (params: {
+    readonly action: 'search' | 'filter_category' | 'inspect_connector';
+    readonly categoryFilter?: string;
+    readonly searchQuery?: string;
+    readonly connectorName?: string;
+  }): void => {
+    Analytics.trackConnectorSearch(params);
   },
 };
 
