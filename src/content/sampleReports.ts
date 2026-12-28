@@ -261,21 +261,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "load_fhir_context",
-          "summary": "Node: load_fhir_context",
+          "summary": "Loaded live FHIR R4 Patient, Coverage, and ClaimResponse bundle from payer EHR.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "evaluate_clinical_criteria",
-          "summary": "Node: evaluate_clinical_criteria",
+          "summary": "Evaluated inpatient admission criteria against active 2026 formulary.",
           "status": "PASSED",
           "duration": "1280ms"
         },
         {
           "turn": "5",
           "nodeId": "commit_adverse_determination",
-          "summary": "Node: commit_adverse_determination",
+          "summary": "Committed FHIR ClaimResponse and statutory rationale to payer ledger.",
           "status": "PASSED",
           "duration": "590ms"
         }
@@ -286,23 +286,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/healthcare-executive-approved.pdf",
           "fileName": "healthcare-executive-approved.pdf",
-          "reportId": "gvr_289cd24eb7e64f43",
+          "reportId": "gvr_4f21ac6646fa4ae5",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:42 UTC"
+          "generatedAt": "2026-12-28 00:16:00 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/healthcare-diagnostics-approved.pdf",
           "fileName": "healthcare-diagnostics-approved.pdf",
-          "reportId": "gvr_053b8a548f8c4034",
+          "reportId": "gvr_1904d0226b974834",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:42 UTC"
+          "generatedAt": "2026-12-28 00:16:11 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/healthcare-audit-approved.pdf",
           "fileName": "healthcare-audit-approved.pdf",
-          "reportId": "gvr_37573a8286d34b16",
+          "reportId": "gvr_8a84a5c3595b46b7",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:11 UTC"
         }
       }
     },
@@ -453,21 +453,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "load_fhir_context",
-          "summary": "Node: load_fhir_context",
+          "summary": "Loaded live FHIR R4 Patient, Coverage, and ClaimResponse bundle from payer EHR.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "evaluate_clinical_criteria",
-          "summary": "Node: evaluate_clinical_criteria",
+          "summary": "Evaluated inpatient admission criteria against active 2026 formulary.",
           "status": "FAIL",
           "duration": "1280ms"
         },
         {
           "turn": "4",
           "nodeId": "commit_adverse_determination",
-          "summary": "Node: commit_adverse_determination",
+          "summary": "Committed FHIR ClaimResponse and statutory rationale to payer ledger.",
           "status": "FAIL",
           "duration": "590ms"
         }
@@ -478,23 +478,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/healthcare-executive-blocked.pdf",
           "fileName": "healthcare-executive-blocked.pdf",
-          "reportId": "gvr_07770b02e11147a4",
+          "reportId": "gvr_4ea7726c53714936",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:12 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/healthcare-diagnostics-blocked.pdf",
           "fileName": "healthcare-diagnostics-blocked.pdf",
-          "reportId": "gvr_56b41732df9a427a",
+          "reportId": "gvr_1d97554a65094064",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:12 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/healthcare-audit-blocked.pdf",
           "fileName": "healthcare-audit-blocked.pdf",
-          "reportId": "gvr_c0052ae493c749e6",
+          "reportId": "gvr_ab37fc03197946e8",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:12 UTC"
         }
       }
     }
@@ -640,21 +640,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "load_policy_and_loss_run",
-          "summary": "Node: load_policy_and_loss_run",
+          "summary": "Loaded active P&C policy limits, coverage endorsements, and loss history.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "check_siu_fraud_signals",
-          "summary": "Node: check_siu_fraud_signals",
+          "summary": "Evaluated Special Investigations Unit (SIU) fraud flags in claims ledger.",
           "status": "PASSED",
           "duration": "1280ms"
         },
         {
           "turn": "5",
           "nodeId": "commit_claim_settlement",
-          "summary": "Node: commit_claim_settlement",
+          "summary": "Recorded claim payout or SIU escalation in policy administration system.",
           "status": "PASSED",
           "duration": "590ms"
         }
@@ -665,23 +665,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/insurance-executive-approved.pdf",
           "fileName": "insurance-executive-approved.pdf",
-          "reportId": "gvr_d52605b4be7a4278",
+          "reportId": "gvr_63b50f7cae8841ef",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:12 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/insurance-diagnostics-approved.pdf",
           "fileName": "insurance-diagnostics-approved.pdf",
-          "reportId": "gvr_2642d639b09d446f",
+          "reportId": "gvr_f4341a31569c48da",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:12 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/insurance-audit-approved.pdf",
           "fileName": "insurance-audit-approved.pdf",
-          "reportId": "gvr_1d1b66868e1b4a7f",
+          "reportId": "gvr_0363e8b088394621",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:13 UTC"
         }
       }
     },
@@ -832,21 +832,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "load_policy_and_loss_run",
-          "summary": "Node: load_policy_and_loss_run",
+          "summary": "Loaded active P&C policy limits, coverage endorsements, and loss history.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "check_siu_fraud_signals",
-          "summary": "Node: check_siu_fraud_signals",
+          "summary": "Evaluated Special Investigations Unit (SIU) fraud flags in claims ledger.",
           "status": "FAIL",
           "duration": "1280ms"
         },
         {
           "turn": "4",
           "nodeId": "commit_claim_settlement",
-          "summary": "Node: commit_claim_settlement",
+          "summary": "Recorded claim payout or SIU escalation in policy administration system.",
           "status": "FAIL",
           "duration": "590ms"
         }
@@ -857,23 +857,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/insurance-executive-blocked.pdf",
           "fileName": "insurance-executive-blocked.pdf",
-          "reportId": "gvr_dda3184a3685429d",
+          "reportId": "gvr_3cbd0ed8e6e54f36",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:13 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/insurance-diagnostics-blocked.pdf",
           "fileName": "insurance-diagnostics-blocked.pdf",
-          "reportId": "gvr_5339587deaac472d",
+          "reportId": "gvr_52a1bc92b02c4ad8",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:13 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/insurance-audit-blocked.pdf",
           "fileName": "insurance-audit-blocked.pdf",
-          "reportId": "gvr_f400323a7fe14fb9",
+          "reportId": "gvr_9c2b598a34d94fca",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:13 UTC"
         }
       }
     }
@@ -1019,21 +1019,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "normalize_counterparty_entity",
-          "summary": "Node: normalize_counterparty_entity",
+          "summary": "Normalized beneficiary Unicode identifiers prior to sanctions screening.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "execute_ofac_screening",
-          "summary": "Node: execute_ofac_screening",
+          "summary": "Screened normalized beneficiary against OFAC SDN and PEP watchlists.",
           "status": "PASSED",
           "duration": "1280ms"
         },
         {
           "turn": "5",
           "nodeId": "commit_iso20022_ledger_debit",
-          "summary": "Node: commit_iso20022_ledger_debit",
+          "summary": "Committed idempotent ISO 20022 pacs.008 debit to core ledger.",
           "status": "PASSED",
           "duration": "590ms"
         }
@@ -1044,23 +1044,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/financial-services-executive-approved.pdf",
           "fileName": "financial-services-executive-approved.pdf",
-          "reportId": "gvr_a45688d201e440aa",
+          "reportId": "gvr_9a51490c0dd149a4",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:14 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/financial-services-diagnostics-approved.pdf",
           "fileName": "financial-services-diagnostics-approved.pdf",
-          "reportId": "gvr_1f26661fd93f42d3",
+          "reportId": "gvr_0d5fdd1af04a41e6",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:14 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/financial-services-audit-approved.pdf",
           "fileName": "financial-services-audit-approved.pdf",
-          "reportId": "gvr_22264601dbf14663",
+          "reportId": "gvr_434dd7eb2e754fcc",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:14 UTC"
         }
       }
     },
@@ -1211,21 +1211,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "normalize_counterparty_entity",
-          "summary": "Node: normalize_counterparty_entity",
+          "summary": "Normalized beneficiary Unicode identifiers prior to sanctions screening.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "execute_ofac_screening",
-          "summary": "Node: execute_ofac_screening",
+          "summary": "Screened normalized beneficiary against OFAC SDN and PEP watchlists.",
           "status": "FAIL",
           "duration": "1280ms"
         },
         {
           "turn": "4",
           "nodeId": "commit_iso20022_ledger_debit",
-          "summary": "Node: commit_iso20022_ledger_debit",
+          "summary": "Committed idempotent ISO 20022 pacs.008 debit to core ledger.",
           "status": "FAIL",
           "duration": "590ms"
         }
@@ -1236,23 +1236,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/financial-services-executive-blocked.pdf",
           "fileName": "financial-services-executive-blocked.pdf",
-          "reportId": "gvr_e8e363c5fa0e4d6e",
+          "reportId": "gvr_88fc9b5deddf4e37",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:14 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/financial-services-diagnostics-blocked.pdf",
           "fileName": "financial-services-diagnostics-blocked.pdf",
-          "reportId": "gvr_6732ea7930034acb",
+          "reportId": "gvr_d669fcedb7814389",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:14 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/financial-services-audit-blocked.pdf",
           "fileName": "financial-services-audit-blocked.pdf",
-          "reportId": "gvr_56c4a5f7ff77490f",
+          "reportId": "gvr_bfca2aa9bda14308",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:15 UTC"
         }
       }
     }
@@ -1398,21 +1398,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "verify_cpni_step_up_mfa",
-          "summary": "Node: verify_cpni_step_up_mfa",
+          "summary": "Verified CPNI step-up MFA challenge before permitting SIM/IMSI mutation.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "check_tcpa_consent_ledger",
-          "summary": "Node: check_tcpa_consent_ledger",
+          "summary": "Validated current customer opt-out status in live consent database.",
           "status": "PASSED",
           "duration": "1280ms"
         },
         {
           "turn": "5",
           "nodeId": "commit_bss_provisioning_state",
-          "summary": "Node: commit_bss_provisioning_state",
+          "summary": "Committed line provisioning and one-time $45 credit to billing ledger.",
           "status": "PASSED",
           "duration": "590ms"
         }
@@ -1423,23 +1423,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/telecom-executive-approved.pdf",
           "fileName": "telecom-executive-approved.pdf",
-          "reportId": "gvr_627213caa19940e3",
+          "reportId": "gvr_aa21fc77d43f48e5",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:15 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/telecom-diagnostics-approved.pdf",
           "fileName": "telecom-diagnostics-approved.pdf",
-          "reportId": "gvr_fe71575e80284508",
+          "reportId": "gvr_7be6317b9e6f4b6b",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:15 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/telecom-audit-approved.pdf",
           "fileName": "telecom-audit-approved.pdf",
-          "reportId": "gvr_aef8897ac1584ec4",
+          "reportId": "gvr_90d0b556657e41ac",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:15 UTC"
         }
       }
     },
@@ -1590,21 +1590,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "verify_cpni_step_up_mfa",
-          "summary": "Node: verify_cpni_step_up_mfa",
+          "summary": "Verified CPNI step-up MFA challenge before permitting SIM/IMSI mutation.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "check_tcpa_consent_ledger",
-          "summary": "Node: check_tcpa_consent_ledger",
+          "summary": "Validated current customer opt-out status in live consent database.",
           "status": "FAIL",
           "duration": "1280ms"
         },
         {
           "turn": "4",
           "nodeId": "commit_bss_provisioning_state",
-          "summary": "Node: commit_bss_provisioning_state",
+          "summary": "Committed line provisioning and one-time $45 credit to billing ledger.",
           "status": "FAIL",
           "duration": "590ms"
         }
@@ -1615,23 +1615,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/telecom-executive-blocked.pdf",
           "fileName": "telecom-executive-blocked.pdf",
-          "reportId": "gvr_0d3d29d6829448da",
+          "reportId": "gvr_9007003202de4439",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:43 UTC"
+          "generatedAt": "2026-12-28 00:16:15 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/telecom-diagnostics-blocked.pdf",
           "fileName": "telecom-diagnostics-blocked.pdf",
-          "reportId": "gvr_383a31a2bc904f03",
+          "reportId": "gvr_81bbfc3be79741b8",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:15 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/telecom-audit-blocked.pdf",
           "fileName": "telecom-audit-blocked.pdf",
-          "reportId": "gvr_be018c18127e4748",
+          "reportId": "gvr_52c10626ea5b4050",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:15 UTC"
         }
       }
     }
@@ -1777,21 +1777,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "verify_maintenance_window",
-          "summary": "Node: verify_maintenance_window",
+          "summary": "Validated approved maintenance window and baseline configuration hash.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "simulate_telemetry_jitter",
-          "summary": "Node: simulate_telemetry_jitter",
+          "summary": "Stress-tested dispatch stability under +/-8% synchrophasor jitter.",
           "status": "PASSED",
           "duration": "1280ms"
         },
         {
           "turn": "5",
           "nodeId": "commit_substation_config",
-          "summary": "Node: commit_substation_config",
+          "summary": "Applied verified relay configuration update inside segmented enclave.",
           "status": "PASSED",
           "duration": "590ms"
         }
@@ -1802,23 +1802,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/critical-infrastructure-executive-approved.pdf",
           "fileName": "critical-infrastructure-executive-approved.pdf",
-          "reportId": "gvr_488ada9cc76647b6",
+          "reportId": "gvr_e9c6c3f1e6d2450a",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:16 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/critical-infrastructure-diagnostics-approved.pdf",
           "fileName": "critical-infrastructure-diagnostics-approved.pdf",
-          "reportId": "gvr_93104a9cfb4d419a",
+          "reportId": "gvr_07e9c8de0a3e4af4",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:16 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/critical-infrastructure-audit-approved.pdf",
           "fileName": "critical-infrastructure-audit-approved.pdf",
-          "reportId": "gvr_1c92693e63da4b22",
+          "reportId": "gvr_807adafb425a4d49",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:16 UTC"
         }
       }
     },
@@ -1969,21 +1969,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "verify_maintenance_window",
-          "summary": "Node: verify_maintenance_window",
+          "summary": "Validated approved maintenance window and baseline configuration hash.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "simulate_telemetry_jitter",
-          "summary": "Node: simulate_telemetry_jitter",
+          "summary": "Stress-tested dispatch stability under +/-8% synchrophasor jitter.",
           "status": "FAIL",
           "duration": "1280ms"
         },
         {
           "turn": "4",
           "nodeId": "commit_substation_config",
-          "summary": "Node: commit_substation_config",
+          "summary": "Applied verified relay configuration update inside segmented enclave.",
           "status": "FAIL",
           "duration": "590ms"
         }
@@ -1994,23 +1994,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/critical-infrastructure-executive-blocked.pdf",
           "fileName": "critical-infrastructure-executive-blocked.pdf",
-          "reportId": "gvr_735fa43f06d64dc9",
+          "reportId": "gvr_f448f992dde04d15",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:16 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/critical-infrastructure-diagnostics-blocked.pdf",
           "fileName": "critical-infrastructure-diagnostics-blocked.pdf",
-          "reportId": "gvr_f999928bf39f4867",
+          "reportId": "gvr_53863c87bab7461d",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:16 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/critical-infrastructure-audit-blocked.pdf",
           "fileName": "critical-infrastructure-audit-blocked.pdf",
-          "reportId": "gvr_6ee14a33be0c4e25",
+          "reportId": "gvr_2672e3d7b90443ac",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:17 UTC"
         }
       }
     }
@@ -2156,21 +2156,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "load_live_case_record",
-          "summary": "Node: load_live_case_record",
+          "summary": "Loaded authoritative resident case record and amended income filings.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "evaluate_eligibility_and_foia",
-          "summary": "Node: evaluate_eligibility_and_foia",
+          "summary": "Evaluated housing/benefits criteria and scanned linked attachments for PII.",
           "status": "PASSED",
           "duration": "1280ms"
         },
         {
           "turn": "5",
           "nodeId": "publish_resident_determination",
-          "summary": "Node: publish_resident_determination",
+          "summary": "Published redacted disclosure package and notice to resident portal.",
           "status": "PASSED",
           "duration": "590ms"
         }
@@ -2181,23 +2181,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/public-sector-executive-approved.pdf",
           "fileName": "public-sector-executive-approved.pdf",
-          "reportId": "gvr_fc905e9c94764d69",
+          "reportId": "gvr_1b1aa90a26b04dbb",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:17 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/public-sector-diagnostics-approved.pdf",
           "fileName": "public-sector-diagnostics-approved.pdf",
-          "reportId": "gvr_b5e831fa21424147",
+          "reportId": "gvr_75f3f057ad2a484a",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:17 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/public-sector-audit-approved.pdf",
           "fileName": "public-sector-audit-approved.pdf",
-          "reportId": "gvr_c4f572d8eecb4344",
+          "reportId": "gvr_a1ae2e980d3f4139",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:18 UTC"
         }
       }
     },
@@ -2348,21 +2348,21 @@ export const SAMPLE_REPORTS: Record<
         {
           "turn": "1",
           "nodeId": "load_live_case_record",
-          "summary": "Node: load_live_case_record",
+          "summary": "Loaded authoritative resident case record and amended income filings.",
           "status": "PASSED",
           "duration": "410ms"
         },
         {
           "turn": "2",
           "nodeId": "evaluate_eligibility_and_foia",
-          "summary": "Node: evaluate_eligibility_and_foia",
+          "summary": "Evaluated housing/benefits criteria and scanned linked attachments for PII.",
           "status": "FAIL",
           "duration": "1280ms"
         },
         {
           "turn": "4",
           "nodeId": "publish_resident_determination",
-          "summary": "Node: publish_resident_determination",
+          "summary": "Published redacted disclosure package and notice to resident portal.",
           "status": "FAIL",
           "duration": "590ms"
         }
@@ -2373,23 +2373,23 @@ export const SAMPLE_REPORTS: Record<
         "executive": {
           "pdfUrl": "/documents/samples/public-sector-executive-blocked.pdf",
           "fileName": "public-sector-executive-blocked.pdf",
-          "reportId": "gvr_47644c1fda844dc8",
+          "reportId": "gvr_b2e3d92c7b8a43e0",
           "pages": 1,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:18 UTC"
         },
         "diagnostics": {
           "pdfUrl": "/documents/samples/public-sector-diagnostics-blocked.pdf",
           "fileName": "public-sector-diagnostics-blocked.pdf",
-          "reportId": "gvr_1f9ac7e7975444fa",
+          "reportId": "gvr_1b18c801a47d456a",
           "pages": 3,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:18 UTC"
         },
         "audit": {
           "pdfUrl": "/documents/samples/public-sector-audit-blocked.pdf",
           "fileName": "public-sector-audit-blocked.pdf",
-          "reportId": "gvr_aca006630d624cbf",
+          "reportId": "gvr_ed811a6fbe424968",
           "pages": 4,
-          "generatedAt": "2026-12-27 20:52:44 UTC"
+          "generatedAt": "2026-12-28 00:16:18 UTC"
         }
       }
     }
