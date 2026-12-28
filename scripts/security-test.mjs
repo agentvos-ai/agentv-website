@@ -326,33 +326,26 @@ test('SEC-04/05/08: static CSP, redirects, and centralized telemetry checks', ()
   }
 });
 
-test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal, and removes gated PDFs from public/', async () => {
-  const gatedPdfs = [
-    'enterprise-agentic-ai-stack-architecture-executive-deck.pdf',
+test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal, and removes gated assets from public/', async () => {
+  const gatedAssets = [
     'agentv-mcp-servers-whitepaper.pdf',
-    'enterprise-agentic-governance-stack-marketecture-agentv-os.pdf',
-    'enterprise-agentic-sdlc-marketecture-agentv-os.pdf',
-    'the-verification-crisis-blocking-enterprise-scale-ai-adoption.pdf',
-    'silent-state-divergence-whitepaper.pdf',
-    'agentv-verification-os-cto-technical-paper.pdf',
     'agentv-mutation-framework-whitepaper.pdf',
     'the-enterprise-ai-agent-failure-taxonomy.pdf',
     'invisible-failures.pdf',
-    'production-confidence-case-study.pdf',
-    'reliability-gap-case-study.pdf',
-    'board-briefing-whos-liable.pdf',
+    'adversarial-stress-test-pack.zip',
+    'reliability-gap-technical-pack.zip',
   ];
 
-  for (const pdf of gatedPdfs) {
+  for (const asset of gatedAssets) {
     assert.equal(
-      fs.existsSync(path.join('public', 'documents', pdf)),
+      fs.existsSync(path.join('public', 'documents', asset)),
       false,
-      `Gated PDF must not remain in public/documents/: ${pdf}`
+      `Gated asset must not remain in public/documents/: ${asset}`
     );
     assert.equal(
-      fs.existsSync(path.join('private', 'documents', pdf)),
+      fs.existsSync(path.join('private', 'documents', asset)),
       true,
-      `Gated PDF missing from private/documents/: ${pdf}`
+      `Gated asset missing from private/documents/: ${asset}`
     );
   }
 
@@ -375,7 +368,7 @@ test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal
     assert.equal(tokenMod.verifyDownloadToken('bad', process.env.DOWNLOAD_TOKEN_SECRET).valid, false);
 
     const expiredToken = tokenMod.signDownloadToken(
-      'board-briefing-whos-liable.pdf',
+      'the-enterprise-ai-agent-failure-taxonomy.pdf',
       'a@b.com',
       process.env.DOWNLOAD_TOKEN_SECRET,
       -10
@@ -386,7 +379,7 @@ test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal
     assert.equal(expiredRes.status, 403);
 
     const validToken = tokenMod.signDownloadToken(
-      'board-briefing-whos-liable.pdf',
+      'the-enterprise-ai-agent-failure-taxonomy.pdf',
       'a@b.com',
       process.env.DOWNLOAD_TOKEN_SECRET,
       300

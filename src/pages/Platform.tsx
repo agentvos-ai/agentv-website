@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { CAPABILITY_PILLARS } from '../components/marketing/ControlPlaneOverview';
 import { ConnectorGrid } from '../components/enterprise/ConnectorGrid';
 import { VerificationCertificate } from '../components/enterprise/VerificationCertificate';
+import { ProductTour } from '../components/enterprise/ProductTour';
 import { Analytics } from '../analytics/events';
 
 const PlatformAnalytics = {
@@ -153,10 +154,11 @@ export const Platform: React.FC = () => {
     }
   }, []);
 
-  const [activeNodeId, setActiveNodeId] = useState<string>('interceptor');
+  const [activeNodeId, setActiveNodeId] = useState<string>(ARCHITECTURE_NODES[0].id);
   const [activeModelId, setActiveModelId] = useState<string>('vpc');
+  const pipelineDetailRef = useRef<HTMLDivElement | null>(null);
 
-  const activeNode = ARCHITECTURE_NODES.find((n) => n.id === activeNodeId) ?? ARCHITECTURE_NODES[1];
+  const activeNode = ARCHITECTURE_NODES.find((n) => n.id === activeNodeId) ?? ARCHITECTURE_NODES[0];
   const activeModel = DEPLOYMENT_OPTIONS.find((m) => m.id === activeModelId) ?? DEPLOYMENT_OPTIONS[0];
 
   return (
@@ -354,7 +356,7 @@ export const Platform: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
             {ARCHITECTURE_NODES.map((node) => {
               const isActive = node.id === activeNodeId;
               return (
@@ -364,17 +366,18 @@ export const Platform: React.FC = () => {
                   onClick={() => {
                     setActiveNodeId(node.id);
                     PlatformAnalytics.trackInteraction({ action: 'inspect_architecture_node', label: node.title });
+                    pipelineDetailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }}
-                  className={`text-left p-5 rounded-xl border transition-all flex flex-col justify-between ${
+                  className={`text-left p-3.5 rounded-xl border transition-all flex flex-col justify-between gap-2 ${
                     isActive
                       ? 'bg-surface-navy text-white border-surface-navy shadow-md'
                       : 'bg-surface-muted text-ink-primary border-border-light hover:border-border-light-strong'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center justify-between gap-1.5 mb-2">
                       <span
-                        className={`font-mono text-xs font-semibold px-2.5 py-0.5 rounded ${
+                        className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded ${
                           isActive
                             ? 'bg-brand-emerald-bright text-surface-navy'
                             : 'bg-white text-ink-primary border border-border-light'
@@ -382,31 +385,24 @@ export const Platform: React.FC = () => {
                       >
                         Step {node.stepNumber}
                       </span>
-                      <span
-                        className={`font-mono text-xs px-2 py-0.5 rounded ${
-                          isActive ? 'bg-surface-navy-raised text-slate-300' : 'bg-white text-ink-muted border border-border-light'
-                        }`}
-                      >
-                        {node.protocolTag}
-                      </span>
                     </div>
-                    <h3 className={`text-lg font-bold mb-2 ${isActive ? 'text-white' : 'text-ink-primary'}`}>
+                    <h3 className={`text-sm font-bold leading-snug ${isActive ? 'text-white' : 'text-ink-primary'}`}>
                       {node.title}
                     </h3>
-                    <p className={`text-xs leading-relaxed mb-4 ${isActive ? 'text-slate-300' : 'text-ink-secondary'}`}>
-                      {node.summary}
-                    </p>
                   </div>
-                  <div className={`pt-3 border-t flex items-center justify-between text-xs font-mono ${isActive ? 'border-border-navy text-brand-emerald-bright' : 'border-border-light text-brand-emerald'}`}>
-                    <span>{node.category}</span>
-                    <span>{isActive ? 'Selected' : 'Inspect →'}</span>
+                  <div className={`pt-2 border-t flex items-center justify-between text-[11px] font-mono ${isActive ? 'border-border-navy text-brand-emerald-bright' : 'border-border-light text-brand-emerald'}`}>
+                    <span className="truncate">{node.category}</span>
+                    <span>{isActive ? '✓' : '→'}</span>
                   </div>
                 </button>
               );
             })}
           </div>
 
-          <div className="bg-surface-muted border border-border-light rounded-2xl p-6 sm:p-8">
+          <div
+            ref={pipelineDetailRef}
+            className="scroll-mt-24 bg-surface-muted border border-border-light rounded-2xl p-6 sm:p-8"
+          >
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-border-light">
               <span className="font-mono text-xs font-semibold text-brand-emerald">
                 Step {activeNode.stepNumber} · {activeNode.title}
@@ -519,7 +515,10 @@ export const Platform: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. White: Categorized Integration Catalog (#connectors) */}
+      {/* 6. Deep Navy: Guided Product Tour (#product-tour) */}
+      <ProductTour />
+
+      {/* 7. White: Categorized Integration Catalog (#connectors) */}
       <div id="connectors">
         <ConnectorGrid />
       </div>

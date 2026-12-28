@@ -43,11 +43,11 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') handleClose();
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, onClose]);
+  }, [isOpen, handleClose]);
 
   const triggerDownload = useCallback((overrideUrl?: string) => {
     const targetUrl = overrideUrl || signedDownloadUrl || downloadUrl;
@@ -107,7 +107,7 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
           type="button"
           onClick={handleClose}
           aria-label="Close download modal"
-          className="absolute top-5 right-5 p-1.5 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-surface-muted transition-colors"
+          className="absolute top-5 right-5 z-10 cursor-pointer p-1.5 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-surface-muted transition-colors"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />

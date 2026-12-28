@@ -39,7 +39,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
     downloadUrl: '/documents/enterprise-ai-release-assurance-2027-buyers-guide.html',
     fileName: 'enterprise-ai-release-assurance-2027-buyers-guide.html',
     htmlUrl: '/documents/enterprise-ai-release-assurance-2027-buyers-guide.html',
-    gated: true,
     status: 'available',
   },
   {
@@ -56,7 +55,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
       'Executive slide deck detailing how AgentV integrates into the enterprise AI stack for pre-deployment verification and release assurance.',
     downloadUrl: '/documents/enterprise-agentic-ai-stack-architecture-executive-deck.pdf',
     fileName: 'enterprise-agentic-ai-stack-architecture-executive-deck.pdf',
-    gated: true,
     status: 'available',
   },
   {
@@ -74,7 +72,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
     downloadUrl: '/documents/post-quantum-cryptography-ai-verification-evidence.html',
     fileName: 'post-quantum-cryptography-ai-verification-evidence.html',
     htmlUrl: '/documents/post-quantum-cryptography-ai-verification-evidence.html',
-    gated: true,
     status: 'available',
   },
   {
@@ -110,7 +107,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
       'Visual and architectural blueprint mapping AgentV across identity, policy enforcement, human oversight, and compliance evidence storage.',
     downloadUrl: '/documents/enterprise-agentic-governance-stack-marketecture-agentv-os.pdf',
     fileName: 'enterprise-agentic-governance-stack-marketecture-agentv-os.pdf',
-    gated: true,
     status: 'available',
   },
   {
@@ -127,7 +123,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
       'Reference blueprint for integrating pre-deployment verification, stress testing, and release gates into enterprise software delivery pipelines.',
     downloadUrl: '/documents/enterprise-agentic-sdlc-marketecture-agentv-os.pdf',
     fileName: 'enterprise-agentic-sdlc-marketecture-agentv-os.pdf',
-    gated: true,
     status: 'available',
   },
   {
@@ -145,7 +140,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
     downloadUrl: '/documents/the-verification-crisis-blocking-enterprise-scale-ai-adoption.pdf',
     fileName: 'the-verification-crisis-blocking-enterprise-scale-ai-adoption.pdf',
     htmlUrl: '/documents/the-verification-crisis-blocking-enterprise-scale-ai-adoption.html',
-    gated: true,
     status: 'available',
   },
   {
@@ -163,7 +157,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
     downloadUrl: '/documents/silent-state-divergence-whitepaper.pdf',
     fileName: 'silent-state-divergence-whitepaper.pdf',
     htmlUrl: '/documents/silent-state-divergence-whitepaper.html',
-    gated: true,
     status: 'available',
   },
   {
@@ -181,7 +174,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
     downloadUrl: '/documents/agentv-verification-os-cto-technical-paper.pdf',
     fileName: 'agentv-verification-os-cto-technical-paper.pdf',
     htmlUrl: '/documents/agentv-verification-os-cto-technical-paper.html',
-    gated: true,
     status: 'available',
   },
   {
@@ -251,7 +243,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
       'Walkthrough of how structured state verification and version-bound release gates accelerate internal security and risk approvals.',
     downloadUrl: '/documents/production-confidence-case-study.pdf',
     fileName: 'production-confidence-case-study.pdf',
-    gated: true,
     status: 'available',
   },
   {
@@ -268,7 +259,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
       'Analysis of the gap between development-stage prompt benchmarks and production-grade operational reliability.',
     downloadUrl: '/documents/reliability-gap-case-study.pdf',
     fileName: 'reliability-gap-case-study.pdf',
-    gated: true,
     status: 'available',
   },
   {
@@ -285,7 +275,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
       'Governance guide for general counsel, audit committees, and risk leaders establishing human oversight and release accountability.',
     downloadUrl: '/documents/board-briefing-whos-liable.pdf',
     fileName: 'board-briefing-whos-liable.pdf',
-    gated: true,
     status: 'available',
   },
   {
@@ -368,7 +357,6 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
     downloadUrl: '/documents/regulatory-control-mapping-and-healthcare-verification-guide.html',
     fileName: 'regulatory-control-mapping-and-healthcare-verification-guide.html',
     htmlUrl: '/documents/regulatory-control-mapping-and-healthcare-verification-guide.html',
-    gated: true,
     status: 'available',
   },
 ] as const;
@@ -474,11 +462,15 @@ export const Resources: React.FC = () => {
               <div
                 key={item.id}
                 id={item.id === 'architecture-brief' ? 'architecture-brief' : undefined}
-                className="bg-surface-muted border border-border-light rounded-2xl p-6 flex flex-col justify-between hover:border-border-light-strong transition-colors"
+                className={`rounded-2xl p-6 flex flex-col justify-between transition-colors border ${
+                  item.gated
+                    ? 'bg-slate-50 border-surface-navy/30 border-t-4 border-t-surface-navy shadow-sm hover:border-surface-navy/60'
+                    : 'bg-white border-border-light hover:border-border-light-strong'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-mono text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded bg-white text-ink-primary border border-border-light">
+                    <span className="font-mono text-[11px] font-semibold uppercase px-2.5 py-0.5 rounded bg-surface-muted text-ink-primary border border-border-light">
                       {item.format}
                     </span>
                     <span className="font-mono text-[11px] text-brand-emerald bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
@@ -515,9 +507,18 @@ export const Resources: React.FC = () => {
                 </div>
 
                 <div className="pt-4 border-t border-border-light flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-mono text-ink-muted uppercase">
-                    {item.status === 'in_production' ? 'In Production' : item.gated ? 'Enterprise Brief' : 'Open Access'}
-                  </span>
+                  {item.gated ? (
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-[11px] font-mono font-semibold text-amber-900">
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                      <span>Work Email Required</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-semibold text-brand-emerald">
+                      Free Access
+                    </span>
+                  )}
 
                   {item.status === 'in_production' ? (
                     <a
@@ -540,15 +541,15 @@ export const Resources: React.FC = () => {
                         href={item.downloadUrl}
                         download={item.fileName}
                         onClick={() => handleDownload(item)}
-                        className="px-3 py-2 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-surface-navy-overlay"
+                        className="px-3 py-2 rounded-lg border border-brand-emerald bg-emerald-50 text-brand-emerald text-xs font-semibold hover:bg-brand-emerald hover:text-white transition-colors"
                       >
-                        Download ZIP
+                        Download ZIP →
                       </a>
                     </div>
                   ) : item.format === 'Interactive' ? (
                     <a
                       href={item.downloadUrl}
-                      className="px-3.5 py-2 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-surface-navy-overlay"
+                      className="px-3.5 py-2 rounded-lg border border-brand-emerald bg-emerald-50 text-brand-emerald text-xs font-semibold hover:bg-brand-emerald hover:text-white transition-colors"
                     >
                       Inspect report →
                     </a>
@@ -556,22 +557,28 @@ export const Resources: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setGatedAsset(item)}
-                      className="px-3.5 py-2 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-surface-navy-overlay transition-colors"
+                      className="px-3.5 py-2 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-surface-navy-overlay transition-colors cursor-pointer"
                     >
-                      {item.format === 'Technical Pack'
-                        ? 'Download Pack'
-                        : item.downloadUrl.endsWith('.html')
-                          ? 'Read Guide'
-                          : 'Access PDF'}
+                      {item.format === 'Technical Pack' ? 'Unlock Pack →' : 'Unlock PDF →'}
                     </button>
+                  ) : item.downloadUrl.endsWith('.html') ? (
+                    <a
+                      href={item.downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => handleDownload(item)}
+                      className="px-3.5 py-2 rounded-lg border border-border-light-strong bg-white text-ink-primary text-xs font-semibold hover:border-brand-emerald hover:text-brand-emerald transition-colors"
+                    >
+                      Read Guide ↗
+                    </a>
                   ) : (
                     <a
                       href={item.downloadUrl}
                       download={item.fileName}
                       onClick={() => handleDownload(item)}
-                      className="px-3.5 py-2 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-surface-navy-overlay"
+                      className="px-3.5 py-2 rounded-lg border border-border-light-strong bg-white text-ink-primary text-xs font-semibold hover:border-brand-emerald hover:text-brand-emerald transition-colors"
                     >
-                      Download PDF
+                      Download PDF →
                     </a>
                   )}
                 </div>

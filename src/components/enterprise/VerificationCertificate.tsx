@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Analytics } from '../../analytics/events';
 import {
@@ -12,6 +12,32 @@ import {
   type SignedSectorBundle,
   type CryptographicVerificationResult,
 } from '../../lib/sampleEvidenceCrypto';
+import {
+  SAMPLE_REPORTS,
+  type SampleReportVariantKey,
+} from '../../content/sampleReports';
+
+const REPORT_VARIANT_LABELS: ReadonlyArray<{
+  readonly key: SampleReportVariantKey;
+  readonly title: string;
+  readonly subtitle: string;
+}> = [
+  {
+    key: 'executive',
+    title: 'Executive Assurance Summary',
+    subtitle: 'Release decision, gate matrix & business impact',
+  },
+  {
+    key: 'diagnostics',
+    title: 'Engineering Diagnostics & Root Cause',
+    subtitle: 'Execution trace, state diffs & failure analysis',
+  },
+  {
+    key: 'audit',
+    title: 'Cryptographic Audit Evidence Package',
+    subtitle: 'Control mappings, HITL custody & signed hashes',
+  },
+];
 
 export interface VerificationCertificateProps {
   readonly initialRecordState?: 'verified' | 'blocked';
@@ -33,9 +59,13 @@ export const VerificationCertificate: React.FC<VerificationCertificateProps> = (
 
   const bundle = SIGNED_SECTOR_BUNDLES[selectedSector];
   const isVerified = recordState === 'verified';
+  const sampleOutcome = SAMPLE_REPORTS[selectedSector][isVerified ? 'approved' : 'blocked'];
   const activeBundleId = isVerified ? bundle.bundleId : bundle.blockedBundleId;
   const activeSignatureHex = isVerified ? bundle.verifiedSignatureHex : bundle.blockedSignatureHex;
-  const manifest = buildManifestForBundle(bundle, isVerified, isTampered);
+  const manifest = useMemo(
+    () => buildManifestForBundle(bundle, isVerified, isTampered),
+    [bundle, isVerified, isTampered]
+  );
 
   const runVerification = useCallback(async () => {
     setVerificationState((prev) => ({ ...prev, status: 'verifying' }));
@@ -213,6 +243,59 @@ export const VerificationCertificate: React.FC<VerificationCertificateProps> = (
           <span className="text-xs font-mono font-semibold text-ink-primary">
             Live Web Crypto Ed25519 · ML-DSA-65 via AgentV CLI
           </span>
+        </div>
+      </div>
+
+      {/* Downloadable Sample Assurance PDF Reports (3 variants x 2 outcomes x 6 sectors = 36 PDFs) */}
+      <div className="mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+            Sample Assurance PDF Reports ({bundle.label} · {isVerified ? 'Approved' : 'Blocked'})
+          </span>
+          <span className="font-mono text-[11px] text-ink-muted">
+            Scenario: {sampleOutcome.scenarioId}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {REPORT_VARIANT_LABELS.map(({ key, title, subtitle }) => {
+            const meta = sampleOutcome.variants[key];
+            return (
+              <a
+                key={key}
+                href={meta.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  Analytics.trackEvidenceInspection({
+                    action: 'download_pdf',
+                    executionId: activeBundleId,
+                  })
+                }
+                className="group p-4 rounded-xl border border-border-light bg-surface-muted hover:bg-white hover:border-brand-emerald transition-all flex flex-col justify-between gap-3"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="font-mono text-[11px] font-semibold uppercase text-brand-emerald">
+                      PDF · {meta.pages} pages
+                    </span>
+                    <span className="font-mono text-[10px] text-ink-muted">
+                      {meta.reportId}
+                    </span>
+                  </div>
+                  <div className="text-sm font-bold text-ink-primary group-hover:text-brand-emerald transition-colors">
+                    {title}
+                  </div>
+                  <div className="text-xs text-ink-secondary mt-1">
+                    {subtitle}
+                  </div>
+                </div>
+                <span className="text-xs font-semibold text-ink-primary group-hover:text-brand-emerald inline-flex items-center gap-1">
+                  <span>Download PDF</span>
+                  <span>↗</span>
+                </span>
+              </a>
+            );
+          })}
         </div>
       </div>
 
