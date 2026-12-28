@@ -1,5 +1,9 @@
 /api/submit /.netlify/functions/submit 200!
 /api/download /.netlify/functions/download 200!
+/av-metrics/static/* https://us-assets.i.posthog.com/static/:splat 200!
+/av-metrics/array/* https://us-assets.i.posthog.com/array/:splat 200!
+/av-metrics/* https://us.i.posthog.com/:splat 200!
+/av-stats/* https://cloud.umami.is/:splat 200!
 /insights/* /insights/index.html 200
 /risk-monitor/* /insights/index.html 200
 /contact /book-demo 301

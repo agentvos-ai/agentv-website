@@ -21,6 +21,12 @@ declare global {
     dataLayer?: unknown[];
     umami?: { track: (eventName: string, data?: Record<string, unknown>) => void };
     plausible?: (eventName: string, options?: { props?: Record<string, unknown> }) => void;
+    posthog?: {
+      capture: (eventName: string, properties?: Record<string, unknown>) => void;
+      opt_out_capturing: () => void;
+      opt_in_capturing: () => void;
+      __loaded?: boolean;
+    };
   }
 }
 
@@ -162,7 +168,10 @@ export function dispatchTelemetry(
       window.clarity('event', eventName);
     }
 
-    // 3. Open-Source Privacy-First Analytics (Umami & Plausible)
+    // 3. Open-Source Privacy-First Analytics (PostHog, Umami & Plausible)
+    if (window.posthog && typeof window.posthog.capture === 'function') {
+      window.posthog.capture(eventName, payload);
+    }
     if (window.umami && typeof window.umami.track === 'function') {
       window.umami.track(eventName, payload);
     }

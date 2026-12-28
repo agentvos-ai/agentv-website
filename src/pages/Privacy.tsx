@@ -27,7 +27,7 @@ export const Privacy: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-ink-primary">2. Consent-Gated Telemetry &amp; Cookies</h2>
           <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-            Strictly necessary state is used for site security and consent preferences. Optional analytics (Google Analytics 4 and Microsoft Clarity, when configured) and experiment cookies are disabled by default and load only after you grant explicit consent. You may withdraw or update consent at any time via <strong>Cookie Preferences</strong> in the footer.
+            Strictly necessary state is used for site security and consent preferences. Optional analytics (PostHog in cookieless memory-persistence mode with input masking, Umami, Plausible, Google Analytics 4, and Microsoft Clarity, when configured) and experiment cookies are disabled by default and load only after you grant explicit consent. You may withdraw or update consent at any time via <strong>Cookie Preferences</strong> in the footer.
           </p>
         </section>
 

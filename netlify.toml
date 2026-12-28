@@ -24,6 +24,40 @@
   status = 200
   force = true
 
+# First-party reverse proxy for PostHog analytics (consent-gated, cookieless)
+[[redirects]]
+  from = "/av-metrics/static/*"
+  to = "https://us-assets.i.posthog.com/static/:splat"
+  status = 200
+  force = true
+  [redirects.headers]
+    Host = "us-assets.i.posthog.com"
+
+[[redirects]]
+  from = "/av-metrics/array/*"
+  to = "https://us-assets.i.posthog.com/array/:splat"
+  status = 200
+  force = true
+  [redirects.headers]
+    Host = "us-assets.i.posthog.com"
+
+[[redirects]]
+  from = "/av-metrics/*"
+  to = "https://us.i.posthog.com/:splat"
+  status = 200
+  force = true
+  [redirects.headers]
+    Host = "us.i.posthog.com"
+
+# First-party reverse proxy for Umami analytics (consent-gated, cookieless)
+[[redirects]]
+  from = "/av-stats/*"
+  to = "https://cloud.umami.is/:splat"
+  status = 200
+  force = true
+  [redirects.headers]
+    Host = "cloud.umami.is"
+
 # Dynamic Risk Monitor / Insights detail pages (SPA)
 [[redirects]]
   from = "/insights/*"

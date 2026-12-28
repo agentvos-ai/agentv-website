@@ -18,6 +18,12 @@ declare global {
     dataLayer?: unknown[];
     umami?: { track: (eventName: string, data?: Record<string, unknown>) => void };
     plausible?: (eventName: string, options?: { props?: Record<string, unknown> }) => void;
+    posthog?: {
+      capture: (eventName: string, properties?: Record<string, unknown>) => void;
+      opt_out_capturing: () => void;
+      opt_in_capturing: () => void;
+      __loaded?: boolean;
+    };
   }
 }
 
@@ -249,6 +255,9 @@ export function loadAnalyticsVendors(preferences: ConsentPreferences): void {
     script.defer = true;
     script.src = umamiScriptUrl;
     script.setAttribute('data-website-id', umamiWebsiteId);
+    if (umamiScriptUrl.startsWith('/av-stats')) {
+      script.setAttribute('data-host-url', `${window.location.origin}/av-stats`);
+    }
     document.head.appendChild(script);
   }
 
@@ -270,6 +279,42 @@ export function loadAnalyticsVendors(preferences: ConsentPreferences): void {
     script.setAttribute('data-domain', plausibleDomain);
     document.head.appendChild(script);
   }
+
+  // Open-source product analytics (PostHog, lazy-loaded in cookieless memory mode)
+  const posthogKey =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_POSTHOG_KEY) || '';
+  const posthogHost =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_POSTHOG_HOST) || '/av-metrics';
+  const posthogUiHost =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_POSTHOG_UI_HOST) ||
+    'https://us.posthog.com';
+
+  if (preferences.analytics && posthogKey) {
+    if (window.posthog?.__loaded) {
+      window.posthog.opt_in_capturing();
+    } else if (!document.getElementById('agentv-posthog-loading')) {
+      const marker = document.createElement('meta');
+      marker.id = 'agentv-posthog-loading';
+      document.head.appendChild(marker);
+
+      void import('posthog-js')
+        .then(({ default: posthog }) => {
+          posthog.init(posthogKey, {
+            api_host: posthogHost,
+            ui_host: posthogUiHost,
+            persistence: 'memory',
+            person_profiles: 'identified_only',
+            capture_pageview: true,
+            capture_pageleave: true,
+            session_recording: { maskAllInputs: true },
+          });
+          window.posthog = posthog;
+        })
+        .catch((err) => {
+          console.warn('[AgentV Consent] Failed to load PostHog:', err);
+        });
+    }
+  }
 }
 
 /**
@@ -289,6 +334,7 @@ export function setConsentPreferences(preferences: Partial<ConsentPreferences>):
 
   if (!updated.analytics) {
     expireCookie('agentv_exp_v2');
+    window.posthog?.opt_out_capturing();
   }
 
   // Load vendors first when opted in, then synchronize consent signals
