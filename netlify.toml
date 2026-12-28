@@ -58,18 +58,12 @@
   [redirects.headers]
     Host = "cloud.umami.is"
 
-# Dynamic Risk Monitor / Insights detail pages (SPA)
-[[redirects]]
-  from = "/insights/*"
-  to = "/insights/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/risk-monitor/*"
-  to = "/insights/index.html"
-  status = 200
-
 # Legacy route redirects
+[[redirects]]
+  from = "/risk-monitor"
+  to = "/insights"
+  status = 301
+
 [[redirects]]
   from = "/contact"
   to = "/book-demo"

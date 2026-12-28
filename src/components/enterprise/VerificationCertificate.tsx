@@ -241,7 +241,7 @@ export const VerificationCertificate: React.FC<VerificationCertificateProps> = (
         <div className="p-4 rounded-xl bg-surface-muted border border-border-light">
           <span className="text-[11px] font-mono uppercase text-ink-muted block mb-1">Browser Verification Scope</span>
           <span className="text-xs font-mono font-semibold text-ink-primary">
-            Live Web Crypto Ed25519 · ML-DSA-65 via AgentV CLI
+            Ed25519 verifies the canonical JSON manifest · PDF exports are separate reports · ML-DSA-65 via AgentV CLI
           </span>
         </div>
       </div>

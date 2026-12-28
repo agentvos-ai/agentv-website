@@ -4,8 +4,7 @@
 /av-metrics/array/* https://us-assets.i.posthog.com/array/:splat 200!
 /av-metrics/* https://us.i.posthog.com/:splat 200!
 /av-stats/* https://cloud.umami.is/:splat 200!
-/insights/* /insights/index.html 200
-/risk-monitor/* /insights/index.html 200
+/risk-monitor /insights 301
 /contact /book-demo 301
 /pricing /platform#packaging 301
 /solution /solutions/production-readiness 301

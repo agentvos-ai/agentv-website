@@ -145,25 +145,40 @@ function getClientIp(headers: Record<string, string | undefined>): string {
   return 'unknown';
 }
 
+function pruneExpiredEntries(now: number): void {
+  for (const [ip, timestamps] of ipRequestTimestamps.entries()) {
+    const active = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+    if (active.length === 0) {
+      ipRequestTimestamps.delete(ip);
+    } else {
+      ipRequestTimestamps.set(ip, active);
+    }
+  }
+
+  for (const [key, ts] of recentSubmissions.entries()) {
+    if (now - ts >= DUPLICATE_WINDOW_MS) {
+      recentSubmissions.delete(key);
+    }
+  }
+}
+
 function isRateLimited(ip: string, now: number): boolean {
+  pruneExpiredEntries(now);
   const existing = ipRequestTimestamps.get(ip) ?? [];
-  const recent = existing.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
-    ipRequestTimestamps.set(ip, recent);
+  if (existing.length >= RATE_LIMIT_MAX_REQUESTS) {
     return true;
   }
-  recent.push(now);
-  ipRequestTimestamps.set(ip, recent);
+  ipRequestTimestamps.set(ip, [...existing, now]);
   return false;
 }
 
 function isDuplicateSubmission(key: string, now: number): boolean {
   const lastSeen = recentSubmissions.get(key);
-  if (lastSeen !== undefined && now - lastSeen < DUPLICATE_WINDOW_MS) {
-    return true;
-  }
+  return lastSeen !== undefined && now - lastSeen < DUPLICATE_WINDOW_MS;
+}
+
+function recordSuccessfulSubmission(key: string, now: number): void {
   recentSubmissions.set(key, now);
-  return false;
 }
 
 async function verifyTurnstileIfConfigured(token: string | undefined, ip: string): Promise<boolean> {
@@ -282,6 +297,7 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
             },
           },
         ]);
+        recordSuccessfulSubmission(dedupeKey, now);
         break;
       }
 
@@ -295,7 +311,7 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
           const basePayload: Record<string, unknown> = { success: true, ...extra };
           const signingSecret = process.env.DOWNLOAD_TOKEN_SECRET;
           if (signingSecret && parsed.data.assetFile && isSafeAssetFilename(parsed.data.assetFile)) {
-            const token = signDownloadToken(parsed.data.assetFile, parsed.data.email, signingSecret);
+            const token = signDownloadToken(parsed.data.assetFile, signingSecret);
             basePayload.downloadUrl = `/api/download?token=${encodeURIComponent(token)}`;
             basePayload.expiresInSeconds = DOWNLOAD_TOKEN_TTL_SECONDS;
           }
@@ -323,6 +339,7 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
             },
           },
         ]);
+        recordSuccessfulSubmission(dedupeKey, now);
         return jsonResponse(200, buildLeadPayload(), origin);
       }
 
@@ -354,6 +371,7 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
         if (parsed.data.industry) fields.Industry = parsed.data.industry;
 
         await base(contactTable).create([{ fields }]);
+        recordSuccessfulSubmission(dedupeKey, now);
         break;
       }
 
@@ -383,6 +401,7 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
             },
           },
         ]);
+        recordSuccessfulSubmission(dedupeKey, now);
         break;
       }
     }

@@ -1,26 +1,39 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 export const DOWNLOAD_TOKEN_TTL_SECONDS = 900;
 export const SAFE_ASSET_FILENAME_RE = /^[a-zA-Z0-9._-]+\.(pdf|zip|html)$/;
 
+/**
+ * Server-side allowlist of gated assets stored under private/documents/.
+ */
+export const ALLOWED_GATED_ASSETS: ReadonlySet<string> = new Set([
+  'agentv-mcp-servers-whitepaper.pdf',
+  'agentv-mutation-framework-whitepaper.pdf',
+  'the-enterprise-ai-agent-failure-taxonomy.pdf',
+  'invisible-failures.pdf',
+  'adversarial-stress-test-pack.zip',
+  'reliability-gap-technical-pack.zip',
+]);
+
 export interface DownloadTokenPayload {
   readonly file: string;
-  readonly email: string;
   readonly exp: number;
+  readonly nonce: string;
 }
 
 export type VerifyDownloadTokenResult =
-  | { readonly valid: true; readonly file: string; readonly email: string; readonly exp: number }
+  | { readonly valid: true; readonly file: string; readonly exp: number }
   | { readonly valid: false; readonly reason: string };
 
 /**
- * Validates that an asset filename is a plain filename without path traversal.
+ * Validates that an asset filename is in the explicit server-side gated allowlist
+ * and contains no path traversal characters.
  */
 export function isSafeAssetFilename(file: string): boolean {
   if (!file || file.includes('..') || file.includes('/') || file.includes('\\') || file.includes('\0')) {
     return false;
   }
-  return SAFE_ASSET_FILENAME_RE.test(file);
+  return SAFE_ASSET_FILENAME_RE.test(file) && ALLOWED_GATED_ASSETS.has(file);
 }
 
 function computeSignature(payloadB64: string, secret: string): string {
@@ -28,16 +41,15 @@ function computeSignature(payloadB64: string, secret: string): string {
 }
 
 /**
- * Mints a short-lived HMAC-SHA256 signed download token for a gated asset.
+ * Mints a short-lived, PII-free HMAC-SHA256 signed download token for an allowlisted gated asset.
  */
 export function signDownloadToken(
   file: string,
-  email: string,
   secret: string,
   ttlSeconds = DOWNLOAD_TOKEN_TTL_SECONDS
 ): string {
   if (!isSafeAssetFilename(file)) {
-    throw new Error('Invalid asset filename');
+    throw new Error('Invalid or non-allowlisted asset filename');
   }
   if (!secret) {
     throw new Error('Download signing secret is required');
@@ -45,8 +57,8 @@ export function signDownloadToken(
 
   const payload: DownloadTokenPayload = {
     file,
-    email,
     exp: Math.floor(Date.now() / 1000) + ttlSeconds,
+    nonce: randomBytes(8).toString('base64url'),
   };
   const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
   const sigB64 = computeSignature(payloadB64, secret);
@@ -94,7 +106,6 @@ export function verifyDownloadToken(
   if (
     typeof candidate.file !== 'string' ||
     !isSafeAssetFilename(candidate.file) ||
-    typeof candidate.email !== 'string' ||
     typeof candidate.exp !== 'number' ||
     !Number.isFinite(candidate.exp)
   ) {
@@ -108,7 +119,6 @@ export function verifyDownloadToken(
   return {
     valid: true,
     file: candidate.file,
-    email: candidate.email,
     exp: candidate.exp,
   };
 }

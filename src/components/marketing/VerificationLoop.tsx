@@ -48,7 +48,7 @@ const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
     description:
       'Verify what the agent actually accomplished in downstream state rather than accepting agent-reported tool success.',
     technicalDetail:
-      'Inspects database rows, API state transitions, and side effects across 27 isolated enterprise sandboxes and staging environments to detect silent state divergence.',
+      'Inspects database rows, API state transitions, and side effects across 26 isolated enterprise sandbox shim classes (33 adapter IDs/aliases) and staging environments to detect silent state divergence.',
     badge: 'State Parity',
   },
   {
@@ -65,12 +65,12 @@ const LIFECYCLE_STAGES: readonly LifecycleStage[] = [
   {
     id: 'evidence',
     number: '05',
-    title: 'Tamper-proof & quantum-resistant evidence',
+    title: 'Cryptographically tamper-evident & post-quantum evidence',
     subtitle: 'Audit-Ready Records & Deterministic Replay',
     description:
-      'Generate tamper-evident, post-quantum signed verification bundles designed to support internal audit, risk governance, and GRC systems.',
+      'Generate cryptographically tamper-evident, optionally hybrid post-quantum signed verification bundles designed to support internal audit, risk governance, and GRC systems.',
     technicalDetail:
-      'Produces long-horizon, tamper-proof evidence sealed with NIST-standardized post-quantum signatures (ML-DSA-65) alongside Ed25519 and SHA3-256, with immutable storage and offline verification.',
+      'Produces long-horizon, cryptographically tamper-evident evidence sealed with Ed25519 and SHA3-256 alongside configurable NIST-standardized post-quantum signatures (ML-DSA-65), with retention-enforced immutability where configured and offline verification.',
     badge: 'Post-Quantum Ready',
   },
 ];

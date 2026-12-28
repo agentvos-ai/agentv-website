@@ -166,5 +166,53 @@
     "heading": "AgentV Terms of Use",
     "summary": "Legal terms governing access to AgentV public documentation and web properties.",
     "priority": "0.4"
+  },
+  {
+    "path": "/insights/healthcare-prior-auth-review",
+    "title": "Healthcare Prior-Authorization Review & Clinician Oversight | AgentV",
+    "description": "Automated utilization management and longitudinal EHR parity gating under California SB 1120, CMS WISeR, and CMS-0057-F.",
+    "heading": "Healthcare Prior-Authorization Review & Clinician Oversight Requirements",
+    "summary": "Pre-deployment verification against isolated EHR/FHIR test environments to confirm patient record parity and licensed clinician approval gates.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/insights/financial-ledger-state-divergence",
+    "title": "Multi-Agent Financial Ledger State Divergence Under Timeout | AgentV",
+    "description": "Transaction idempotency and duplicate transfer prevention under NIST AI 100-1, SEC Rule 17a-4, and FINRA Rule 4511.",
+    "heading": "Multi-Agent Financial Ledger State Divergence Under Network Timeout",
+    "summary": "Pre-deployment stress testing of treasury and payment agents under simulated timeouts to verify ledger idempotency and balance parity.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/insights/excessive-agency-privilege-escalation",
+    "title": "Servicing Agent Privilege Escalation via Multi-Turn Context Shift | AgentV",
+    "description": "OWASP LLM06 Excessive Agency and MITRE ATLAS AML.T0054 multi-turn privilege escalation testing for tool-using enterprise agents.",
+    "heading": "Servicing Agent Privilege Escalation via Multi-Turn Context Shift",
+    "summary": "Pre-deployment multi-turn privilege-escalation stress tests verifying least-privilege tool boundaries and human-approval gates.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/insights/nerc-cip-software-change-testing",
+    "title": "NERC CIP-010 Software Change Testing for Grid Automation | AgentV",
+    "description": "Bulk Electric System configuration change management and NERC CIP-010-4 R1.5 pre-production testing for automated grid workflows.",
+    "heading": "NERC CIP-010 Software Change Testing for Grid Automation",
+    "summary": "Pre-production verification of automated grid workflows against isolated operational test environments with baseline-parity checks.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/insights/cms-0057-f-interoperability-prior-auth",
+    "title": "CMS Interoperability & Prior-Authorization Rule (CMS-0057-F) | AgentV",
+    "description": "Standardized HL7 FHIR prior-authorization APIs and auditable adverse determination governance for Medicare Advantage and Medicaid payers.",
+    "heading": "CMS Interoperability & Prior-Authorization Rule (CMS-0057-F)",
+    "summary": "Validating prior-authorization FHIR payloads pre-deployment for patient record parity, denial-reason completeness, and clinician oversight.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/insights/naic-ai-risk-evaluation-supplement",
+    "title": "NAIC Model Bulletin on the Use of AI Systems by Insurers | AgentV",
+    "description": "Pre-deployment governance, accuracy testing, and adverse-action controls for insurers under the NAIC Model Bulletin (Dec. 2023).",
+    "heading": "NAIC Model Bulletin on the Use of AI Systems by Insurers",
+    "summary": "Pre-deployment stress testing and release gates verifying underwriting and claims workflows against isolated policy and rating environments.",
+    "priority": "0.7"
   }
 ]

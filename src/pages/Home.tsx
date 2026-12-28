@@ -67,13 +67,7 @@ export const Home: React.FC = () => {
       {/* 2. White: Ecosystem & Partner Programs */}
       <TrustStrip />
 
-      {/* 3. Off-White: Category Distinction (Evaluation vs Observability vs Independent Verification) */}
-      <EconomicBottleneck />
-
-      {/* 4. White: Six Capability Pillars */}
-      <ControlPlaneOverview />
-
-      {/* 5. Deep Navy: Live Control Plane Screenshot Preview */}
+      {/* 3. Deep Navy: Live Control Plane Screenshot Preview */}
       <section className="bg-surface-navy text-white py-14 lg:py-16 border-b border-border-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -137,6 +131,12 @@ export const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* 4. Off-White: Category Distinction (Evaluation vs Observability vs Independent Verification) */}
+      <EconomicBottleneck />
+
+      {/* 5. White: Six Capability Pillars */}
+      <ControlPlaneOverview />
 
       {/* 6. Off-White: Interactive Enterprise Stakeholder Selector */}
       <BuyerPersonaMatrix />

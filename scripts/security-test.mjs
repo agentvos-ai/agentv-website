@@ -364,12 +364,12 @@ test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal
     );
     assert.equal(tamperedRes.status, 403);
 
-    assert.throws(() => tokenMod.signDownloadToken('../../package.json', 'a@b.com', process.env.DOWNLOAD_TOKEN_SECRET));
+    assert.throws(() => tokenMod.signDownloadToken('../../package.json', process.env.DOWNLOAD_TOKEN_SECRET));
+    assert.throws(() => tokenMod.signDownloadToken('board-briefing-whos-liable.pdf', process.env.DOWNLOAD_TOKEN_SECRET));
     assert.equal(tokenMod.verifyDownloadToken('bad', process.env.DOWNLOAD_TOKEN_SECRET).valid, false);
 
     const expiredToken = tokenMod.signDownloadToken(
       'the-enterprise-ai-agent-failure-taxonomy.pdf',
-      'a@b.com',
       process.env.DOWNLOAD_TOKEN_SECRET,
       -10
     );
@@ -380,10 +380,13 @@ test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal
 
     const validToken = tokenMod.signDownloadToken(
       'the-enterprise-ai-agent-failure-taxonomy.pdf',
-      'a@b.com',
       process.env.DOWNLOAD_TOKEN_SECRET,
       300
     );
+    // SEC-05: Ensure download token payload contains zero email PII
+    const decodedPayload = Buffer.from(validToken.split('.')[0], 'base64url').toString('utf8');
+    assert.ok(!decodedPayload.includes('@') && !decodedPayload.includes('email'), 'Download token must not contain email PII');
+
     const okRes = await downloadMod.handler(
       new Request(`https://agentvos.ai/api/download?token=${encodeURIComponent(validToken)}`, { method: 'GET' })
     );
@@ -400,12 +403,59 @@ test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal
   }
 });
 
-test('Part I §7: SEO route registry covers core routes and excludes /404 fallback from canonicals', () => {
+test('SEC-03: failed upstream persistence does not trigger false-positive duplicate suppression', async () => {
+  submitMod._resetSecurityStoresForTest();
+  const payload = {
+    action: 'lead_capture',
+    data: {
+      name: 'Retry Lead',
+      email: 'retry@enterprise.com',
+      assetTitle: 'Failure Taxonomy',
+      assetType: 'Whitepaper',
+    },
+  };
+  const first = await submitMod.handler(
+    makeEvent({
+      headers: {
+        'content-type': 'application/json',
+        origin: 'https://agentvos.ai',
+        'x-nf-client-connection-ip': '198.51.100.99',
+      },
+      body: JSON.stringify(payload),
+    })
+  );
+  assert.equal(first.statusCode, 503);
+
+  const retry = await submitMod.handler(
+    makeEvent({
+      headers: {
+        'content-type': 'application/json',
+        origin: 'https://agentvos.ai',
+        'x-nf-client-connection-ip': '198.51.100.99',
+      },
+      body: JSON.stringify(payload),
+    })
+  );
+  assert.equal(retry.statusCode, 503, 'Failed submission must not be suppressed as a duplicate on retry');
+});
+
+test('Part I §7: SEO route registry covers core & insight routes and removes /insights/* soft-404 rewrite', () => {
   const routes = JSON.parse(fs.readFileSync('src/content/seoRoutes.json', 'utf8'));
   const paths = new Set(routes.map((r) => r.path));
-  for (const required of ['/', '/platform', '/industries/healthcare', '/trust-security', '/resources', '/book-demo']) {
+  for (const required of [
+    '/',
+    '/platform',
+    '/industries/healthcare',
+    '/trust-security',
+    '/resources',
+    '/book-demo',
+    '/insights/healthcare-prior-auth-review',
+  ]) {
     assert.ok(paths.has(required), `seoRoutes.json missing ${required}`);
   }
   const titles = new Set(routes.map((r) => r.title));
   assert.equal(titles.size, routes.length, 'Each SEO route must have a unique title');
+
+  const redirects = fs.readFileSync('public/_redirects', 'utf8');
+  assert.ok(!redirects.includes('/insights/*'), '_redirects must not wildcard-rewrite /insights/* to 200');
 });
