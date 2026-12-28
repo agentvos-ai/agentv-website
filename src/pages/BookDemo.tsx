@@ -177,7 +177,7 @@ export const BookDemo: React.FC = () => {
                     </span>
                     <div>
                       <strong className="text-ink-primary block">CI/CD release gate &amp; quantum-resistant evidence</strong>
-                      Define version-bound release criteria and inspect tamper-proof, post-quantum signed evidence bundles.
+                      Define version-bound release criteria and inspect cryptographically tamper-evident, optionally hybrid post-quantum signed evidence bundles.
                     </div>
                   </div>
                 </div>

@@ -125,9 +125,9 @@ export const PLATFORM_CODEBASE_METRICS = {
  * Deviation creates regulatory and evidentiary exposure.
  */
 export const CANONICAL_COPY_REGISTRY = {
-  /** Canonical description for the 27 isolated enterprise sandboxes */
+  /** Canonical description for the 26 isolated enterprise sandbox shim classes (33 adapter IDs/aliases) */
   simulationShims:
-    '27 isolated enterprise sandboxes support pre-deployment testing of downstream systems. The connector architecture is modular and extensible.',
+    '26 isolated enterprise sandbox shim classes (33 adapter IDs/aliases) support pre-deployment testing of downstream systems without touching live production records. The connector architecture is modular and extensible.',
 
   /** Canonical description for CI/CD release gating capability */
   inLoopGating:
@@ -188,7 +188,12 @@ export const CONNECTOR_CATEGORIES: readonly ConnectorCategoryMetric[] = [
     category: 'Enterprise GRC & Compliance Platforms',
     count: 4,
     description: 'Continuous compliance evidence sync and control assertion delivery.',
-    connectors: ['Vanta GRC', 'Drata Compliance', 'Sprinto Automation', 'Secureframe Security'],
+    connectors: [
+      'Vanta GRC (Built-in)',
+      'Drata Compliance (Built-in)',
+      'Sprinto Automation (Operator-configured)',
+      'Secureframe Security (Operator-configured)',
+    ],
     capabilityTier: 'Enterprise',
   },
   {
@@ -336,18 +341,18 @@ export const RESEARCH_BENCHMARKS: Record<string, ResearchBenchmark> = {
     secondaryMetric: '46% PoC Drop',
     headline: 'Enterprise AI Pilot Abandonment',
     approvedPublicCopy:
-      '42% of organizations report abandoning the majority of their AI initiatives; organizations abandon an average 46% of AI proof-of-concepts before production.',
+      '42% of organizations report abandoning the majority of their AI initiatives; organizations abandon an average 46% of AI proof-of-concepts before production (S&P Global Market Intelligence).',
     sourceOrganization: 'S&P Global Market Intelligence / 451 Research',
     publicationYear: 2025,
-    methodologyNotes: 'Survey of enterprise IT decision-makers evaluating generative and autonomous AI initiatives.',
+    methodologyNotes: 'Survey of enterprise IT decision-makers reporting project and POC abandonment across generative and autonomous AI initiatives.',
   },
   cyeraIncidentLandscape: {
     id: 'cyera_2026',
     primaryMetric: '188 of 344',
     secondaryMetric: '54.6% Non-Attacker',
-    headline: 'System-State Failures Without External Threat Actors',
+    headline: 'Agent-Inflicted Incidents Without External Attackers',
     approvedPublicCopy:
-      '188 of 344 verified enterprise AI incidents occurred without an external attacker, driven by configuration errors and system-state divergence.',
+      '188 of 344 verified enterprise AI incidents were agent-inflicted incidents occurring without an external attacker involvement (Cyera 2026).',
     sourceOrganization: 'Cyera Research',
     publicationYear: 2026,
     methodologyNotes: 'Empirical analysis of 7,246 publicly reported AI incidents filtered to 344 verified enterprise deployments.',

@@ -69,7 +69,7 @@ export const THEME_REGISTRY: Record<ThemeVariant, ThemeContent> = {
     coreValueDriver: 'Verifying actual downstream business outcomes and enforcing release gates before production.',
     proofMetric: '188 of 344',
     proofLabel:
-      'Verified enterprise AI incidents occurred without an external attacker, driven by configuration errors and system-state divergence (Cyera 2026). AgentV verifies what an agent actually accomplished, not merely what it reported accomplishing.',
+      'Verified enterprise AI incidents were agent-inflicted incidents without external attacker involvement (Cyera 2026). AgentV verifies what an agent actually accomplished, not merely what it reported accomplishing.',
     qualitativeAngle: 'Independent state verification and release assurance.',
   },
 

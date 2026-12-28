@@ -1,0 +1,170 @@
+[
+  {
+    "path": "/",
+    "title": "AgentV | Enterprise AI Verification & Release Assurance",
+    "description": "AgentV is the independent verification and release assurance infrastructure for mission-critical enterprise AI agents. Verify business outcomes, enforce release criteria, and generate cryptographic evidence before production.",
+    "heading": "Verify before you deploy. Scale AI with evidence.",
+    "summary": "Stress-test AI agents against real-world business failure modes. Independently verify business outcomes, enforce release criteria, and generate audit-grade evidence before production.",
+    "priority": "1.0"
+  },
+  {
+    "path": "/platform",
+    "title": "AgentV Platform | Verification Runtime & Enterprise Control Plane",
+    "description": "Explore the AgentV Verification Runtime (Apache 2.0) and Enterprise Control Plane: isolated enterprise sandboxes, risk-adaptive stress testing, CI/CD release gating, and signed audit evidence.",
+    "heading": "AgentV Platform: Verification Runtime & Enterprise Control Plane",
+    "summary": "Standardize pre-deployment workflow verification, mutation campaigns, enforceable release gates, and signed evidence custody across your enterprise AI estate.",
+    "priority": "0.9"
+  },
+  {
+    "path": "/how-verification-works",
+    "title": "How Verification Works | AgentV Independent State Verification",
+    "description": "See how AgentV verifies actual downstream business state rather than relying on agent self-reports or surface-level LLM traces.",
+    "heading": "How Independent Business Workflow Verification Works",
+    "summary": "Compare agent self-reported completion against authoritative downstream state parity, mutation stress testing, and cryptographically signed release decisions.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/solutions/production-readiness",
+    "title": "Pre-Deployment Verification & CI/CD Release Gating | AgentV",
+    "description": "Accelerate pilot-to-production approvals by turning business workflow verification into enforceable CI/CD release gates.",
+    "heading": "Pre-Deployment Verification & CI/CD Release Gating",
+    "summary": "Bind every agent release to verifiable business outcomes and deterministic policy criteria before production deployment.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/solutions/risk-compliance",
+    "title": "Compliance Assurance & Human Oversight | AgentV",
+    "description": "Obtain traceable, cryptographically tamper-evident evidence of control effectiveness, policy boundaries, and human oversight.",
+    "heading": "Compliance Assurance & Human-in-the-Loop Governance",
+    "summary": "Map automated verification runs to regulatory controls and deliver signed evidence bundles to GRC platforms and internal audit.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/solutions/continuous-assurance",
+    "title": "Agent Stress Testing & Continuous Release Assurance | AgentV",
+    "description": "Expose silent state divergence and edge-case failures through adversarial, operational, and regulatory mutation campaigns.",
+    "heading": "Risk-Adaptive Agent Stress Testing & Continuous Assurance",
+    "summary": "Continuously validate autonomous workflows against 70+ adversarial, operational, and regulatory stress-test scenarios before regressions ship.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/industries/healthcare",
+    "title": "Healthcare AI Agent Verification | Prior Auth & EHR Parity | AgentV",
+    "description": "Verify healthcare prior authorization, claims adjudication, adverse determinations, clinician oversight, and PHI handling under CMS-0057-F.",
+    "heading": "Healthcare: Providers & Payers AI Verification",
+    "summary": "Enforce longitudinal EHR parity, clinician review gating, and auditable adverse-determination evidence for autonomous healthcare workflows.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/industries/insurance",
+    "title": "Insurance AI Agent Verification | Claims & Underwriting | AgentV",
+    "description": "Verify insurance claims processing, underwriting decisions, fraud investigations, and delegated decision authority before production release.",
+    "heading": "Insurance Claims & Underwriting AI Verification",
+    "summary": "Validate policy-limit enforcement, reserve integrity, and delegated authority boundaries across autonomous insurance workflows.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/industries/financial-services",
+    "title": "Banking & Financial Services AI Verification | KYC/AML & Payments | AgentV",
+    "description": "Verify KYC/AML, payment processing, lending, transaction integrity, and dispute resolution workflows with audit-grade cryptographic evidence.",
+    "heading": "Banking & Financial Services AI Verification",
+    "summary": "Prevent silent ledger divergence, unauthorized disbursements, and supervisory control gaps in regulated financial AI agents.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/industries/telecom",
+    "title": "Telecom AI Agent Verification | Provisioning & Billing | AgentV",
+    "description": "Verify telecom service provisioning, billing adjustments, network operations, and customer-service automation before production release.",
+    "heading": "Telecom Provisioning & Network Operations AI Verification",
+    "summary": "Catch multi-turn privilege escalation, billing state drift, and provisioning mismatches prior to subscriber impact.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/industries/critical-infrastructure",
+    "title": "Critical Infrastructure AI Verification | NERC CIP-010-4 | AgentV",
+    "description": "Enforce configuration change verification and safety boundaries for automated grid and critical infrastructure workflows.",
+    "heading": "Critical Infrastructure & Utilities AI Verification",
+    "summary": "Support NERC CIP-010-4 change-management discipline and deterministic safety gating for operational technology AI agents.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/industries/public-sector",
+    "title": "Public Sector AI Agent Verification | Auditable Governance | AgentV",
+    "description": "Deliver traceable, cryptographically signed verification evidence and human oversight controls for public sector AI deployments.",
+    "heading": "Public Sector AI Verification & Release Assurance",
+    "summary": "Enforce statutory eligibility parity, privacy boundaries, and independently inspectable audit bundles for government AI workflows.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/partners",
+    "title": "Partner Ecosystem & Open Standards | AgentV",
+    "description": "Explore AgentV ecosystem integrations, Advanced AI Society Founding Contributor leadership, and EU AI Pact alignment.",
+    "heading": "AgentV Partner Ecosystem & Open Standards",
+    "summary": "Integrating independent workflow verification across GRC, observability, identity, and cloud-native infrastructure ecosystems.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/trust-security",
+    "title": "Enterprise Trust Center & Security Architecture | AgentV",
+    "description": "Review AgentV cryptographic assurance (Ed25519, SHA3-256, configurable ML-DSA-65), WORM custody, SAML/OIDC/SCIM, tenant isolation, and deployment readiness.",
+    "heading": "Enterprise Trust Center & Security Architecture",
+    "summary": "Procurement-ready documentation covering cryptographically tamper-evident evidence sealing, identity federation, tenant isolation, and VPC/air-gapped deployment.",
+    "priority": "0.9"
+  },
+  {
+    "path": "/insights",
+    "title": "Risk Monitor & Intelligence Hub | AgentV",
+    "description": "Enterprise AI release assurance research, 2027 buyer guides, regulatory control mappings, and failure taxonomy briefings.",
+    "heading": "AgentV Risk Monitor & Intelligence Hub",
+    "summary": "Research findings, regulatory guidance (CMS-0057-F, NERC CIP-010-4, OWASP LLM06), and enterprise AI release assurance guides.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/resources",
+    "title": "Resources, Whitepapers & Sample Verification Reports | AgentV",
+    "description": "Access the 2027 Buyer's Guide, architecture whitepapers, readiness self-assessment, and interactive Ed25519 sample verification reports.",
+    "heading": "Enterprise Resources & Sample Verification Reports",
+    "summary": "Download executive briefs, inspect live Ed25519-verified evidence bundles, and run the readiness self-assessment.",
+    "priority": "0.8"
+  },
+  {
+    "path": "/company",
+    "title": "About AgentV | Enterprise AI Verification Infrastructure",
+    "description": "Learn about AgentV's mission to build independent verification and release assurance infrastructure for enterprise AI.",
+    "heading": "About AgentV",
+    "summary": "Building the independent verification OS so enterprises can deploy consequential AI agents with verifiable evidence.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/docs",
+    "title": "Documentation & Runtime Reference | AgentV",
+    "description": "Reference documentation for the open-source AgentV Runtime CLI, scenario authoring, state assertions, and CI/CD release gates.",
+    "heading": "AgentV Verification Runtime Documentation",
+    "summary": "Author scenarios, run isolated sandbox simulations, verify downstream state, and enforce CI/CD release gates.",
+    "priority": "0.7"
+  },
+  {
+    "path": "/book-demo",
+    "title": "Request Enterprise Demo & Workflow Review | AgentV",
+    "description": "Schedule a 30-minute technical workflow verification session with AgentV solutions engineering or submit your architecture brief.",
+    "heading": "Request an Enterprise Verification Demo",
+    "summary": "Book a 30-minute architecture review via Cal.com or submit your target workflow for pre-deployment verification scoping.",
+    "priority": "0.9"
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Policy & Sub-Processors | AgentV",
+    "description": "AgentV privacy policy, consent controls, sub-processor disclosures, data retention, and privacy contact.",
+    "heading": "AgentV Privacy Policy",
+    "summary": "First-party consent enforcement, sub-processor transparency, and data handling practices.",
+    "priority": "0.4"
+  },
+  {
+    "path": "/terms",
+    "title": "Terms of Use | AgentV",
+    "description": "Terms governing use of the AgentV website and public evaluation materials.",
+    "heading": "AgentV Terms of Use",
+    "summary": "Legal terms governing access to AgentV public documentation and web properties.",
+    "priority": "0.4"
+  }
+]

@@ -16,6 +16,8 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     clarity?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+    umami?: { track: (eventName: string, data?: Record<string, unknown>) => void };
+    plausible?: (eventName: string, options?: { props?: Record<string, unknown> }) => void;
   }
 }
 
@@ -227,6 +229,45 @@ export function loadAnalyticsVendors(preferences: ConsentPreferences): void {
     script.id = 'agentv-clarity-script';
     script.async = true;
     script.src = `https://www.clarity.ms/tag/${clarityId}`;
+    document.head.appendChild(script);
+  }
+
+  // Open-source privacy-friendly analytics (Umami & Plausible)
+  const umamiWebsiteId =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_UMAMI_WEBSITE_ID) || '';
+  const umamiScriptUrl =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_UMAMI_SCRIPT_URL) || '';
+
+  if (
+    preferences.analytics &&
+    umamiWebsiteId &&
+    umamiScriptUrl &&
+    !document.getElementById('agentv-umami-script')
+  ) {
+    const script = document.createElement('script');
+    script.id = 'agentv-umami-script';
+    script.defer = true;
+    script.src = umamiScriptUrl;
+    script.setAttribute('data-website-id', umamiWebsiteId);
+    document.head.appendChild(script);
+  }
+
+  const plausibleDomain =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_PLAUSIBLE_DOMAIN) || '';
+  const plausibleScriptUrl =
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_PLAUSIBLE_SCRIPT_URL) ||
+    'https://plausible.io/js/script.js';
+
+  if (
+    preferences.analytics &&
+    plausibleDomain &&
+    !document.getElementById('agentv-plausible-script')
+  ) {
+    const script = document.createElement('script');
+    script.id = 'agentv-plausible-script';
+    script.defer = true;
+    script.src = plausibleScriptUrl;
+    script.setAttribute('data-domain', plausibleDomain);
     document.head.appendChild(script);
   }
 }

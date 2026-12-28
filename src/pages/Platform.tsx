@@ -44,9 +44,9 @@ const ARCHITECTURE_NODES: readonly ArchitectureNode[] = [
     stepNumber: '03',
     title: 'Isolated enterprise sandboxes',
     category: 'State Virtualization',
-    summary: '27 isolated enterprise system sandboxes evaluate proposed agent actions without touching live production records.',
+    summary: '26 isolated enterprise sandbox shim classes (33 adapter IDs/aliases) evaluate proposed agent actions without touching live production records.',
     technicalSpecification: 'Ephemeral state containers simulating CRM, ERP, EHR, billing, and vector database APIs without mutating live production records.',
-    protocolTag: '27 Sandboxes',
+    protocolTag: '26 Shim Classes / 33 IDs',
   },
   {
     id: 'engine',
@@ -72,7 +72,7 @@ const ARCHITECTURE_NODES: readonly ArchitectureNode[] = [
     title: 'Cryptographic audit vault',
     category: 'Evidentiary Custody',
     summary: 'Produces signed, replayable verification bundles for internal audit, GRC platforms, and regulatory examination.',
-    technicalSpecification: 'Generates Ed25519, SHA3-256, and post-quantum ML-DSA-65 signed artifacts with WORM-ready custody and offline verification.',
+    technicalSpecification: 'Generates Ed25519 and SHA3-256 signed artifacts with configurable hybrid post-quantum ML-DSA-65 signing, WORM-ready custody under configured retention controls, and offline verification.',
     protocolTag: 'Ed25519 / ML-DSA-65',
   },
 ];
@@ -101,7 +101,7 @@ const DEPLOYMENT_OPTIONS: readonly DeploymentOption[] = [
     dataSovereignty: 'In-perimeter execution; data remains within customer network',
     connectivityProfile: 'Private VPC endpoints & internal service mesh routing',
     complianceBadge: 'Private Infrastructure',
-    summary: 'AgentV verification workers and isolated enterprise sandboxes deploy into your Kubernetes cluster or VPC via Terraform and Helm, keeping execution traces and business state inside your perimeter.',
+    summary: 'AgentV verification workers and isolated enterprise sandboxes deploy into your Kubernetes cluster or VPC using standard container manifests and Helm/IaC templates, with environment-specific qualification.',
     technicalSpecification: 'Orchestrated via Kubernetes (EKS, GKE, AKS) or air-gapped private clusters. Uses database-level tenant isolation and immutable (WORM) audit storage.',
     infrastructurePrerequisites: [
       'Kubernetes 1.28+ cluster or private container runtime',

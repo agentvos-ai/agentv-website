@@ -1,3 +1,10 @@
 /api/submit /.netlify/functions/submit 200!
 /api/download /.netlify/functions/download 200!
-/* /index.html 200
+/insights/* /insights/index.html 200
+/risk-monitor/* /insights/index.html 200
+/contact /book-demo 301
+/pricing /platform#packaging 301
+/solution /solutions/production-readiness 301
+/model-wars /insights 301
+/leaderboard /resources 301
+/* /404.html 404

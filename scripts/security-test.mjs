@@ -406,3 +406,13 @@ test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal
     else process.env.DOWNLOAD_TOKEN_SECRET = prevSecret;
   }
 });
+
+test('Part I §7: SEO route registry covers core routes and excludes /404 fallback from canonicals', () => {
+  const routes = JSON.parse(fs.readFileSync('src/content/seoRoutes.json', 'utf8'));
+  const paths = new Set(routes.map((r) => r.path));
+  for (const required of ['/', '/platform', '/industries/healthcare', '/trust-security', '/resources', '/book-demo']) {
+    assert.ok(paths.has(required), `seoRoutes.json missing ${required}`);
+  }
+  const titles = new Set(routes.map((r) => r.title));
+  assert.equal(titles.size, routes.length, 'Each SEO route must have a unique title');
+});

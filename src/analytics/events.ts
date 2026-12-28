@@ -19,6 +19,8 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     clarity?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+    umami?: { track: (eventName: string, data?: Record<string, unknown>) => void };
+    plausible?: (eventName: string, options?: { props?: Record<string, unknown> }) => void;
   }
 }
 
@@ -160,7 +162,15 @@ export function dispatchTelemetry(
       window.clarity('event', eventName);
     }
 
-    // 3. Dispatch client-side custom event for developer tooling or local test harnesses
+    // 3. Open-Source Privacy-First Analytics (Umami & Plausible)
+    if (window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(eventName, payload);
+    }
+    if (typeof window.plausible === 'function') {
+      window.plausible(eventName, { props: payload });
+    }
+
+    // 4. Dispatch client-side custom event for developer tooling or local test harnesses
     window.dispatchEvent(
       new CustomEvent('agentv:telemetry', {
         detail: {

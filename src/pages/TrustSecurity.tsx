@@ -18,13 +18,13 @@ interface TrustCategoryCard {
 const TRUST_CATEGORIES: readonly TrustCategoryCard[] = [
   {
     id: 'cryptographic-assurance',
-    category: 'Tamper-Proof & Post-Quantum Evidence',
+    category: 'Cryptographically Tamper-Evident & Post-Quantum Evidence',
     title: 'Quantum-Resistant Audit Sealing',
     summary:
-      'Every verification run and release approval is sealed against tampering today and protected against future quantum-computing threats for long-term regulatory retention.',
+      'Verification runs and release approvals are sealed with Ed25519 and SHA3-256, with configurable hybrid NIST ML-DSA-65 signing for long-term regulatory retention.',
     capabilities: [
-      'NIST-standardized post-quantum signatures (ML-DSA-65) for future-proof audit archives',
-      'Tamper-evident digital sealing and integrity hashing (Ed25519 and SHA3-256)',
+      'Configurable hybrid post-quantum signatures (NIST ML-DSA-65) alongside Ed25519',
+      'Cryptographically tamper-evident digital sealing and integrity hashing (Ed25519 and SHA3-256)',
       'Independently verifiable evidence bundles for internal audit and external examiners',
     ],
   },
@@ -33,7 +33,7 @@ const TRUST_CATEGORIES: readonly TrustCategoryCard[] = [
     category: 'Evidence Integrity',
     title: 'WORM Storage, Custody & Offline Verification',
     summary:
-      'Verification artifacts are persisted with immutable custody controls so internal audit and external examiners can verify evidence independently.',
+      'Verification artifacts are persisted with immutable custody under configured retention controls so internal audit and external examiners can verify evidence independently.',
     capabilities: [
       'Write-Once-Read-Many (WORM) object lock compatibility (AWS S3 & MinIO)',
       'Chain-of-custody metadata binding agent version, scenario hash, and approver identity',
@@ -71,7 +71,7 @@ const TRUST_CATEGORIES: readonly TrustCategoryCard[] = [
     summary:
       'Deploy AgentV inside your own cloud VPC, private Kubernetes cluster, or air-gapped enclave with zero external data egress.',
     capabilities: [
-      'Helm and Terraform deployment for AWS EKS, GCP GKE, Azure AKS, and OpenShift',
+      'Container manifests and Helm/IaC deployment templates for AWS EKS, GCP GKE, Azure AKS, and OpenShift (target-specific qualification performed per environment)',
       'Air-gapped private cluster support with local artifact registries and MinIO WORM',
       'TLS 1.3 and mutual TLS (mTLS) across internal control-plane services',
     ],
@@ -103,9 +103,9 @@ const QUALIFICATION_MATRIX: readonly QualificationRow[] = [
     details: 'Available in the Apache 2.0 open-source runtime for scenario authoring, state checks, and local/CI execution.',
   },
   {
-    area: 'Tamper-Proof & Post-Quantum Evidence Sealing (NIST ML-DSA-65, Ed25519, SHA3-256)',
+    area: 'Cryptographically Tamper-Evident & Post-Quantum Evidence Sealing (Ed25519, SHA3-256, configurable ML-DSA-65)',
     status: 'Available Now',
-    details: 'Implemented in the evidence pipeline for quantum-resistant, tamper-evident verification bundles and deterministic replay.',
+    details: 'Implemented in the evidence pipeline for cryptographically tamper-evident verification bundles and deterministic replay, with configurable hybrid ML-DSA-65 signing.',
   },
   {
     area: 'Identity & Isolation (SSO SAML/OIDC, SCIM 2.0, RBAC, Multi-Tenant Isolation)',
@@ -156,7 +156,7 @@ export const TrustSecurity: React.FC = () => {
               Security, cryptographic evidence, and deployment architecture
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              Designed for regulated enterprise procurement. Review our tamper-proof, post-quantum evidence sealing, immutable storage custody, identity federation, tenant isolation, and deployment readiness.
+              Designed for regulated enterprise procurement. Review our cryptographically tamper-evident, configurable post-quantum evidence sealing, immutable storage under configured retention controls, identity federation, tenant isolation, and deployment readiness.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
