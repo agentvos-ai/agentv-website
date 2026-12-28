@@ -34,7 +34,7 @@ const CATEGORY_COMPARISON = [
     dimension: 'Audit & compliance artifact',
     evaluation: 'Ad-hoc notebook or CSV exports.',
     observability: 'Ephemeral log streams without cryptographic custody.',
-    verification: 'Tamper-proof, quantum-resistant evidence bundles built for long-term audit retention (NIST post-quantum ML-DSA-65).',
+    verification: 'Cryptographically tamper-evident evidence bundles (Ed25519, SHA3-256, and configurable NIST post-quantum ML-DSA-65) under configured retention controls.',
   },
 ] as const;
 
@@ -122,16 +122,23 @@ export const EconomicBottleneck: React.FC = () => {
               </div>
 
               <h3 className="text-lg font-bold text-ink-primary mb-2">
-                Production approval is the bottleneck
+                Enterprise AI pilot-to-production attrition
               </h3>
 
               <p className="text-sm text-ink-secondary leading-relaxed">
-                42% of organizations report abandoning the majority of their AI initiatives; organizations abandon an average 46% of AI proof-of-concepts before production.
+                42% of organizations report abandoning the majority of their AI initiatives; organizations abandon an average 46% of AI proof-of-concepts before production (S&amp;P Global Market Intelligence).
               </p>
             </div>
 
             <div className="pt-4 mt-6 border-t border-border-light text-xs font-mono text-ink-muted">
-              Source: S&amp;P Global Market Intelligence / 451 Research Enterprise AI Survey
+              <a
+                href="https://www.spglobal.com/market-intelligence/en/news-insights/research/ai-experiences-rapid-adoption-but-with-mixed-outcomes-highlights-from-vote-ai-machine-learning"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-emerald underline decoration-border-light-strong underline-offset-2 transition-colors"
+              >
+                Source: S&amp;P Global Market Intelligence / 451 Research Enterprise AI Survey ↗
+              </a>
             </div>
           </div>
 
@@ -153,16 +160,23 @@ export const EconomicBottleneck: React.FC = () => {
               </div>
 
               <h3 className="text-lg font-bold text-ink-primary mb-2">
-                Silent state failures without external attackers
+                Agent-inflicted incidents without external attackers
               </h3>
 
               <p className="text-sm text-ink-secondary leading-relaxed">
-                188 of 344 verified enterprise AI incidents occurred without an external attacker, driven by configuration errors and system-state divergence.
+                188 of 344 verified enterprise AI incidents involved agent-inflicted damage without external attacker involvement (Cyera 2026).
               </p>
             </div>
 
             <div className="pt-4 mt-6 border-t border-border-light text-xs font-mono text-ink-muted">
-              Source: Cyera Empirical AI Threat Landscape Report
+              <a
+                href="https://www.cyera.com/research"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-brand-emerald underline decoration-border-light-strong underline-offset-2 transition-colors"
+              >
+                Source: Cyera Empirical AI Threat Landscape Report ↗
+              </a>
             </div>
           </div>
         </div>

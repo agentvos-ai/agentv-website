@@ -120,7 +120,7 @@ const DEPLOYMENT_OPTIONS: readonly DeploymentOption[] = [
     connectivityProfile: 'Dedicated regional interconnect over TLS 1.3 / mTLS',
     complianceBadge: 'Dedicated Tenancy',
     summary: 'Hosted in dedicated single-tenant cloud enclaves managed by AgentV, providing tenant separation from other organizations while offloading operational maintenance.',
-    technicalSpecification: 'Isolated container instances backed by cloud KMS/HSM key partitioning for Ed25519, SHA3-256, and ML-DSA-65 signing.',
+    technicalSpecification: 'Isolated container instances with tenant-scoped key management (cloud KMS / customer-managed keys, with HSM integration qualified per target environment) for Ed25519, SHA3-256, and configurable hybrid ML-DSA-65 signing.',
     infrastructurePrerequisites: [
       'Outbound TLS 1.3 / mTLS connectivity',
       'SAML 2.0 / OIDC identity provider integration',

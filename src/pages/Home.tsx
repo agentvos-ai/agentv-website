@@ -3,7 +3,6 @@ import { Hero } from '../components/marketing/Hero';
 import { TrustStrip } from '../components/marketing/TrustStrip';
 import { EconomicBottleneck } from '../components/marketing/EconomicBottleneck';
 import { ControlPlaneOverview } from '../components/marketing/ControlPlaneOverview';
-import { VerificationLoop } from '../components/marketing/VerificationLoop';
 import { BuyerPersonaMatrix } from '../components/marketing/BuyerPersonaMatrix';
 import { RiskMonitorFeed } from '../components/marketing/RiskMonitorFeed';
 
@@ -74,14 +73,11 @@ export const Home: React.FC = () => {
       {/* 4. White: Six Capability Pillars */}
       <ControlPlaneOverview />
 
-      {/* 5. Deep Navy: The AgentV Assurance Lifecycle */}
-      <VerificationLoop />
-
-      {/* 6. Off-White: Six Enterprise Buyer ICPs */}
+      {/* 5. Off-White: Interactive Enterprise Stakeholder Selector */}
       <BuyerPersonaMatrix />
 
-      {/* 7. White: Five Regulated Industry Verticals */}
-      <section className="bg-white text-ink-primary py-16 lg:py-24 border-b border-border-light">
+      {/* 6. White: Six Regulated Industry Verticals */}
+      <section className="bg-white text-ink-primary py-14 lg:py-16 border-b border-border-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
             <span className="inline-flex items-center px-3 py-1 rounded-md bg-surface-muted border border-border-light text-brand-emerald font-mono text-xs font-semibold uppercase tracking-wider mb-4">
@@ -125,8 +121,8 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 8. Off-White: Open-Core Packaging Preview (Runtime vs Control Plane) */}
-      <section className="bg-surface-muted text-ink-primary py-16 lg:py-24 border-b border-border-light">
+      {/* 7. Off-White: Open-Core Packaging Preview (Runtime vs Control Plane) */}
+      <section className="bg-surface-muted text-ink-primary py-14 lg:py-16 border-b border-border-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <span className="inline-flex items-center px-3 py-1 rounded-md bg-white border border-border-light text-brand-blue font-mono text-xs font-semibold uppercase tracking-wider mb-4">
@@ -194,8 +190,8 @@ export const Home: React.FC = () => {
       {/* 9. White: Intelligence Hub */}
       <RiskMonitorFeed />
 
-      {/* 10. Deep Navy: Final Conversion CTA */}
-      <section className="bg-surface-navy text-white py-16 lg:py-24">
+      {/* 9. Deep Navy: Final Conversion CTA */}
+      <section className="bg-surface-navy text-white py-14 lg:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight mb-4">
             Verify before you deploy. Scale AI with evidence.

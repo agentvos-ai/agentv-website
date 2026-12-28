@@ -352,7 +352,7 @@ export const RESEARCH_BENCHMARKS: Record<string, ResearchBenchmark> = {
     secondaryMetric: '54.6% Non-Attacker',
     headline: 'Agent-Inflicted Incidents Without External Attackers',
     approvedPublicCopy:
-      '188 of 344 verified enterprise AI incidents were agent-inflicted incidents occurring without an external attacker involvement (Cyera 2026).',
+      '188 of 344 verified enterprise AI incidents were agent-inflicted incidents occurring without external attacker involvement (Cyera 2026).',
     sourceOrganization: 'Cyera Research',
     publicationYear: 2026,
     methodologyNotes: 'Empirical analysis of 7,246 publicly reported AI incidents filtered to 344 verified enterprise deployments.',
