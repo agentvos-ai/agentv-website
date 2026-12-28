@@ -1,6 +1,8 @@
 export interface SubmissionResult {
   readonly success: boolean;
   readonly error?: string;
+  readonly downloadUrl?: string;
+  readonly expiresInSeconds?: number;
 }
 
 export interface NewsletterPayload {
@@ -16,6 +18,7 @@ export interface LeadCapturePayload {
   readonly role?: string;
   readonly assetTitle: string;
   readonly assetType: string;
+  readonly assetFile?: string;
   readonly _hp?: string;
 }
 
@@ -38,6 +41,8 @@ async function postToSubmitFunction(action: string, data: unknown): Promise<Subm
     const result = (await response.json().catch(() => ({}))) as {
       success?: boolean;
       error?: string;
+      downloadUrl?: string;
+      expiresInSeconds?: number;
     };
 
     if (!response.ok || !result.success) {
@@ -47,7 +52,11 @@ async function postToSubmitFunction(action: string, data: unknown): Promise<Subm
       };
     }
 
-    return { success: true };
+    return {
+      success: true,
+      downloadUrl: result.downloadUrl,
+      expiresInSeconds: result.expiresInSeconds,
+    };
   } catch (err) {
     console.error(`Submission error [${action}]:`, err);
     return {
@@ -82,6 +91,7 @@ export function captureLead(payload: LeadCapturePayload): Promise<SubmissionResu
     role: payload.role?.trim() || '',
     assetTitle: payload.assetTitle,
     assetType: payload.assetType,
+    assetFile: payload.assetFile || '',
     _hp: payload._hp ?? '',
   });
 }

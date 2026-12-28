@@ -1,5 +1,10 @@
 import Airtable from 'airtable';
 import { z } from 'zod';
+import {
+  DOWNLOAD_TOKEN_TTL_SECONDS,
+  isSafeAssetFilename,
+  signDownloadToken,
+} from './_lib/downloadToken';
 
 export interface NetlifyEvent {
   readonly httpMethod: string;
@@ -55,6 +60,7 @@ const LeadCaptureSchema = z.object({
   role: optionalText(120),
   assetTitle: safeText(220),
   assetType: safeText(80),
+  assetFile: optionalText(220),
   _hp: z.string().max(0).optional(),
 });
 
@@ -284,9 +290,21 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
         if (!parsed.success) {
           return jsonResponse(400, { success: false, error: 'Valid name, email, and asset metadata are required.' }, origin);
         }
+
+        const buildLeadPayload = (extra: Record<string, unknown> = {}): Record<string, unknown> => {
+          const basePayload: Record<string, unknown> = { success: true, ...extra };
+          const signingSecret = process.env.DOWNLOAD_TOKEN_SECRET;
+          if (signingSecret && parsed.data.assetFile && isSafeAssetFilename(parsed.data.assetFile)) {
+            const token = signDownloadToken(parsed.data.assetFile, parsed.data.email, signingSecret);
+            basePayload.downloadUrl = `/api/download?token=${encodeURIComponent(token)}`;
+            basePayload.expiresInSeconds = DOWNLOAD_TOKEN_TTL_SECONDS;
+          }
+          return basePayload;
+        };
+
         const dedupeKey = `lead:${parsed.data.email.toLowerCase()}:${parsed.data.assetTitle}`;
         if (isDuplicateSubmission(dedupeKey, now)) {
-          return jsonResponse(200, { success: true, duplicateSuppressed: true }, origin);
+          return jsonResponse(200, buildLeadPayload({ duplicateSuppressed: true }), origin);
         }
         if (!apiKey || !baseId) {
           return jsonResponse(503, { success: false, error: 'Submission service temporarily unavailable.' }, origin);
@@ -305,7 +323,7 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
             },
           },
         ]);
-        break;
+        return jsonResponse(200, buildLeadPayload(), origin);
       }
 
       case 'contact': {

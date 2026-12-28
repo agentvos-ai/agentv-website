@@ -27,8 +27,18 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const [signedDownload, setSignedDownload] = useState<{ assetTitle: string; url: string } | null>(null);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const signedDownloadUrl = signedDownload?.assetTitle === assetTitle ? signedDownload.url : null;
+
+  const handleClose = useCallback(() => {
+    setStatus('idle');
+    setErrorMessage(null);
+    setSignedDownload(null);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -39,22 +49,24 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
     return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, onClose]);
 
-  const triggerDownload = useCallback(() => {
-    if (!downloadUrl) return;
+  const triggerDownload = useCallback((overrideUrl?: string) => {
+    const targetUrl = overrideUrl || signedDownloadUrl || downloadUrl;
+    if (!targetUrl) return;
     const link = document.createElement('a');
-    link.href = downloadUrl;
-    link.download = fileName || downloadUrl.split('/').pop() || 'agentv-resource';
+    link.href = targetUrl;
+    link.download = fileName || targetUrl.split('/').pop() || 'agentv-resource';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     onSuccessDownload?.();
-  }, [downloadUrl, fileName, onSuccessDownload]);
+  }, [signedDownloadUrl, downloadUrl, fileName, onSuccessDownload]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
     setStatus('submitting');
 
+    const assetFile = fileName || downloadUrl?.split('/').pop() || '';
     const result = await captureLead({
       name,
       email,
@@ -62,12 +74,15 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
       role,
       assetTitle,
       assetType,
+      assetFile,
       _hp: honeypot,
     });
 
     if (result.success) {
+      const resolvedUrl = result.downloadUrl || downloadUrl || null;
+      setSignedDownload(resolvedUrl ? { assetTitle, url: resolvedUrl } : null);
       setStatus('success');
-      triggerDownload();
+      triggerDownload(resolvedUrl || undefined);
     } else {
       setStatus('error');
       setErrorMessage(result.error || 'Unable to process request. Please try again.');
@@ -82,7 +97,7 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
       aria-modal="true"
       aria-labelledby="lead-capture-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-navy/70 backdrop-blur-sm"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         className="bg-white border border-border-light rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative"
@@ -90,7 +105,7 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
       >
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           aria-label="Close download modal"
           className="absolute top-5 right-5 p-1.5 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-surface-muted transition-colors"
         >
@@ -111,10 +126,10 @@ export const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
               Your download for <strong className="text-ink-primary">{assetTitle}</strong> has started. If it did not start automatically, use the button below.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              {downloadUrl && (
+              {(signedDownloadUrl || downloadUrl) && (
                 <button
                   type="button"
-                  onClick={triggerDownload}
+                  onClick={() => triggerDownload()}
                   className="px-5 py-2.5 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-surface-navy-overlay transition-colors"
                 >
                   Download file

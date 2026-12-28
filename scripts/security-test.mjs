@@ -7,7 +7,11 @@ import crypto from 'node:crypto';
 import ts from 'typescript';
 
 const tmpDir = fs.mkdtempSync(path.join(process.cwd(), '.sec-test-'));
+const libDir = path.join(tmpDir, '_lib');
+fs.mkdirSync(libDir, { recursive: true });
+const tokenOut = path.join(libDir, 'downloadToken.mjs');
 const submitOut = path.join(tmpDir, 'submit.mjs');
+const downloadOut = path.join(tmpDir, 'download.mjs');
 const cryptoOut = path.join(tmpDir, 'sampleEvidenceCrypto.mjs');
 
 function transpileToEsm(srcPath, outPath) {
@@ -19,13 +23,22 @@ function transpileToEsm(srcPath, outPath) {
       esModuleInterop: true,
     },
   });
-  fs.writeFileSync(outPath, result.outputText, 'utf8');
+  // Ensure relative extensionless imports resolve in Node ESM
+  const rewritten = result.outputText.replace(
+    /from\s+(['"])(\.\/_lib\/downloadToken)\1/g,
+    'from $1$2.mjs$1'
+  );
+  fs.writeFileSync(outPath, rewritten, 'utf8');
 }
 
+transpileToEsm('netlify/functions/_lib/downloadToken.ts', tokenOut);
 transpileToEsm('netlify/functions/submit.ts', submitOut);
+transpileToEsm('netlify/functions/download.ts', downloadOut);
 transpileToEsm('src/lib/sampleEvidenceCrypto.ts', cryptoOut);
 
+const tokenMod = await import(pathToFileURL(tokenOut).href);
 const submitMod = await import(pathToFileURL(submitOut).href);
+const downloadMod = await import(pathToFileURL(downloadOut).href);
 const cryptoMod = await import(pathToFileURL(cryptoOut).href);
 
 test.after(() => {
@@ -295,6 +308,7 @@ test('SEC-04/05/08: static CSP, redirects, and centralized telemetry checks', ()
 
   const redirects = fs.readFileSync('public/_redirects', 'utf8').trim().split(/\r?\n/);
   assert.ok(redirects[0].startsWith('/api/submit'), '_redirects must map /api/submit before SPA fallback');
+  assert.ok(redirects[1].startsWith('/api/download'), '_redirects must map /api/download before SPA fallback');
 
   function walk(dir) {
     const out = [];
@@ -309,5 +323,86 @@ test('SEC-04/05/08: static CSP, redirects, and centralized telemetry checks', ()
   for (const file of nonAnalyticsFiles) {
     const content = fs.readFileSync(file, 'utf8');
     assert.ok(!content.includes('gtag('), `Direct gtag() call found outside src/analytics/: ${file}`);
+  }
+});
+
+test('SEC-06: signed download endpoint enforces HMAC tokens, TTL, path traversal, and removes gated PDFs from public/', async () => {
+  const gatedPdfs = [
+    'enterprise-agentic-ai-stack-architecture-executive-deck.pdf',
+    'agentv-mcp-servers-whitepaper.pdf',
+    'enterprise-agentic-governance-stack-marketecture-agentv-os.pdf',
+    'enterprise-agentic-sdlc-marketecture-agentv-os.pdf',
+    'the-verification-crisis-blocking-enterprise-scale-ai-adoption.pdf',
+    'silent-state-divergence-whitepaper.pdf',
+    'agentv-verification-os-cto-technical-paper.pdf',
+    'agentv-mutation-framework-whitepaper.pdf',
+    'the-enterprise-ai-agent-failure-taxonomy.pdf',
+    'invisible-failures.pdf',
+    'production-confidence-case-study.pdf',
+    'reliability-gap-case-study.pdf',
+    'board-briefing-whos-liable.pdf',
+  ];
+
+  for (const pdf of gatedPdfs) {
+    assert.equal(
+      fs.existsSync(path.join('public', 'documents', pdf)),
+      false,
+      `Gated PDF must not remain in public/documents/: ${pdf}`
+    );
+    assert.equal(
+      fs.existsSync(path.join('private', 'documents', pdf)),
+      true,
+      `Gated PDF missing from private/documents/: ${pdf}`
+    );
+  }
+
+  const prevSecret = process.env.DOWNLOAD_TOKEN_SECRET;
+  process.env.DOWNLOAD_TOKEN_SECRET = 'test-signing-secret-32-bytes-minimum-ok';
+
+  try {
+    const postRes = await downloadMod.handler(new Request('https://agentvos.ai/api/download?token=abc', { method: 'POST' }));
+    assert.equal(postRes.status, 405);
+
+    const missingRes = await downloadMod.handler(new Request('https://agentvos.ai/api/download', { method: 'GET' }));
+    assert.equal(missingRes.status, 400);
+
+    const tamperedRes = await downloadMod.handler(
+      new Request('https://agentvos.ai/api/download?token=tampered.signature', { method: 'GET' })
+    );
+    assert.equal(tamperedRes.status, 403);
+
+    assert.throws(() => tokenMod.signDownloadToken('../../package.json', 'a@b.com', process.env.DOWNLOAD_TOKEN_SECRET));
+    assert.equal(tokenMod.verifyDownloadToken('bad', process.env.DOWNLOAD_TOKEN_SECRET).valid, false);
+
+    const expiredToken = tokenMod.signDownloadToken(
+      'board-briefing-whos-liable.pdf',
+      'a@b.com',
+      process.env.DOWNLOAD_TOKEN_SECRET,
+      -10
+    );
+    const expiredRes = await downloadMod.handler(
+      new Request(`https://agentvos.ai/api/download?token=${encodeURIComponent(expiredToken)}`, { method: 'GET' })
+    );
+    assert.equal(expiredRes.status, 403);
+
+    const validToken = tokenMod.signDownloadToken(
+      'board-briefing-whos-liable.pdf',
+      'a@b.com',
+      process.env.DOWNLOAD_TOKEN_SECRET,
+      300
+    );
+    const okRes = await downloadMod.handler(
+      new Request(`https://agentvos.ai/api/download?token=${encodeURIComponent(validToken)}`, { method: 'GET' })
+    );
+    assert.equal(okRes.status, 200);
+    assert.equal(okRes.headers.get('content-type'), 'application/pdf');
+    assert.equal(okRes.headers.get('cache-control'), 'private, no-store');
+    assert.equal(okRes.headers.get('x-content-type-options'), 'nosniff');
+    const bytes = new Uint8Array(await okRes.arrayBuffer());
+    const headerStr = Buffer.from(bytes.slice(0, 4)).toString('ascii');
+    assert.equal(headerStr, '%PDF');
+  } finally {
+    if (prevSecret === undefined) delete process.env.DOWNLOAD_TOKEN_SECRET;
+    else process.env.DOWNLOAD_TOKEN_SECRET = prevSecret;
   }
 });

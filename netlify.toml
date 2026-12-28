@@ -3,6 +3,9 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[functions."download"]
+  included_files = ["private/documents/**"]
+
 [build.environment]
   # Exclude non-secret table name configuration variables from Netlify secrets scanner
   SECRETS_SCAN_OMIT_KEYS = "AIRTABLE_CONTACT_TABLE,AIRTABLE_LEADS_TABLE,AIRTABLE_SUBSCRIBERS_TABLE"
@@ -11,6 +14,13 @@
 [[redirects]]
   from = "/api/submit"
   to = "/.netlify/functions/submit"
+  status = 200
+  force = true
+
+# Signed gated document downloads (must precede SPA fallback)
+[[redirects]]
+  from = "/api/download"
+  to = "/.netlify/functions/download"
   status = 200
   force = true
 
