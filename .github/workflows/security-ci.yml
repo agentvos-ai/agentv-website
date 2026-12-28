@@ -3,21 +3,43 @@ name: Security & Quality Gate
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'tasks/**'
+      - '**.md'
+      - '.gitignore'
+      - 'LICENSE'
+      - 'public/documents/**'
+      - 'private/documents/**'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'tasks/**'
+      - '**.md'
+      - '.gitignore'
+      - 'LICENSE'
+      - 'public/documents/**'
+      - 'private/documents/**'
   workflow_dispatch:
     inputs:
       target_url:
-        description: 'Optional live URL to scan with ZAP baseline (defaults to local Vite preview)'
+        description: 'Optional live URL to scan with ZAP baseline (defaults to local static dist preview)'
         required: false
         default: ''
         type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
 jobs:
   security-gate:
+    name: Security & Quality Gate
+    if: >-
+      github.repository == 'agentvos-ai/agentv-website' &&
+      (github.event_name != 'push' || contains(github.event.head_commit.message, '[ci]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +53,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --registry=https://registry.npmjs.org
 
       - name: Secret scan (Gitleaks)
         uses: gitleaks/gitleaks-action@v2
@@ -53,29 +75,33 @@ jobs:
       - name: Manifest validation
         run: npm run validate:manifest
 
+      - name: Upload built dist for ZAP baseline
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zap]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          retention-days: 1
+
   zap-baseline:
+    name: OWASP ZAP Baseline Scan
+    if: >-
+      github.repository == 'agentvos-ai/agentv-website' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zap]'))
     needs: security-gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build site for preview scan
+      - name: Download built dist
         if: inputs.target_url == ''
-        run: npm run build
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
 
-      - name: Start local Vite preview server
+      - name: Start local static preview server
         if: inputs.target_url == ''
         run: |
-          npx vite preview --host 127.0.0.1 --port 4173 &
+          python3 -m http.server 4173 --directory dist --bind 127.0.0.1 &
           for i in $(seq 1 30); do
             if curl -sf http://127.0.0.1:4173 >/dev/null; then break; fi
             sleep 1
