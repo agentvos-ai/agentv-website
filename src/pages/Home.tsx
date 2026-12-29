@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Hero } from '../components/marketing/Hero';
 import { TrustStrip } from '../components/marketing/TrustStrip';
+import { ProductVideoShowcase } from '../components/marketing/ProductVideoShowcase';
 import { EconomicBottleneck } from '../components/marketing/EconomicBottleneck';
 import { ControlPlaneOverview } from '../components/marketing/ControlPlaneOverview';
 import { BuyerPersonaMatrix } from '../components/marketing/BuyerPersonaMatrix';
@@ -54,8 +55,15 @@ const INDUSTRY_CARDS = [
 export const Home: React.FC = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      window.scrollTo(0, 0);
       document.title = 'AgentV | Enterprise AI Verification & Release Assurance';
+      if (window.location.hash) {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+      }
+      window.scrollTo(0, 0);
     }
   }, []);
 
@@ -67,70 +75,8 @@ export const Home: React.FC = () => {
       {/* 2. White: Ecosystem & Partner Programs */}
       <TrustStrip />
 
-      {/* 3. Deep Navy: Live Control Plane Screenshot Preview */}
-      <section className="bg-surface-navy text-white py-14 lg:py-16 border-b border-border-navy">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="inline-flex items-center px-3 py-1 rounded-md border border-border-navy-strong bg-surface-navy-raised text-brand-emerald-bright font-mono text-xs font-semibold uppercase tracking-wider">
-                Product Walkthrough
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
-                See the Control Plane verify outcomes and seal evidence
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Explore unretouched captures from the AgentV Visual Console—covering fleet PBAC governance, Tri-DNA state inspection, and the FIPS 204 PQC Certificate Vault.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="/platform#product-tour"
-                  className="px-5 py-2.5 rounded-lg bg-brand-emerald-bright text-surface-navy text-xs font-semibold hover:bg-white transition-colors"
-                >
-                  Take the 6-step product tour →
-                </a>
-                <a
-                  href="/resources#sample-certificate"
-                  className="px-5 py-2.5 rounded-lg border border-border-navy-strong bg-surface-navy-raised text-white hover:bg-surface-navy-overlay text-xs font-medium transition-colors"
-                >
-                  Verify sample signature
-                </a>
-              </div>
-            </div>
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <a
-                href="/platform#product-tour"
-                className="group rounded-xl border border-border-navy-strong bg-[#070E1D] overflow-hidden shadow-xl block"
-              >
-                <img
-                  src="/images/tour/01-control-plane-overview.png"
-                  alt="AgentV Agent Registry Manager console capture"
-                  className="w-full h-auto object-cover group-hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                />
-                <div className="px-3.5 py-2 bg-surface-navy-raised border-t border-border-navy flex items-center justify-between text-[11px] font-mono text-slate-300">
-                  <span>01 · Agent Registry &amp; PBAC</span>
-                  <span className="text-brand-emerald-bright">View →</span>
-                </div>
-              </a>
-              <a
-                href="/platform#product-tour"
-                className="group rounded-xl border border-border-navy-strong bg-[#070E1D] overflow-hidden shadow-xl block"
-              >
-                <img
-                  src="/images/tour/05-signed-evidence.png"
-                  alt="AgentV Certificate Vault console capture"
-                  className="w-full h-auto object-cover group-hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                />
-                <div className="px-3.5 py-2 bg-surface-navy-raised border-t border-border-navy flex items-center justify-between text-[11px] font-mono text-slate-300">
-                  <span>05 · FIPS 204 Certificate Vault</span>
-                  <span className="text-brand-emerald-bright">View →</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 3. Deep Navy: 30-Second Product Video Showcase */}
+      <ProductVideoShowcase />
 
       {/* 4. Off-White: Category Distinction (Evaluation vs Observability vs Independent Verification) */}
       <EconomicBottleneck />

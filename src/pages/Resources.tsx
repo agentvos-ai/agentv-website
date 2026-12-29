@@ -319,7 +319,7 @@ const COLLATERAL_ITEMS: readonly ResourceItem[] = [
     audience: 'Compliance',
     format: 'Interactive',
     publishedDate: 'Dec 2026',
-    lastUpdated: 'Dec 28, 2026',
+    lastUpdated: 'Dec 2026',
     methodology: 'Quantum-Resistant Custody & Offline Verification Spec',
     description:
       'Inspect industry-specific AgentV PDF reports across all 3 enterprise variants (Executive, Diagnostics, and Audit) for both Approved and Blocked releases.',
@@ -462,11 +462,10 @@ export const Resources: React.FC = () => {
               <div
                 key={item.id}
                 id={item.id === 'architecture-brief' ? 'architecture-brief' : undefined}
-                className={`rounded-2xl p-6 flex flex-col justify-between transition-colors border ${
-                  item.gated
+                className={`rounded-2xl p-6 flex flex-col justify-between transition-colors border ${item.gated
                     ? 'bg-slate-50 border-surface-navy/30 border-t-4 border-t-surface-navy shadow-sm hover:border-surface-navy/60'
                     : 'bg-white border-border-light hover:border-border-light-strong'
-                }`}
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">

@@ -1,0 +1,25 @@
+export const THEME = {
+  colors: {
+    surfaceNavy: '#0b162c',
+    surfaceNavyRaised: '#11203d',
+    surfaceNavyOverlay: '#182b4d',
+    surfaceDarkest: '#060d1b',
+    emerald: '#059669',
+    emeraldBright: '#10b981',
+    blue: '#2563eb',
+    blueBright: '#3b82f6',
+    danger: '#ef4444',
+    dangerSoft: 'rgba(239, 68, 68, 0.16)',
+    amber: '#f59e0b',
+    textLight: '#f8fafc',
+    textSecondary: '#cbd5e1',
+    textMuted: '#94a3b8',
+    borderNavy: 'rgba(148, 163, 184, 0.22)',
+    borderNavyStrong: 'rgba(148, 163, 184, 0.40)',
+  },
+  fonts: {
+    display: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
+    sans: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
+    mono: "'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace",
+  },
+} as const;

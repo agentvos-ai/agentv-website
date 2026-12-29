@@ -1,0 +1,25 @@
+{
+  "name": "agentv-intro-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Programmatic 30-second AgentV product introduction video (Remotion)",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render:website": "remotion render src/index.ts AgentVIntroWebsite out/agentv-intro-website-1080p-muted.mp4",
+    "render:investor": "remotion render src/index.ts AgentVIntroInvestor out/agentv-intro-investor-1080p-narrated.mp4",
+    "render:linkedin": "remotion render src/index.ts AgentVIntroLinkedIn out/agentv-intro-linkedin-1080x1350.mp4",
+    "render:all": "npm run render:website && npm run render:investor && npm run render:linkedin"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/media-utils": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}

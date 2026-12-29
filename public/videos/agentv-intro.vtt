@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00.000 --> 00:04.933
+An AI agent can report success while silently failing your business.
+
+00:05.100 --> 00:08.400
+AgentV independently verifies what agents actually do.
+
+00:08.400 --> 00:11.867
+Compare agent claims against actual system state changes.
+
+00:12.000 --> 00:15.600
+Stress-test entire business workflows against adversarial conditions.
+
+00:15.600 --> 00:17.933
+Detect hidden state divergences.
+
+00:18.000 --> 00:20.500
+Enforce policies and human approvals.
+
+00:20.500 --> 00:24.467
+Gate production releases with cryptographically verifiable, audit-grade evidence.
+
+00:24.600 --> 00:27.867
+Move beyond evaluating responses. Verify business outcomes.
+
+00:27.867 --> 00:29.867
+AgentV. Verify before you deploy.

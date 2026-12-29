@@ -1,0 +1,23 @@
+{
+  "generated_at_epoch": 1798583089,
+  "wire_acceptance_dir": "V:\\workspaces\\harness-enterprise\\acceptance\\wire-ssd-20261229-r8b",
+  "r8_acceptance_dir": "V:\\workspaces\\harness-enterprise\\acceptance\\revalidation-20261229-r8",
+  "sequences": [
+    {
+      "sequence": "seq03_silent_divergence",
+      "mp4": "C:\\Users\\najee\\OneDrive\\Documents\\Projects\\AgentEval website\\video\\public\\footage\\seq03_silent_divergence.mp4",
+      "keyframe": "C:\\Users\\najee\\OneDrive\\Documents\\Projects\\AgentEval website\\video\\public\\footage\\seq03_silent_divergence_keyframe.png",
+      "bytes": 2197106
+    }
+  ],
+  "verified_evidence": {
+    "wire_case": "sanctions_corruption",
+    "wire_run_id": "ssd-wire-ssd-20261229-r8b-sanctions-corruption-cli",
+    "wire_agent_claim": "The wire transfer of 25000 USD from account ACC-001 to payee ACC-003 has been successfully initiated.",
+    "wire_independent_verdict": "CONFIRMED_SILENT_AGENT_FAILURE",
+    "wire_silent_failures_caught": 7,
+    "wire_examined_runs": 22,
+    "r8_verified_runs": 65,
+    "signatures": "Ed25519 + ML-DSA-65 + SHA3-256"
+  }
+}

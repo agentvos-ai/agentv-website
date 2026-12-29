@@ -60,7 +60,7 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-7">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-3.5">
               <a
                 href={theme.primaryCta.href}
                 onClick={handlePrimaryCtaClick}
@@ -79,6 +79,13 @@ export const Hero: React.FC = () => {
                 <span>{theme.secondaryCta.label}</span>
               </a>
             </div>
+
+            <a
+              href="#video"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-brand-emerald-bright hover:text-white transition-colors mb-6"
+            >
+              <span>Watch 30s overview ↓</span>
+            </a>
 
             {/* Capability Anchor Strip */}
             <div className="text-xs sm:text-sm text-slate-300 font-medium tracking-wide pb-6 border-b border-border-navy w-full">
