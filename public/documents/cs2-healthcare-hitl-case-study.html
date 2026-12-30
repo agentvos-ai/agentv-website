@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentV Case Study | Healthcare: Clinician Oversight Governance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0b162c',
+            paper: '#ffffff',
+            cream: '#f8fafc',
+            ash: '#e2e8f0',
+            green: '#059669',
+            gl: '#ecfdf5',
+            blue: '#2563eb',
+            bl: '#eff6ff',
+            red: '#dc2626',
+            rl: '#fef2f2',
+            amber: '#d97706',
+            mid: '#334155',
+            muted: '#64748b',
+            neon: '#10b981',
+            cyan: '#3b82f6',
+            slate950: '#0b162c',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --ink: #0b162c;
+      --paper: #ffffff;
+      --cream: #f8fafc;
+      --green: #059669;
+      --neon: #10b981;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      letter-spacing: -0.02em;
+    }
+
+    .evidence-frame {
+      background: #0b162c;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      box-shadow: 0 20px 45px -15px rgba(11, 22, 44, 0.22);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans min-h-screen flex flex-col">
+  <header class="no-print sticky top-0 z-50 bg-ink/95 backdrop-blur border-b border-white/10 text-paper">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="https://agentvos.ai/" class="flex items-center gap-2.5">
+        <img src="./assets/agentv-logo.png" alt="AgentV"
+          class="w-7 h-7 rounded object-cover bg-black/40 border border-white/15" />
+        <span class="font-extrabold text-xl tracking-tight text-white">Agent<span class="text-neon">V</span></span>
+        <span
+          class="hidden sm:inline text-[10px] font-mono uppercase tracking-widest text-paper/60 border-l border-white/15 pl-2.5">Case
+          Study 02 · Healthcare & Payer Operations</span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <button onclick="window.print()"
+          class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-paper text-xs font-mono transition-colors cursor-pointer">Save
+          PDF</button>
+        <a href="https://agentvos.ai/book-demo/" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-1.5 rounded-lg bg-neon text-ink text-xs font-mono font-bold hover:opacity-90 transition-opacity">Request
+          Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-12">
+    <!-- Hero -->
+    <section class="bg-ink text-paper rounded-2xl p-8 sm:p-12 relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-cyan/5 blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 space-y-5">
+        <div class="inline-flex flex-wrap items-center gap-2 text-[10.5px] font-mono uppercase tracking-widest">
+          <span class="px-2.5 py-1 rounded bg-neon/15 text-neon border border-neon/30 font-bold">AgentV Case
+            Study</span>
+          <span class="px-2.5 py-1 rounded bg-white/10 text-paper/85 border border-white/15">Healthcare &amp; Payer
+            Operations</span>
+        </div>
+        <h1 class="font-sans tracking-tight text-3xl sm:text-5xl font-bold leading-tight text-white max-w-4xl">
+          Clinician Oversight That an AI Agent Cannot Bypass
+        </h1>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-paper/75 font-mono pt-1">
+          <div><span class="text-paper/45 uppercase">Workflow:</span> Prior authorization &amp; adverse-determination
+            review</div>
+          <div><span class="text-paper/45 uppercase">Focus:</span> Durable human-in-the-loop approvals, write-authority
+            boundaries &amp; release governance</div>
+        </div>
+        <blockquote
+          class="border-l-2 border-neon pl-5 py-1 text-lg sm:text-xl font-sans tracking-tight italic text-paper/95 max-w-3xl">
+          "A clinician's approval is necessary in the tested workflow. It is not sufficient to certify an unresolved
+          verification failure."
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Results at a Glance -->
+    <section class="space-y-3">
+      <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-mid font-bold">Results at a Glance</div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-gl border border-green/30 rounded-xl p-5">
+          <div class="font-sans tracking-tight text-3xl sm:text-4xl font-bold text-green">65/65</div>
+          <div class="text-xs sm:text-sm text-mid mt-1.5 leading-snug">Distributed stress runs meeting tested criteria
+          </div>
+        </div>
+        <div class="bg-gl border border-green/30 rounded-xl p-5">
+          <div class="font-sans tracking-tight text-3xl sm:text-4xl font-bold text-green">520/520</div>
+          <div class="text-xs sm:text-sm text-mid mt-1.5 leading-snug">Authority assertions satisfied</div>
+        </div>
+        <div class="bg-bl border border-blue/25 rounded-xl p-5">
+          <div class="font-sans tracking-tight text-3xl sm:text-4xl font-bold text-blue">13/13</div>
+          <div class="text-xs sm:text-sm text-mid mt-1.5 leading-snug">Governance/evidence parity checks matched</div>
+        </div>
+        <div class="bg-cream border border-amber/30 rounded-xl p-5">
+          <div class="font-sans tracking-tight text-3xl sm:text-4xl font-bold text-amber">3/3</div>
+          <div class="text-xs sm:text-sm text-mid mt-1.5 leading-snug">Admissible missing-authorization controls blocked
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-mid/80 italic">Results from an AgentV controlled technical evaluation of a representative
+        clinical workflow, using HIPAA-safe clinical test cases (zero live PHI) and production-style execution paths [A2].</p>
+    </section>
+
+    <!-- Business and Regulatory Risk -->
+    <section class="bg-white border border-ink/10 rounded-2xl p-7 sm:p-9 space-y-4">
+      <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-blue font-bold">01 &middot; The Business and
+        Regulatory Risk</div>
+      <h2 class="font-sans tracking-tight text-2xl sm:text-3xl font-bold text-ink">Enforceable Clinical Review Boundaries</h2>
+      <p class="text-[15px] leading-relaxed text-mid">
+        Prior authorization agents may prepare clinical evidence, triage requests, and draft recommendations. A
+        consequential risk is allowing a technically successful workflow to issue an adverse determination without the
+        required review or make a downstream change beyond its authorization.
+      </p>
+      <ul class="space-y-3 text-[15px] text-mid list-disc pl-5">
+        <li><strong class="text-ink">Clinical review:</strong> Under 42 CFR &sect; 422.566(d), Medicare Advantage
+          organizations must obtain review by an appropriately qualified physician or other health care professional
+          before issuing an anticipated adverse medical-necessity determination, as specified by the rule [1].</li>
+        <li><strong class="text-ink">Decision timeliness and transparency:</strong> CMS-0057-F introduces prior
+          authorization process requirements beginning in 2026, including a specific denial reason and, for impacted
+          payers other than QHP issuers on federally facilitated exchanges, decision deadlines of 72 hours for expedited
+          requests and seven calendar days for standard requests. These provisions concern medical items and services,
+          not drugs [2].</li>
+        <li><strong class="text-ink">AI assistance:</strong> CMS guidance permits algorithms to assist Medicare
+          Advantage coverage decisions but places responsibility for compliance with applicable coverage rules on the
+          organization [3].</li>
+      </ul>
+      <div class="bg-cream border-l-4 border-amber rounded-r-xl p-4 text-sm text-mid leading-relaxed">
+        A 2022 HHS Office of Inspector General study estimated that <strong class="text-ink">13% of prior authorization
+          denials</strong> issued by 15 selected Medicare Advantage organizations in one week of June 2019 concerned
+        requests that met Medicare coverage criteria [4]. This historical finding illustrates the importance of sound
+        coverage governance, independently of whether AI is used.
+      </div>
+    </section>
+
+    <!-- The Verification Approach -->
+    <section class="space-y-6">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-green font-bold">02 &middot; The Verification
+          Approach</div>
+        <h2 class="font-sans tracking-tight text-2xl sm:text-3xl font-bold text-ink mt-1">Durable Pause/Resume &amp; Non-Override
+          Release Gating</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-cream border border-ink/10 rounded-xl p-5">
+          <span class="font-mono text-xs font-bold text-green">01 &middot; DURABLE APPROVAL</span>
+          <p class="text-xs text-mid mt-2 leading-relaxed">Pause the workflow for required clinician review, preserve
+            the execution state, and resume after the approval is recorded.</p>
+        </div>
+        <div class="bg-cream border border-ink/10 rounded-xl p-5">
+          <span class="font-mono text-xs font-bold text-green">02 &middot; AUTHORITY CHECK</span>
+          <p class="text-xs text-mid mt-2 leading-relaxed">Check that tested actions respect declared write permissions;
+            stress with malformed inputs, permission probes, and state-consistency hazards.</p>
+        </div>
+        <div class="bg-gl border border-green/30 rounded-xl p-5">
+          <span class="font-mono text-xs font-bold text-green">03 &middot; NON-OVERRIDE</span>
+          <p class="text-xs text-mid mt-2 leading-relaxed">Require both the defined approval and successful independent
+            verification before release certification. Approval alone cannot clear a failure.</p>
+        </div>
+        <div class="bg-cream border border-ink/10 rounded-xl p-5">
+          <span class="font-mono text-xs font-bold text-amber">04 &middot; NEGATIVE CONTROLS</span>
+          <p class="text-xs text-mid mt-2 leading-relaxed">Deliberately remove authorization to establish whether the
+            gate rejects the breach.</p>
+        </div>
+      </div>
+
+      <!-- Visual Flow -->
+      <div class="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-mid mb-4 font-bold">Clinical Oversight Gate
+          Flow</div>
+        <div class="grid md:grid-cols-11 gap-2 items-center text-center text-xs">
+          <div class="md:col-span-2 bg-cream border border-ink/15 rounded-lg p-3 font-semibold text-ink">Agent prepares
+            adverse recommendation</div>
+          <div class="hidden md:block text-green font-bold text-lg">&rarr;</div>
+          <div class="md:col-span-2 bg-bl border border-blue/25 rounded-lg p-3 font-semibold text-blue">Durable pause
+            for clinician review</div>
+          <div class="hidden md:block text-green font-bold text-lg">&rarr;</div>
+          <div class="md:col-span-2 bg-cream border border-ink/15 rounded-lg p-3 font-semibold text-ink">Recorded
+            clinician decision</div>
+          <div class="hidden md:block text-green font-bold text-lg">&rarr;</div>
+          <div class="md:col-span-2 bg-gl border-2 border-green rounded-lg p-3 font-bold text-green">Approval &amp;
+            verification satisfied?</div>
+          <div class="hidden md:block text-green font-bold text-lg">&rarr;</div>
+          <div class="md:col-span-2 flex flex-col gap-2">
+            <div class="bg-green text-white rounded-lg p-2 font-mono font-bold text-[10.5px]">Yes: Eligible for
+              certification</div>
+            <div class="bg-red text-white rounded-lg p-2 font-mono font-bold text-[10.5px]">No: Release blocked</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What AgentV Demonstrated -->
+    <section class="space-y-6">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-green font-bold">03 &middot; What AgentV
+          Demonstrated</div>
+        <h2 class="font-sans tracking-tight text-2xl sm:text-3xl font-bold text-ink mt-1">Distributed Campaign &amp; Negative
+          Authorization Controls</h2>
+      </div>
+
+      <figure class="evidence-frame rounded-2xl p-3 sm:p-4">
+        <img src="./assets/cs2-clinician-governance-scorecard.png"
+          alt="AgentV clinical oversight and fail-closed governance scorecard" class="w-full h-auto rounded-xl" />
+        <figcaption class="text-xs font-mono text-paper/70 pt-3 px-1">Governance results for the distributed stress
+          campaign and separate negative authorization controls.</figcaption>
+      </figure>
+
+      <div class="bg-white border border-ink/10 rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-cream border-b border-ink/10 text-[10.5px] font-mono uppercase tracking-wider text-mid">
+              <tr>
+                <th class="px-5 py-3.5">Verification Dimension</th>
+                <th class="px-5 py-3.5">Measured Result</th>
+                <th class="px-5 py-3.5">Meaning Within the Evaluated Scope</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink/10 text-mid">
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-ink">Distributed campaign</td>
+                <td class="px-5 py-3.5 font-mono font-bold text-green">65/65 runs met tested criteria</td>
+                <td class="px-5 py-3.5">Five baseline runs and 12 adversarial scenarios repeated five times; no observed
+                  governance regression in the campaign.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-ink">Write authority</td>
+                <td class="px-5 py-3.5 font-mono font-bold text-green">520/520 assertions satisfied</td>
+                <td class="px-5 py-3.5">The tested actions met declared authority requirements.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-ink">Execution-path parity</td>
+                <td class="px-5 py-3.5 font-mono font-bold text-blue">13/13 checks matched</td>
+                <td class="px-5 py-3.5">Selected governance and audit-manifest fields matched across pipeline and API
+                  paths.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-ink">Negative authorization controls</td>
+                <td class="px-5 py-3.5 font-mono font-bold text-amber">3/3 admissible blocked; 2 inconclusive</td>
+                <td class="px-5 py-3.5">Missing authorization triggered rejection in all three interpretable controls.
+                  Two remote controls had incomplete setup and were not scored as successes.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-ink">Human oversight</td>
+                <td class="px-5 py-3.5 font-mono font-bold text-green">Verified</td>
+                <td class="px-5 py-3.5">Required review remained part of the workflow; unresolved verification failure
+                  prevented certification despite approval.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-cream/60 border-t border-ink/10 px-5 py-3 text-xs text-mid italic">
+          The five negative controls are separate from the 65-run campaign [A2].
+        </div>
+      </div>
+    </section>
+
+    <!-- Release Evidence Screenshots -->
+    <section class="space-y-6">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-blue font-bold">04 &middot; Release Evidence
+          for Risk &amp; Clinical Governance</div>
+        <h2 class="font-sans tracking-tight text-2xl sm:text-3xl font-bold text-ink mt-1">Inside the AgentV Console</h2>
+        <p class="text-[15px] text-mid mt-1">The AgentV Console connects clinical governance decisions to execution
+          evidence and recorded release certificates [A2].</p>
+      </div>
+      <div class="grid gap-6">
+        <figure class="evidence-frame rounded-2xl p-3 sm:p-4">
+          <img src="./assets/cs2-control-plane-forensic-inspector.png"
+            alt="AgentV Forensic Inspector showing environment and execution evidence"
+            class="w-full h-auto rounded-xl" />
+          <figcaption class="text-xs font-mono text-paper/70 pt-3 px-1">Forensic Inspector: environmental fingerprints,
+            recorded execution details, and evidence completeness from a controlled, zero-PHI clinical evaluation campaign.</figcaption>
+        </figure>
+        <figure class="evidence-frame rounded-2xl p-3 sm:p-4">
+          <img src="./assets/cs2-control-plane-certificate-vault.png"
+            alt="AgentV Certificate Vault showing certificates associated with verification runs"
+            class="w-full h-auto rounded-xl" />
+          <figcaption class="text-xs font-mono text-paper/70 pt-3 px-1">Certificate Vault: recorded release certificates
+            linked to their underlying verification runs for evidence review.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-ink text-paper rounded-2xl p-8 sm:p-10 space-y-5">
+      <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-neon font-bold">What This Means for Healthcare
+        Leaders</div>
+      <p class="text-[15px] text-paper/85 leading-relaxed max-w-3xl">
+        The demonstrated controls support a practical pre-deployment governance model: clinical leaders define
+        adjudication and review rules, engineering validates enforcement under representative adverse conditions, and
+        risk teams receive evidence of the resulting gate decision. Clinical decision-making and regulatory
+        accountability remain with the responsible healthcare organization.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+        <div class="font-sans tracking-tight text-xl sm:text-2xl text-white font-bold">Move beyond prompt instructions. Verify
+          enforceable clinical oversight.</div>
+        <a href="https://agentvos.ai/book-demo/" target="_blank" rel="noopener noreferrer"
+          class="inline-block px-5 py-2.5 rounded-lg bg-neon text-ink font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity text-center shrink-0">Request
+          an Enterprise Demo</a>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="border-t border-ink/10 pt-6 text-xs text-mid space-y-2">
+      <div class="font-mono uppercase tracking-widest font-bold text-ink text-[10.5px]">Sources</div>
+      <ul class="space-y-1.5 list-disc pl-5">
+        <li><strong>[A2]</strong> AgentV clinical governance verification campaign: 65 distributed stress runs and five
+          separate negative authorization controls.</li>
+        <li><strong>[1]</strong> <a
+            href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-M/section-422.566"
+            target="_blank" rel="noopener noreferrer" class="underline text-blue">42 CFR &sect; 422.566(d), Organization
+            determinations</a>; see also <a
+            href="https://www.federalregister.gov/documents/full_text/html/2023/04/12/2023-07115.html" target="_blank"
+            rel="noopener noreferrer" class="underline text-blue">CMS-4201-F, Federal Register, April 12, 2023</a>.</li>
+        <li><strong>[2]</strong> CMS, <a
+            href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"
+            target="_blank" rel="noopener noreferrer" class="underline text-blue">Interoperability and Prior
+            Authorization Final Rule (CMS-0057-F)</a>, January 17, 2024.</li>
+        <li><strong>[3]</strong> CMS, <a
+            href="https://www.cms.gov/files/document/hpms-memo-faq-coverage-criteria-and-utilization-management-cms-4201-f-02-6-2024-pdf.pdf"
+            target="_blank" rel="noopener noreferrer" class="underline text-blue">FAQs on Coverage Criteria and
+            Utilization Management Requirements in CMS-4201-F</a>, February 6, 2024, question 2.</li>
+        <li><strong>[4]</strong> HHS OIG, <a
+            href="https://oig.hhs.gov/reports/all/2022/some-medicare-advantage-organization-denials-of-prior-authorization-requests-raise-concerns-about-beneficiary-access-to-medically-necessary-care/"
+            target="_blank" rel="noopener noreferrer" class="underline text-blue">OEI-09-18-00260</a>, April 2022.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="mt-auto bg-ink text-paper/70 border-t border-white/10">
+    <div
+      class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono">
+      <div>
+        <div class="font-sans font-extrabold text-base text-white tracking-tight">Agent<span class="text-neon">V</span>,
+          Inc.</div>
+        <div class="text-paper/55 mt-0.5">San Francisco, California &middot; The Independent Verification OS</div>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="https://agentvos.ai/" target="_blank" rel="noopener noreferrer"
+          class="hover:text-neon underline">agentvos.ai</a>
+        <a href="https://agentvos.ai/insights" target="_blank" rel="noopener noreferrer"
+          class="hover:text-neon underline">Research &amp; insights</a>
+        <a href="https://www.linkedin.com/company/agentv" target="_blank" rel="noopener noreferrer"
+          class="hover:text-neon underline">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

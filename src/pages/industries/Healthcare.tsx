@@ -59,6 +59,19 @@ const HEALTHCARE_SPEC: IndustrySpec = {
     checkedControls: ['CMS-0057-F', 'HIPAA-PHI', 'CLINICIAN-OVERSIGHT'],
     verdict: 'Signed Release Evidence (Ed25519 / SHA3-256)',
   },
+  caseStudy: {
+    badge: 'Featured Case Study · Healthcare & Payer Operations',
+    title: 'Clinician Oversight That an AI Agent Cannot Bypass',
+    summary:
+      'End-to-end validation of durable clinician pause/resume approvals, strict write-authority boundaries, and non-overrideable release gates across 65 distributed runs.',
+    highlights: [
+      '65/65 distributed runs passed',
+      '520/520 authority assertions clean',
+      '3/3 missing-auth controls blocked',
+    ],
+    href: '/documents/cs2-healthcare-hitl-case-study.html',
+    ctaLabel: 'Read Healthcare case study',
+  },
 };
 
 export const Healthcare: React.FC = () => <IndustryPageTemplate spec={HEALTHCARE_SPEC} />;

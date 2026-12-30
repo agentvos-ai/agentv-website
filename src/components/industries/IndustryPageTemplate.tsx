@@ -30,6 +30,14 @@ export interface IndustrySpec {
     readonly checkedControls: readonly string[];
     readonly verdict: string;
   };
+  readonly caseStudy?: {
+    readonly badge: string;
+    readonly title: string;
+    readonly summary: string;
+    readonly highlights: readonly string[];
+    readonly href: string;
+    readonly ctaLabel: string;
+  };
 }
 
 export const IndustryPageTemplate: React.FC<{ spec: IndustrySpec }> = ({ spec }) => {
@@ -82,6 +90,47 @@ export const IndustryPageTemplate: React.FC<{ spec: IndustrySpec }> = ({ spec })
           </div>
         </div>
       </section>
+
+      {spec.caseStudy && (
+        <section className="bg-surface-muted py-8 sm:py-10 border-b border-border-light">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white border border-border-light border-l-4 border-l-brand-emerald rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-3 max-w-3xl">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-brand-emerald font-mono text-[11px] font-semibold uppercase tracking-wider">
+                  {spec.caseStudy.badge}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-ink-primary tracking-tight leading-snug">
+                  {spec.caseStudy.title}
+                </h2>
+                <p className="text-sm text-ink-secondary leading-relaxed">
+                  {spec.caseStudy.summary}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {spec.caseStudy.highlights.map((highlight) => (
+                    <span
+                      key={highlight}
+                      className="font-mono text-[11px] font-medium text-ink-primary bg-surface-muted border border-border-light px-2.5 py-1 rounded"
+                    >
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="shrink-0">
+                <a
+                  href={spec.caseStudy.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface-navy text-white text-sm font-semibold hover:bg-brand-emerald transition-colors"
+                >
+                  <span>{spec.caseStudy.ctaLabel}</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2. White: Three High-Impact Failure Scenarios */}
       <section className="bg-white py-16 lg:py-24 border-b border-border-light">

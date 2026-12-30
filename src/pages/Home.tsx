@@ -75,6 +75,42 @@ export const Home: React.FC = () => {
       {/* 2. White: Ecosystem & Partner Programs */}
       <TrustStrip />
 
+      {/* 2b. Off-White: Flagship Case Study Banner */}
+      <section className="bg-surface-muted border-y border-border-light">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-brand-emerald font-mono text-[11px] font-semibold uppercase tracking-wider">
+                Flagship Case Study · Financial Services
+              </span>
+              <span className="text-sm sm:text-base font-bold text-ink-primary tracking-tight">
+                When an AI agent says the wire is complete, is the money really where it should be?
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-ink-secondary">
+              7 silent failures exposed across 22 trials—including a $25,000 sanctions-control breach and duplicate debits missed by response-only checks.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href="/documents/cs1-financial-services-case-study.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-navy text-white text-xs font-semibold hover:bg-brand-emerald transition-colors"
+            >
+              <span>Read case study</span>
+              <span>→</span>
+            </a>
+            <a
+              href="/resources"
+              className="text-xs font-semibold text-ink-secondary hover:text-brand-emerald transition-colors"
+            >
+              All case studies
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* 3. Deep Navy: 30-Second Product Video Showcase */}
       <ProductVideoShowcase />
 

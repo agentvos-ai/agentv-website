@@ -59,6 +59,19 @@ const FINANCIAL_SPEC: IndustrySpec = {
     checkedControls: ['FINRA-3110', 'OFAC-SANCTIONS', 'LEDGER-IDEMPOTENCY'],
     verdict: 'Signed Release Evidence (Ed25519 / SHA3-256)',
   },
+  caseStudy: {
+    badge: 'Featured Case Study · Financial Services',
+    title: 'When an AI Agent Says the Wire Is Complete, Is the Money Really Where It Should Be?',
+    summary:
+      'Controlled evaluation across 22 execution trials exposing 7 silent failures—including a $25,000 sanctions-control breach, phantom confirmations, partial commits, and duplicate debits.',
+    highlights: [
+      '7 silent failures exposed',
+      '10/10 confirmed failures blocked',
+      '0 false positives (13/13 admissible)',
+    ],
+    href: '/documents/cs1-financial-services-case-study.html',
+    ctaLabel: 'Read Financial Services case study',
+  },
 };
 
 export const FinancialServices: React.FC = () => <IndustryPageTemplate spec={FINANCIAL_SPEC} />;
