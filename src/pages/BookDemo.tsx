@@ -96,7 +96,7 @@ export const BookDemo: React.FC = () => {
       setIsSubmitting(false);
 
       if (result.success) {
-        Analytics.trackDemoRequest({
+        Analytics.trackDemoSubmitted({
           ctaLocation: 'dedicated_page',
           personaTier: 'general_enterprise',
           workflowScope: selectedIndustry,
@@ -126,13 +126,13 @@ export const BookDemo: React.FC = () => {
       <section className="bg-surface-navy text-white py-12 lg:py-14 border-b border-border-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-flex items-center px-3 py-1 rounded-md border border-border-navy-strong bg-surface-navy-raised text-brand-emerald-bright font-mono text-xs font-semibold uppercase tracking-wider mb-4">
-            Enterprise Architecture Review
+            Critical-Workflow Assessment
           </span>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-4 max-w-3xl mx-auto">
-            Request an enterprise verification demo tailored to your workflow
+            Assess your critical AI workflow before production
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            Book a 30-minute technical session directly via Cal.com or submit your workflow brief for an architecture review.
+            Book a 30-minute critical-workflow assessment via Cal.com or submit your workflow brief below.
           </p>
         </div>
       </section>

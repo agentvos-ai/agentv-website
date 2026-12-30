@@ -23,13 +23,26 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const DUPLICATE_WINDOW_MS = 10 * 60 * 1000;
 
-const ALLOWED_ORIGINS = new Set<string>([
+const PRODUCTION_ORIGINS = [
   'https://agentvos.ai',
   'https://www.agentvos.ai',
+] as const;
+
+const DEV_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:8888',
   'http://127.0.0.1:4173',
-]);
+] as const;
+
+function getAllowedOrigins(): Set<string> {
+  const origins = new Set<string>(PRODUCTION_ORIGINS);
+  if (process.env.CONTEXT !== 'production') {
+    for (const devOrigin of DEV_ORIGINS) {
+      origins.add(devOrigin);
+    }
+  }
+  return origins;
+}
 
 const ipRequestTimestamps = new Map<string, number[]>();
 const recentSubmissions = new Map<string, number>();
@@ -112,7 +125,7 @@ function buildSecurityHeaders(origin?: string): Record<string, string> {
     Vary: 'Origin',
   };
 
-  if (origin && ALLOWED_ORIGINS.has(origin)) {
+  if (origin && getAllowedOrigins().has(origin)) {
     headers['Access-Control-Allow-Origin'] = origin;
     headers['Access-Control-Allow-Headers'] = 'Content-Type';
     headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
@@ -204,9 +217,10 @@ async function verifyTurnstileIfConfigured(token: string | undefined, ip: string
 
 export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => {
   const origin = getHeader(event.headers ?? {}, 'origin');
+  const allowedOrigins = getAllowedOrigins();
 
   if (event.httpMethod === 'OPTIONS') {
-    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    if (origin && !allowedOrigins.has(origin)) {
       return jsonResponse(403, { success: false, error: 'Origin not allowed.' });
     }
     return {
@@ -220,6 +234,10 @@ export const handler = async (event: NetlifyEvent): Promise<NetlifyResponse> => 
     return jsonResponse(405, { success: false, error: 'Method Not Allowed.' }, origin, {
       Allow: 'POST, OPTIONS',
     });
+  }
+
+  if (origin && !allowedOrigins.has(origin)) {
+    return jsonResponse(403, { success: false, error: 'Origin not permitted.' });
   }
 
   const contentType = getHeader(event.headers ?? {}, 'content-type') ?? '';

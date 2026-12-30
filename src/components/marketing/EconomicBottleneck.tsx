@@ -164,7 +164,7 @@ export const EconomicBottleneck: React.FC = () => {
               </h3>
 
               <p className="text-sm text-ink-secondary leading-relaxed">
-                188 of 344 verified enterprise AI incidents involved agent-inflicted damage without external attacker involvement (Cyera 2026).
+                188 of 344 verified enterprise AI incidents in Cyera&apos;s studied dataset involved agent-inflicted damage without external attacker involvement (Cyera 2026).
               </p>
             </div>
 

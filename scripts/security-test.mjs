@@ -231,6 +231,13 @@ test('SEC-08: enforces HTTP methods, Content-Type, strict CORS allowlist, and de
   assert.equal(ctRes.statusCode, 415);
   assertDefensiveHeaders(ctRes.headers);
 
+  const badOriginPost = await submitMod.handler(
+    makeEvent({ headers: { 'content-type': 'application/json', origin: 'https://evil.example' } })
+  );
+  assert.equal(badOriginPost.statusCode, 403);
+  assert.equal(badOriginPost.headers['Access-Control-Allow-Origin'], undefined);
+  assertDefensiveHeaders(badOriginPost.headers);
+
   const allowedOpt = await submitMod.handler(
     makeEvent({
       httpMethod: 'OPTIONS',

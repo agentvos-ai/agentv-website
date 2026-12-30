@@ -239,6 +239,15 @@ export function loadAnalyticsVendors(preferences: ConsentPreferences): void {
   }
 
   // Open-source privacy-friendly analytics (Umami & Plausible)
+  if (preferences.analytics) {
+    try {
+      window.localStorage?.removeItem('umami.disabled');
+      window.localStorage?.removeItem('plausible_ignore');
+    } catch {
+      // Ignore storage access errors in restricted browsers
+    }
+  }
+
   const umamiWebsiteId =
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_UMAMI_WEBSITE_ID) || '';
   const umamiScriptUrl =
@@ -299,6 +308,10 @@ export function loadAnalyticsVendors(preferences: ConsentPreferences): void {
 
       void import('posthog-js')
         .then(({ default: posthog }) => {
+          if (!isAnalyticsAllowed()) {
+            marker.remove();
+            return;
+          }
           posthog.init(posthogKey, {
             api_host: posthogHost,
             ui_host: posthogUiHost,
@@ -335,6 +348,21 @@ export function setConsentPreferences(preferences: Partial<ConsentPreferences>):
   if (!updated.analytics) {
     expireCookie('agentv_exp_v2');
     window.posthog?.opt_out_capturing();
+    try {
+      window.localStorage?.setItem('umami.disabled', '1');
+      window.localStorage?.setItem('plausible_ignore', 'true');
+    } catch {
+      // Ignore storage access errors
+    }
+    if (typeof document !== 'undefined') {
+      document.getElementById('agentv-umami-script')?.remove();
+      document.getElementById('agentv-plausible-script')?.remove();
+      document.getElementById('agentv-posthog-loading')?.remove();
+    }
+    if (typeof window !== 'undefined') {
+      delete window.umami;
+      delete window.plausible;
+    }
   }
 
   // Load vendors first when opted in, then synchronize consent signals

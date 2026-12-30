@@ -31,6 +31,8 @@ declare global {
 }
 
 export type EnterpriseEventType =
+  | 'demo_cta_clicked'
+  | 'demo_form_submitted'
   | 'enterprise_demo_requested'
   | 'collateral_downloaded'
   | 'evidence_record_interaction'
@@ -198,10 +200,20 @@ export function dispatchTelemetry(
  */
 export const Analytics = {
   /**
-   * Tracks qualified high-intent enterprise demo requests.
+   * Tracks clicks on enterprise demo / workflow assessment CTAs.
    */
   trackDemoRequest(params: DemoRequestEventParams): void {
-    dispatchTelemetry('enterprise_demo_requested', {
+    dispatchTelemetry('demo_cta_clicked', {
+      ...params,
+      cookie_key: AGENTV_EXP_COOKIE,
+    });
+  },
+
+  /**
+   * Tracks completed enterprise workflow brief / demo form submissions.
+   */
+  trackDemoSubmitted(params: DemoRequestEventParams): void {
+    dispatchTelemetry('demo_form_submitted', {
       ...params,
       cookie_key: AGENTV_EXP_COOKIE,
     });

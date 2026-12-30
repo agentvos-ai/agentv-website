@@ -115,16 +115,24 @@ function emitAssignmentTelemetry(variant: ThemeVariant): void {
   }
 
   try {
+    const payload = {
+      experiment_id: AGENTV_EXP_ID,
+      theme_variant: variant,
+      variant_id: variant,
+      phase: EXPERIMENT_CONFIG.activePhase,
+      non_interaction: true,
+    };
+
+    window.posthog?.capture('experiment_assignment', payload);
+    window.umami?.track('experiment_assignment', payload);
+    window.plausible?.('experiment_assignment', { props: payload });
+    window.gtag?.('event', 'experiment_assignment', payload);
+
     window.dispatchEvent(
       new CustomEvent('agentv:telemetry', {
         detail: {
           eventName: 'experiment_assignment',
-          payload: {
-            experiment_id: AGENTV_EXP_ID,
-            variant_id: variant,
-            phase: EXPERIMENT_CONFIG.activePhase,
-            non_interaction: true,
-          },
+          payload,
         },
       })
     );

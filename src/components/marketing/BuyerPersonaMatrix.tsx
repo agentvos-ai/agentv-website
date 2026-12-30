@@ -51,6 +51,22 @@ const BUYER_PERSONAS: readonly BuyerPersona[] = [
     href: '/solutions/production-readiness#release-gating',
   },
   {
+    id: 'coo',
+    role: 'COO / Process Owner',
+    outcome: 'Protect business outcomes and prevent costly operational remediation.',
+    focus: 'Verify that autonomous workflows update ERP, CRM, EHR, and billing records accurately before customer or partner impact.',
+    ctaLabel: 'See workflow verification',
+    href: '/how-verification-works',
+  },
+  {
+    id: 'cfo',
+    role: 'CFO / Finance',
+    outcome: 'Protect ROI on agentic AI investments and prevent financial exposure.',
+    focus: 'Move stalled pilots into production with measurable validation efficiency, avoiding duplicate disbursements and unbudgeted remediation.',
+    ctaLabel: 'Explore ROI & risk model',
+    href: '/resources#assessments',
+  },
+  {
     id: 'audit',
     role: 'Internal Audit',
     outcome: 'Independently inspect signed evidence, approval history, and artifact custody.',

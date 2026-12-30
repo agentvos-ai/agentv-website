@@ -75,16 +75,16 @@ export const THEME_REGISTRY: Record<ThemeVariant, ThemeContent> = {
 
   theme_b: {
     id: 'theme_b',
-    name: 'Release Assurance & Audit Evidence',
+    name: 'Business Outcomes-First',
     phaseStatus: 'active',
-    eyebrow: 'THE INDEPENDENT VERIFICATION OS',
-    headline: 'Verify before you deploy. Scale AI with evidence.',
+    eyebrow: 'ENTERPRISE AI RELEASE ASSURANCE',
+    headline: 'Get enterprise AI agents approved for production.',
     subhead:
-      'Independently verify downstream business outcomes, enforce CI/CD release criteria, and deliver cryptographically signed compliance evidence before autonomous workflows reach production.',
+      'Prevent costly business workflow failures before deployment. Independently verify downstream outcomes and give risk, security, and audit teams the evidence they need to approve releases.',
     primaryCta: {
-      label: 'Request enterprise demo',
+      label: 'Assess your critical workflow',
       href: '/book-demo',
-      eventAction: 'hero_primary_compliance_demo',
+      eventAction: 'hero_primary_outcomes_demo',
     },
     secondaryCta: {
       label: 'View verification report',

@@ -207,7 +207,7 @@ export const Hero: React.FC = () => {
                     <div className="text-xs font-medium text-white mt-0.5">
                       {isSimulatedFailure
                         ? 'Deployment halted: v2.4.1-rc3 failed mandatory adverse-determination controls.'
-                        : 'Deployment cleared: Tamper-proof, post-quantum signed evidence bundle generated.'}
+                        : 'Deployment cleared: Cryptographically tamper-evident, configurable post-quantum signed evidence bundle generated.'}
                     </div>
                   </div>
                   <a

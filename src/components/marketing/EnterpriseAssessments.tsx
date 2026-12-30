@@ -57,10 +57,10 @@ const GOVERNANCE_CONTROLS: readonly GovernanceControl[] = [
   },
   {
     id: 'tamper_proof_evidence',
-    label: 'Tamper-proof, quantum-resistant evidence custody',
+    label: 'Cryptographically tamper-evident, post-quantum-ready evidence custody',
     standardsRef: 'NIST FIPS 204 · SEC 17a-4 · HIPAA',
     description:
-      'Verification records are sealed with classical and post-quantum signatures and stored for offline audit review.',
+      'Verification records are sealed with Ed25519 and configurable NIST ML-DSA-65 signatures under retention-enforced storage for offline audit review.',
     gapRecommendation:
       'Seal verification packages with Ed25519 + NIST ML-DSA-65 and immutable audit storage.',
     targetHref: '/documents/post-quantum-cryptography-ai-verification-evidence.html',
@@ -568,9 +568,163 @@ export const TransparentRiskEstimator: React.FC = () => {
   );
 };
 
+const PILOT_SUCCESS_CRITERIA: readonly string[] = [
+  'Release approval cycle time from pilot completion to production sign-off',
+  'Previously undetected business-rule violations caught pre-deployment',
+  'Silent downstream state divergence caught across CRM, ERP, EHR, or billing systems',
+  'Manual regression-testing and audit-preparation hours per release',
+  'Percentage of critical workflows covered by enforceable verification gates',
+];
+
+export const VerificationEfficiencyCalculator: React.FC = () => {
+  const [assessmentsPerYear, setAssessmentsPerYear] = useState<number>(12);
+  const [hoursPerAssessment, setHoursPerAssessment] = useState<number>(40);
+  const [hourlyCost, setHourlyCost] = useState<number>(150);
+  const [efficiencyPct, setEfficiencyPct] = useState<number>(45);
+
+  const summary = useMemo(() => {
+    const baselineHours = assessmentsPerYear * hoursPerAssessment;
+    const annualHoursSaved = Math.round(baselineHours * (efficiencyPct / 100));
+    const grossLaborValue = annualHoursSaved * hourlyCost;
+    return {
+      baselineHours,
+      annualHoursSaved,
+      grossLaborValue,
+    };
+  }, [assessmentsPerYear, hoursPerAssessment, hourlyCost, efficiencyPct]);
+
+  return (
+    <div
+      id="efficiency-calculator"
+      className="bg-white border border-border-light rounded-2xl p-6 sm:p-8 shadow-sm font-sans"
+    >
+      <div className="mb-6">
+        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-emerald block mb-2">
+          Illustrative Verification Efficiency Calculator · Customer-Supplied Inputs
+        </span>
+        <h3 className="text-xl sm:text-2xl font-bold text-ink-primary mb-2">
+          Estimate validation &amp; audit-preparation labor efficiency
+        </h3>
+        <p className="text-sm text-ink-secondary">
+          Model the manual validation and audit-evidence preparation hours your engineering, risk, and compliance teams can measure during an AgentV evaluation.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-7 space-y-5">
+          <div>
+            <div className="flex justify-between text-xs font-medium text-ink-primary mb-1.5">
+              <span>Workflow release assessments per year</span>
+              <span className="font-mono font-bold text-brand-emerald">{assessmentsPerYear}</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={100}
+              step={1}
+              value={assessmentsPerYear}
+              onChange={(e) => setAssessmentsPerYear(Number(e.target.value))}
+              className="w-full accent-brand-emerald cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <div className="flex justify-between text-xs font-medium text-ink-primary mb-1.5">
+              <span>Manual validation &amp; evidence preparation hours per assessment</span>
+              <span className="font-mono font-bold text-brand-emerald">{hoursPerAssessment} hrs</span>
+            </div>
+            <input
+              type="range"
+              min={10}
+              max={200}
+              step={5}
+              value={hoursPerAssessment}
+              onChange={(e) => setHoursPerAssessment(Number(e.target.value))}
+              className="w-full accent-brand-emerald cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <div className="flex justify-between text-xs font-medium text-ink-primary mb-1.5">
+              <span>Fully loaded hourly cost</span>
+              <span className="font-mono font-bold text-brand-emerald">${hourlyCost}/hr</span>
+            </div>
+            <input
+              type="range"
+              min={25}
+              max={250}
+              step={5}
+              value={hourlyCost}
+              onChange={(e) => setHourlyCost(Number(e.target.value))}
+              className="w-full accent-brand-emerald cursor-pointer"
+            />
+          </div>
+
+          <div>
+            <div className="flex justify-between text-xs font-medium text-ink-primary mb-1.5">
+              <span>Assumed efficiency improvement</span>
+              <span className="font-mono font-bold text-brand-emerald">{efficiencyPct}%</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={80}
+              step={5}
+              value={efficiencyPct}
+              onChange={(e) => setEfficiencyPct(Number(e.target.value))}
+              className="w-full accent-brand-emerald cursor-pointer"
+            />
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 space-y-4">
+          <div className="bg-surface-navy text-white rounded-2xl p-6 space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  Annual hours saved
+                </div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono text-white mt-1">
+                  {summary.annualHoursSaved.toLocaleString()}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  Gross annual labor value
+                </div>
+                <div className="text-2xl sm:text-3xl font-bold font-mono text-brand-emerald-bright mt-1">
+                  ${summary.grossLaborValue.toLocaleString()}
+                </div>
+              </div>
+            </div>
+            <p className="text-[11px] text-slate-300 leading-relaxed pt-3 border-t border-border-navy">
+              Illustrative customer-supplied model, not demonstrated AgentV performance. Excludes AgentV licensing, implementation costs, avoided incidents, and accelerated production benefits. Validate assumptions through a scoped pilot.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-surface-muted border border-border-light space-y-2">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-primary">
+              Measurable Pilot Success Criteria
+            </div>
+            <ul className="space-y-1.5 text-xs text-ink-secondary">
+              {PILOT_SUCCESS_CRITERIA.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <span className="text-brand-emerald font-bold mt-0.5">·</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const EnterpriseAssessments: React.FC = () => (
-  <div className="space-y-8">
+  <div id="assessments" className="space-y-8">
     <ReadinessSelfAssessment />
+    <VerificationEfficiencyCalculator />
     <TransparentRiskEstimator />
   </div>
 );
