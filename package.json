@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build && node scripts/prerender-seo.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "hooks:install": "node scripts/pre-commit.mjs --install",
     "test:security": "node --test scripts/security-test.mjs",
     "validate:manifest": "node validate-manifest.cjs"
   },
