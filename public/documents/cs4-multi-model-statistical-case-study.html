@@ -6,37 +6,8 @@
   <title>AgentV Case Study | Multi-Model Statistical Verification Across 207 Payment Trials</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#0d0d0d',
-            paper: '#f9f7f2',
-            cream: '#f3f0e8',
-            ash: '#e4e0d6',
-            green: '#18674a',
-            gl: '#e6f2ec',
-            blue: '#1c3d6e',
-            bl: '#eef2f7',
-            red: '#b83232',
-            rl: '#faf0f0',
-            amber: '#a0720a',
-            mid: '#4a4740',
-            neon: '#5dffa8',
-            cyan: '#38e8ff',
-            slate950: '#0b111d',
-          },
-          fontFamily: {
-            sans: ['Outfit', '-apple-system', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-            mono: ['DM Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="./assets/cs4-editorial.css" />
+  <script src="./assets/case-study-print.js" defer></script>
   <style>
     :root {
       --ink: #0d0d0d;
@@ -70,7 +41,7 @@
         <span class="hidden sm:inline text-[10px] font-mono uppercase tracking-widest text-paper/60 border-l border-white/15 pl-2.5">Case Study 04 · Multi-Model Statistical Verification</span>
       </a>
       <div class="flex items-center gap-2.5">
-        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-paper text-xs font-mono transition-colors cursor-pointer">Save PDF</button>
+        <button type="button" data-print-button class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-paper text-xs font-mono transition-colors cursor-pointer">Save PDF</button>
         <a href="https://agentvos.ai/book-demo/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-neon text-ink text-xs font-mono font-bold hover:opacity-90 transition-opacity">Request Demo</a>
       </div>
     </div>

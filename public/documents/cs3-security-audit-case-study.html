@@ -10,37 +10,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#0b162c',
-            paper: '#ffffff',
-            cream: '#f8fafc',
-            ash: '#e2e8f0',
-            green: '#059669',
-            gl: '#ecfdf5',
-            blue: '#2563eb',
-            bl: '#eff6ff',
-            red: '#dc2626',
-            rl: '#fef2f2',
-            amber: '#d97706',
-            mid: '#334155',
-            muted: '#64748b',
-            neon: '#10b981',
-            cyan: '#3b82f6',
-            slate950: '#0b162c',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="./assets/cs-brand.css" />
+  <script src="./assets/case-study-print.js" defer></script>
   <style>
     :root {
       --ink: #0b162c;
@@ -91,7 +62,7 @@
           Study 03 · Security, Risk & Internal Audit</span>
       </a>
       <div class="flex items-center gap-2.5">
-        <button onclick="window.print()"
+        <button type="button" data-print-button
           class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-paper text-xs font-mono transition-colors cursor-pointer">Save
           PDF</button>
         <a href="https://agentvos.ai/book-demo/" target="_blank" rel="noopener noreferrer"
