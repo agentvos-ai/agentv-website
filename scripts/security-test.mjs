@@ -302,11 +302,52 @@ test('SEC-01: genuine Ed25519 verification passes authentic bundles and rejects 
   assert.equal(wrongKeyRes.valid, false);
 });
 
+function allowsAirtableConnection(source) {
+  if (/^https?:$/i.test(source)) return true;
+
+  // CSP host sources can omit the scheme and use wildcard hosts and ports.
+  const hostSource = /^(?:[a-z][a-z\d+.-]*:\/\/)?(\*|(?:\*\.)?[a-z\d.-]+)(?::(?:\d+|\*))?(?:\/\S*)?$/i;
+  const host = source.match(hostSource)?.[1].toLowerCase().replace(/\.$/, '');
+  if (!host) return false;
+  if (host === '*') return true;
+
+  const airtableHost = 'api.airtable.com';
+  if (host.startsWith('*.') && airtableHost.endsWith(host.slice(1))) return true;
+
+  return host === airtableHost || host.endsWith(`.${airtableHost}`);
+}
+
+test('SEC-04: CSP checks Airtable connection sources by hostname', () => {
+  const cases = [
+    ['api.airtable.com', true],
+    ['https://API.AIRTABLE.COM.:443/v0/', true],
+    ['https://nested.api.airtable.com', true],
+    ['https://*.airtable.com:*', true],
+    ['https:', true],
+    ['*', true],
+    ['https://api.airtable.com.example.org', false],
+    ['https://other-api.airtable.com', false],
+    ['https://example.org/api.airtable.com', false],
+    ["'self'", false],
+  ];
+  for (const [source, expected] of cases) {
+    assert.equal(allowsAirtableConnection(source), expected, source);
+  }
+});
+
 test('SEC-04/05/08: static CSP, redirects, and centralized telemetry checks', () => {
   const netlifyToml = fs.readFileSync('netlify.toml', 'utf8');
   const cspLine = netlifyToml.split('\n').find((l) => l.includes('Content-Security-Policy')) ?? '';
   assert.ok(!cspLine.includes("script-src 'self' 'unsafe-inline'"), 'script-src must not allow unsafe-inline');
-  assert.ok(!cspLine.includes('api.airtable.com'), 'CSP connect-src must not expose api.airtable.com');
+  const csp = cspLine.match(/^\s*Content-Security-Policy\s*=\s*"([^"]*)"/)?.[1];
+  assert.ok(csp, 'Netlify must configure a Content-Security-Policy header');
+  const directives = csp.split(';').map((directive) => directive.trim().split(/\s+/));
+  const connections = directives.find(([name]) => name.toLowerCase() === 'connect-src')
+    ?? directives.find(([name]) => name.toLowerCase() === 'default-src');
+  assert.ok(connections, 'CSP must restrict outbound connections');
+  for (const source of connections.slice(1)) {
+    assert.ok(!allowsAirtableConnection(source), `CSP connection source permits Airtable API access: ${source}`);
+  }
   assert.ok(cspLine.includes("object-src 'none'"));
   assert.ok(cspLine.includes("base-uri 'self'"));
   assert.ok(cspLine.includes("form-action 'self'"));
