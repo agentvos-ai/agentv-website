@@ -44,17 +44,24 @@ function installHook(root) {
   console.log('Security and CodeQL pre-commit hook installed.');
 }
 
+function isCodeqlSource(file) {
+  return /\.(?:[cm]?[jt]s|[jt]sx|html?)$/i.test(file)
+    || /^\.github\/workflows\/[^/]+\.ya?ml$/i.test(file);
+}
+
 function checkCommit(root) {
   const staged = run('git', ['diff', '--cached', '--name-status', '--no-renames', '-z'], {
     cwd: root,
     capture: true,
   }).split('\0');
   if (staged.length === 1) return;
+  let hasCodeChange = false;
   for (let index = 0; index < staged.length - 1; index += 2) {
     const [status, file] = staged.slice(index, index + 2);
     if (status !== 'D' && path.posix.basename(file).toLowerCase() === '.env') {
       throw new Error('A .env file is staged. Remove it from the Git index and keep it local.');
     }
+    hasCodeChange ||= isCodeqlSource(file);
   }
 
   const gitleaks = executable(root, 'gitleaks', 'gitleaks');
@@ -75,6 +82,11 @@ function checkCommit(root) {
     fs.symlinkSync(dependencies, dependencyLink, process.platform === 'win32' ? 'junction' : 'dir');
     run(process.execPath, ['--test', 'scripts/security-test.mjs'], { cwd: snapshot });
     fs.rmSync(dependencyLink);
+
+    if (!hasCodeChange) {
+      console.log('Pre-commit: skipping CodeQL because no code files changed.');
+      return;
+    }
 
     const codeql = executable(root, 'codeql', path.join('codeql', 'codeql'));
     const database = path.join(directory, 'database');
