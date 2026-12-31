@@ -27,3 +27,5 @@ dist-ssr
 /tmp_vite/
 
 .env
+/.security-tools/*
+!/.security-tools/package.json
