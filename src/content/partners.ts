@@ -18,7 +18,7 @@ export const STANDARDS_AFFILIATIONS: readonly StandardsAffiliation[] = [
     authority: 'Proof of Control · LF Decentralized Trust Member',
     description:
       'AgentV is a Founding Contributor to the Advanced AI Society (AAS) Proof of Control initiative. AAS is a member of Linux Foundation Decentralized Trust.',
-    href: 'https://advancedaisociety.org/proof-of-control#founding-contributors',
+    href: 'https://advancedaisociety.org/proof-of-control/contributors',
     linkLabel: 'Verify contributor',
     secondaryHref: 'https://www.lfdecentralizedtrust.org/members',
     secondaryLabel: 'AAS on LFDT',

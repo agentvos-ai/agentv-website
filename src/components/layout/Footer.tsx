@@ -258,7 +258,7 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div className="md:col-span-8 flex flex-wrap items-center gap-3 text-xs">
               <a
-                href="https://advancedaisociety.org/proof-of-control#founding-contributors"
+                href="https://advancedaisociety.org/proof-of-control/contributors"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border-navy bg-surface-navy hover:border-brand-emerald-bright/50 transition-colors"
